@@ -4,7 +4,7 @@
 
 | Network | Purpose | Who / what lives here |
 |---------|---------|-----------------------|
-| **Admin network** | Control and administration | Hub cluster nodes, hosted control-plane VIPs (API, OAuth, Ignition, Konnectivity), admin bastion, privileged access workstations, BMC/IPMI |
+| **Admin network** | Control and administration | Admin VLAN: Hub nodes, admin bastion, privileged access workstations, BMC/IPMI. HCP endpoint VLAN: one VIP per hosted control plane, plus the agents VIP |
 | **User network** | Workloads ("user plane") | Worker nodes and ingress VIPs of the hosted clusters, one VLAN per cluster |
 | **Developer network** | People who build software | Developer, tester and product-owner workstations or VDI |
 | Infrastructure services | Shared security services | HSM, SIEM, backup target, NTP, corporate PKI, directory |
@@ -28,7 +28,7 @@ flowchart LR
     BAST[Admin bastion<br/>MFA, session recording]
     BMC[BMC / IPMI]
     HUB[Hub cluster<br/>+ hosted control planes]
-    VIP[HCP VIPs<br/>API · OAuth · Ignition · Konnectivity]
+    VIP[HCP endpoint VLAN<br/>one VIP per hosted cluster]
   end
 
   subgraph INFRA[Infrastructure services]
@@ -68,7 +68,7 @@ Everything not listed is denied. ✅ = allowed, — = denied.
 | **Developer** | — | ✅ ③ | — | ✅ ③ | ✅ ③ | ✅ AD |
 | **Mirror zone** | — | ✅ ⑥ | — | — | — | — |
 
-1. Workers to **their own** hosted control-plane VIPs only (API 6443, OAuth/Ignition/Konnectivity 443), plus ACM agent and ACS sensor to the Hub (443). Always initiated from the User network.
+1. Into the HCP endpoint VLAN only, never the Admin VLAN. Workers reach **their own** hosted control-plane VIP (443), and ACM agents and ACS sensors reach the agents VIP. These connections always start in the User network. Details are in [OpenShift Network Layout](05b-openshift-network-layout.md).
 2. HTTPS 443 to the Services ingress: Git, registry, dependency proxy, TAS, TPA.
 3. HTTPS 443 to ingress VIPs only. No cluster API access from the Developer network: developers use `oc` inside Dev Spaces.
 4. Security nodes to HSM (PKCS#11); all nodes to SIEM, NTP, backup.

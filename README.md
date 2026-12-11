@@ -27,6 +27,7 @@ The documents follow the TOGAF ADM phases.
 | 3 | [Application Architecture](docs/03-application-architecture.md) | C | Building blocks, components, supply-chain flow |
 | 4 | [Technology Architecture](docs/04-technology-architecture.md) | D | Hub and hosted clusters, deployment, hardening |
 | 5 | [Network Architecture](docs/05-network-architecture.md) | D | Admin, User and Developer networks, flows, firewall rules |
+| 5b | [OpenShift Network Layout](docs/05b-openshift-network-layout.md) | D | Ingress controllers, Hub and hosted cluster networks, HCP connectivity |
 | 6 | [Security Architecture](docs/06-security-architecture.md) | cross-cutting | Trust boundaries, IAM, keys, logging, threats |
 | 7 | [Compliance Mapping](docs/07-compliance-mapping.md) | Requirements Mgmt | Grundschutz modelling, TR-03185 → control → evidence |
 | 8 | [Roadmap & Decisions](docs/08-roadmap-and-decisions.md) | E/F | Work packages, ADRs, open points |
