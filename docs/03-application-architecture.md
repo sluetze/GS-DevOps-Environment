@@ -1,0 +1,108 @@
+# 3 Application Architecture
+
+## Building blocks
+
+TOGAF Architecture Building Blocks (ABB, *what*) mapped to Solution Building Blocks (SBB, *with which product*).
+
+| ABB | SBB | Main Grundschutz / TR link |
+|-----|-----|-----------------------------|
+| Developer portal and golden paths | **Red Hat Developer Hub** (Backstage) | CON.8.A11, PROD.PM.A.5 |
+| Cloud workspaces | **OpenShift Dev Spaces** | CON.8.A3, USER.PM.C10 |
+| Source control | GitLab self-managed (on-prem) | CON.8.A10, PROD.DEV.H.1 |
+| CI / build | **OpenShift Pipelines** (Tekton) + **Tekton Chains** | PROD.DEV.I.3–4, APP.4.4.A10 |
+| Release policy check | **Conforma** (Enterprise Contract) | PROD.PM.A.14, SYS.1.6.A13 |
+| Signing and transparency log | **Red Hat Trusted Artifact Signer** (Sigstore: Fulcio, Rekor) | PROD.REL.1, USER.PM.C6 |
+| SBOM / VEX / vulnerability analysis | **Red Hat Trusted Profile Analyzer** | PROD.DEV.L.1–2, PROD.FIX.A.4, A.10 |
+| Container registry | **Red Hat Quay** (with Clair) | SYS.1.6.A4, A.12 |
+| Dependency proxy | Artifact repository (e.g. Nexus) fed from mirror zone | CON.8.A6, PROD.DEV.G.1 |
+| Container security | **Red Hat Advanced Cluster Security** | SYS.1.6.A6, A.24, APP.4.4.A11, A.18 |
+| Multi-cluster management | **Red Hat Advanced Cluster Management** | OPS.1.1.7, APP.4.4.A13 |
+| Configuration delivery | **OpenShift GitOps** (Argo CD) | APP.4.4.A2, OPS.1.1.7.A14 |
+| Compliance scanning | **Compliance Operator** (`ocp4-bsi`, `ocp4-bsi-node`, `rhcos4-bsi`) + **File Integrity Operator** | APP.4.4.A13, CON.8.A19, DER.1.A18 |
+| Identity broker | **Red Hat build of Keycloak** | ORP.4.A18, A.21 |
+| Secrets | External Secrets Operator + vault (e.g. HashiCorp Vault) | SYS.1.6.A8, APP.4.4.A8 |
+| Logging | **OpenShift Logging** (Vector, LokiStack) → SIEM | OPS.1.1.5, SYS.1.6.A7 |
+| Monitoring | OpenShift monitoring (Prometheus, Alertmanager) | OPS.1.1.7.A15 |
+| Backup / restore | **OADP** (Velero) + etcd backup | CON.3, APP.4.4.A5 |
+| Storage | **OpenShift Data Foundation** (encrypted) | APP.4.4.A20 |
+
+Bold items are Red Hat products. Most of the supply-chain blocks are bundled in **Red Hat Advanced Developer Suite – software supply chain**.
+
+## Component view
+
+```mermaid
+flowchart LR
+  subgraph Dev[Development cluster]
+    DS[Dev Spaces]
+    RHDH[Developer Hub]
+  end
+  subgraph Mgmt[Management cluster]
+    GIT[(GitLab)]
+    NX[(Dependency proxy)]
+    Q[(Quay)]
+    TAS[Trusted Artifact Signer]
+    TPA[Trusted Profile Analyzer]
+    ARGO[GitOps]
+  end
+  subgraph Build[Build cluster]
+    PL[Pipelines + Chains]
+    CF[Conforma]
+  end
+  subgraph Test[Test cluster]
+    APP[App under test]
+  end
+
+  DS -- push --> GIT
+  RHDH -- templates --> GIT
+  GIT -- webhook --> PL
+  NX -- deps --> PL
+  PL -- image + attestation --> Q
+  PL -- sign --> TAS
+  PL -- SBOM --> TPA
+  CF -- verify --> Q
+  Q -- pull --> APP
+  ARGO -- deploy --> APP
+```
+
+Cross-cutting services, left out of the diagram for readability:
+
+- **Keycloak** authenticates users for every tool via OIDC (see [Security Architecture](05-security-architecture.md)).
+- **ACS** has Central on Management and a sensor plus admission controller on every cluster.
+- **ACM** pushes governance policies to every cluster.
+
+## Supply-chain flow (build to release)
+
+```mermaid
+sequenceDiagram
+  autonumber
+  actor D as Developer
+  participant G as GitLab
+  participant P as Pipelines (build cluster)
+  participant N as Dependency proxy
+  participant Q as Quay
+  participant T as TAS (Fulcio/Rekor)
+  participant A as TPA
+  participant S as ACS
+  participant C as Conforma
+  actor PO as Product owner
+
+  D->>G: Merge request (signed commits)
+  G->>G: Reviewer approves (not author)
+  G->>P: Trigger on merge
+  P->>N: Fetch pinned deps (checksums)
+  P->>P: Hermetic build, SAST, unit tests
+  P->>Q: Push image
+  P->>T: Sign image, provenance (SLSA)
+  P->>A: Upload SBOM
+  S->>Q: Scan image, check policies
+  P->>C: Verify signature, provenance, SBOM, scans
+  C-->>P: Pass / fail
+  P->>Q: Promote to test repo
+  Note over P,Q: Deploy to test cluster, run tests
+  PO->>P: Approve release
+  P->>T: Release signature (HSM key)
+  P->>Q: Tag release version
+  P->>A: Publish VEX / advisory
+```
+
+Step 9–11 is the release gate. Images that fail are never promoted. ACS admission control on all clusters refuses unsigned images (SYS.1.6.A13).
