@@ -49,6 +49,7 @@ flowchart LR
 - One identity per person; groups from AD drive RBAC in every tool (ORP.4.A18).
 - MFA for all users; hardware tokens for admins (ORP.4.A21, USER.PM.C10).
 - Admin accounts separate from daily accounts (OPS.1.1.2.A22). `kubeadmin` removed after install.
+- Hosted clusters use direct authentication with external OIDC (Keycloak). There is no OAuth server, and users never reach the control-plane network.
 - The Hub and hosted control planes use a separate admin Keycloak in the Admin network. User identities cannot log in there.
 - Break-glass account sealed, use alarmed in SIEM.
 - Quarterly access recertification exported from Keycloak and RBAC (ORP.4.A3, PROD.PM.C.4).
