@@ -7,11 +7,11 @@ This doc shows the networks *inside* OpenShift: on the Hub, inside each hosted c
 ```mermaid
 flowchart TB
   subgraph ADMIN[Admin network]
-    subgraph MGMTV[Admin VLAN]
+    subgraph MGMTV[A2 Management]
       HUBN[Hub nodes<br/>machine network]
       HING[Hub ingress 'default'<br/>console, ACM, ACS, Argo CD]
     end
-    subgraph EPV[HCP endpoint VLAN]
+    subgraph EPV[A4 Control-plane endpoints]
       R1[VIP services CP]
       R2[VIP build CP]
       R3[VIP dev CP]
@@ -49,16 +49,17 @@ flowchart TB
 
 | Network | Where | Carries |
 |---------|-------|---------|
-| Machine network | Admin VLAN, primary NIC | Node traffic, Hub API, Hub ingress `default` |
-| HCP endpoint VLAN | Secondary NIC on HCP nodes (NMState), MetalLB L2 advertisement bound to this NIC only | One VIP per hosted control plane, plus the agents VIP |
+| Machine network | Zone A2, primary NIC | Node traffic, Hub API (admin use), Hub ingress `default` |
+| Endpoint network | Zone A4, secondary NIC on HCP nodes (NMState), MetalLB L2 advertisement bound to this NIC only | One VIP per hosted control plane, plus the agents VIP |
+| Logging network | Zone A5, secondary NIC on infra nodes | LokiStack ingestion VIP |
 | Cluster network | OVN-Kubernetes, e.g. `10.128.0.0/14` | Pods, including all hosted control planes |
 | Service network | e.g. `172.30.0.0/16` | ClusterIP services |
 
 **Ingress on the Hub**
 
-- `default` IngressController: admin UIs only (console, ACM, ACS, Argo CD, Grafana). It is announced only on the Admin VLAN.
-- `agents` IngressController (sharded by label): the ACS Central route for sensors. It is announced on the endpoint VLAN, together with the Hub API VIP for the ACM agents.
-- **Hosted control-plane endpoints** do not use the Hub's `default` ingress. Each hosted cluster publishes API, OAuth, Konnectivity and Ignition as **Routes with explicit hostnames**. HyperShift then serves them through a router in that cluster's HCP namespace, behind **one MetalLB VIP per hosted cluster**. A firewall rule is then one VIP and port 443 per cluster. *Check this publishing mode against the HCP docs for the chosen OpenShift version.*
+- `default` IngressController: admin UIs only (console, ACM, ACS, Argo CD, Grafana). It is announced only in zone A2.
+- `agents` IngressController (sharded by label): the ACS Central route for sensors. It is announced in zone A4, together with the Hub API VIP for the ACM agents.
+- **Hosted control-plane endpoints** do not use the Hub's `default` ingress. Each hosted cluster publishes API, OAuth, Konnectivity and Ignition as **Routes with explicit hostnames**. HyperShift then serves them through a router in that cluster's HCP namespace, behind **one MetalLB VIP per hosted cluster**. A firewall rule is then one VIP and port 443 per cluster. (ADR-12)
 
 ```mermaid
 flowchart LR
@@ -71,7 +72,7 @@ flowchart LR
       OA[oauth-server<br/>not used with external OIDC]
       ETCD[(etcd x3)]
     end
-    LB[MetalLB VIP<br/>endpoint VLAN]
+    LB[MetalLB VIP<br/>zone A4]
   end
   LB --> RT
   RT --> KAS & KON & IGN
@@ -85,7 +86,7 @@ Each hosted cluster has its own OVN-Kubernetes instance. Pod and service network
 
 | Cluster | Machine network | Cluster network | Service network |
 |---------|-----------------|-----------------|-----------------|
-| Hub | Admin VLAN | 10.128.0.0/14 | 172.30.0.0/16 |
+| Hub | Zone A2 | 10.128.0.0/14 | 172.30.0.0/16 |
 | Services | VLAN services | 10.132.0.0/14 | 172.24.0.0/16 |
 | Build | VLAN build | 10.136.0.0/14 | 172.25.0.0/16 |
 | Development | VLAN dev | 10.140.0.0/14 | 172.26.0.0/16 |
@@ -102,7 +103,7 @@ flowchart LR
     KL[kubelet] --> PX
     KA[konnectivity-agent]
   end
-  PX -- 443 --> VIP[HCP VIP<br/>endpoint VLAN]
+  PX -- 443 --> VIP[HCP VIP<br/>zone A4]
   KA -- 443, opens tunnel --> VIP
   VIP -. logs, exec, webhooks<br/>back through tunnel .-> KA
 ```
@@ -122,7 +123,7 @@ flowchart LR
 
 - IngressControllers run on the `infra` node pool (`nodePlacement`). Their endpoint strategy is `LoadBalancerService` with MetalLB in the hosted cluster.
 - Two shards on Services keep human traffic and machine traffic on different VIPs, so the firewall can treat them differently (NET.1.1.A23).
-- Hosted clusters use **direct authentication with external OIDC** (Keycloak) instead of the OAuth server on the Hub. People's browsers and `oc` never need to reach the endpoint VLAN.
+- Hosted clusters use **direct authentication with external OIDC** (Keycloak) instead of the OAuth server on the Hub. People's browsers and `oc` never need to reach zone A4.
 
 ## Inside each cluster
 

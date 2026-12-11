@@ -31,6 +31,10 @@ The documents follow the TOGAF ADM phases.
 | 6 | [Security Architecture](docs/06-security-architecture.md) | cross-cutting | Trust boundaries, IAM, keys, logging, threats |
 | 7 | [Compliance Mapping](docs/07-compliance-mapping.md) | Requirements Mgmt | Grundschutz modelling, TR-03185 → control → evidence |
 | 8 | [Roadmap & Decisions](docs/08-roadmap-and-decisions.md) | E/F | Work packages, ADRs, open points |
+| 9 | [Risk Analysis](docs/09-risk-analysis.md) | Requirements Mgmt | BSI 200-3 analysis for HCP, Sigstore, Hub |
+| 10 | [Policies](docs/10-policies.md) | Governance | Key policy settings: logging, keys, backup/DR, patching, hardening, import |
+
+Working papers for the audit are in [`compliance/`](compliance): the Grundschutz-Check (`grundschutz-check.csv`) and the TR-03185 evidence list (`tr-03185-evidence.csv`).
 
 ## Sources
 

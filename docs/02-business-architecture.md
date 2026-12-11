@@ -26,7 +26,9 @@ flowchart LR
   REV -- merged --> TST
   TST -- test report --> PO
   SEC -- threat model, findings --> PO
-  PO -- release approval --> KC
+  PO -- release approval --> RS[[Release signer<br/>automated]]
+  KC -- key administration<br/>quorum --> HSM[(HSM)]
+  RS -- sign --> HSM
   ISB -. involved in security changes .-> PA
 ```
 
@@ -37,7 +39,7 @@ flowchart LR
 | Tester | Run tests, record results | Change code under test |
 | Product owner | Approve release | Change pipeline definitions |
 | Platform admin | Change platform via GitOps MR | Approve own platform MR, access release key |
-| Key custodian | Operate HSM quorum | Develop or release software |
+| Key custodian | Key generation, backup, restore (quorum) | Develop or release software, sign artifacts |
 | ISB | Read everything, approve security exceptions | Administer the platform |
 
 ## Value stream: secure software lifecycle

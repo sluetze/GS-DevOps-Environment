@@ -58,8 +58,8 @@ flowchart LR
 
 | Key | Where | Used for | Control |
 |-----|-------|----------|---------|
-| Release signing key | HSM | Signing released artifacts | M-of-N custodians, use logged (USER.PM.C6, CON.1.A4) |
-| Fulcio CA | HSM-backed | Short-lived build certs | Pipeline SA identity only |
+| Release signing key | HSM | Release signer on Services security nodes, one signature per approved release | Signing role bound to the release signer; M-of-N quorum only for key generation, backup and restore; every signature alerted (USER.PM.C6, CON.1.A4) |
+| Fulcio CA | HSM | Short-lived build certs, issued automatically | Trusts only the Build cluster's OIDC issuer |
 | Rekor / Trillian keys | Secret store | Transparency log | Backup, restricted SA |
 | TLS certs | Corporate PKI via cert-manager | Ingress, API, mTLS | Auto-rotation |
 | App secrets | Secret store → External Secrets | Workloads | Never in Git, never in images (SYS.1.6.A8) |
@@ -74,12 +74,12 @@ flowchart LR
   ACS[ACS runtime alerts] --> SIEM
   FIO[File Integrity alerts] --> SIEM
   CO[Compliance scan results] --> SIEM
-  V --> L[(LokiStack<br/>90 days)]
-  V --> SIEM[(SIEM / SOC)]
+  V -- zone A5 --> L[(LokiStack on Hub<br/>90 days)]
+  L --> SIEM[(SIEM / SOC<br/>1 year)]
   SIEM --> ARCH[(Archive per<br/>retention policy)]
 ```
 
-Logs are write-once for tenants, readable by the security team only (OPS.1.1.5.A10). All nodes sync time (OPS.1.1.5.A4).
+Logs are write-once for tenants, readable by the security team only (OPS.1.1.5.A10). Retention and data protection rules for session recordings and activity logs are in [Policies](10-policies.md#logging) (CON.2). All nodes sync time (OPS.1.1.5.A4).
 
 ## Threat model (STRIDE summary)
 
@@ -94,4 +94,4 @@ Kept as code in the platform repo and reviewed on each major change (PROD.DEV.C.
 | **I**nformation disclosure | Source exfiltration from workspace | Egress firewall, no internet, DLP on ingress, namespace isolation |
 | **D**enial of service | Runaway build | ResourceQuota, LimitRange, separate build cluster |
 | **E**levation of privilege | Container escape | `restricted-v2` SCC, SELinux, ACS runtime policies, dedicated nodes |
-| **E**levation of privilege | Misuse of signing key | HSM, quorum, release key never on build nodes |
+| **E**levation of privilege | Misuse of signing key | HSM role bound to release signer, PO approval, alert per signature, never reachable from Build |

@@ -46,5 +46,5 @@ Provide one on-premises platform where software is **developed, built, tested an
 
 - On-premises only; disconnected installation of OpenShift.
 - Workload clusters run on Hosted Control Planes (multicluster engine) on bare-metal workers.
-- Protection needs (*Schutzbedarf*) assumed **high** for source code and signing keys, **normal** otherwise. This drives the selection of *H* (high) requirements.
+- Protection needs (*Schutzbedarf*): all clusters and networks are at least **high**. Integrity of the Hub, Services, Build and keys is **very high**. See [Compliance Mapping](07-compliance-mapping.md#protection-needs-a2). This means *H* requirements apply.
 - Certification baseline: Kompendium Edition 2023. BSI starts certification under Grundschutz++ (BSI-Standard 300-1) on 1 January 2027. Plan a re-mapping (see [Roadmap](08-roadmap-and-decisions.md)).
