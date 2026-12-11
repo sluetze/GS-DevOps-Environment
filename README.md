@@ -25,10 +25,11 @@ The documents follow the TOGAF ADM phases.
 | 1 | [System Context](docs/01-system-context.md) | A | Context diagram, actors, external systems |
 | 2 | [Business Architecture](docs/02-business-architecture.md) | B | Roles, separation of duties, SDLC value stream |
 | 3 | [Application Architecture](docs/03-application-architecture.md) | C | Building blocks, components, supply-chain flow |
-| 4 | [Technology Architecture](docs/04-technology-architecture.md) | D | Clusters, network zones, deployment |
-| 5 | [Security Architecture](docs/05-security-architecture.md) | cross-cutting | Trust boundaries, IAM, keys, logging, threats |
-| 6 | [Compliance Mapping](docs/06-compliance-mapping.md) | Requirements Mgmt | Grundschutz modelling, TR-03185 → control → evidence |
-| 7 | [Roadmap & Decisions](docs/07-roadmap-and-decisions.md) | E/F | Work packages, ADRs, open points |
+| 4 | [Technology Architecture](docs/04-technology-architecture.md) | D | Hub and hosted clusters, deployment, hardening |
+| 5 | [Network Architecture](docs/05-network-architecture.md) | D | Admin, User and Developer networks, flows, firewall rules |
+| 6 | [Security Architecture](docs/06-security-architecture.md) | cross-cutting | Trust boundaries, IAM, keys, logging, threats |
+| 7 | [Compliance Mapping](docs/07-compliance-mapping.md) | Requirements Mgmt | Grundschutz modelling, TR-03185 → control → evidence |
+| 8 | [Roadmap & Decisions](docs/08-roadmap-and-decisions.md) | E/F | Work packages, ADRs, open points |
 
 ## Sources
 

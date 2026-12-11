@@ -16,6 +16,7 @@ TOGAF Architecture Building Blocks (ABB, *what*) mapped to Solution Building Blo
 | Container registry | **Red Hat Quay** (with Clair) | SYS.1.6.A4, A.12 |
 | Dependency proxy | Artifact repository (e.g. Nexus) fed from mirror zone | CON.8.A6, PROD.DEV.G.1 |
 | Container security | **Red Hat Advanced Cluster Security** | SYS.1.6.A6, A.24, APP.4.4.A11, A.18 |
+| Cluster lifecycle, control planes | **Hosted Control Planes** (multicluster engine) on the Hub | APP.4.4.A14–A15, NET.1.1.A21 |
 | Multi-cluster management | **Red Hat Advanced Cluster Management** | OPS.1.1.7, APP.4.4.A13 |
 | Configuration delivery | **OpenShift GitOps** (Argo CD) | APP.4.4.A2, OPS.1.1.7.A14 |
 | Compliance scanning | **Compliance Operator** (`ocp4-bsi`, `ocp4-bsi-node`, `rhcos4-bsi`) + **File Integrity Operator** | APP.4.4.A13, CON.8.A19, DER.1.A18 |
@@ -36,13 +37,13 @@ flowchart LR
     DS[Dev Spaces]
     RHDH[Developer Hub]
   end
-  subgraph Mgmt[Management cluster]
+  subgraph Svc[Services cluster]
     GIT[(GitLab)]
     NX[(Dependency proxy)]
     Q[(Quay)]
     TAS[Trusted Artifact Signer]
     TPA[Trusted Profile Analyzer]
-    ARGO[GitOps]
+    ARGO[App GitOps]
   end
   subgraph Build[Build cluster]
     PL[Pipelines + Chains]
@@ -66,9 +67,10 @@ flowchart LR
 
 Cross-cutting services, left out of the diagram for readability:
 
-- **Keycloak** authenticates users for every tool via OIDC (see [Security Architecture](05-security-architecture.md)).
-- **ACS** has Central on Management and a sensor plus admission controller on every cluster.
-- **ACM** pushes governance policies to every cluster.
+- **Keycloak** authenticates users for every tool via OIDC (see [Security Architecture](06-security-architecture.md)).
+- **ACS** has Central on the Hub and a sensor plus admission controller on every hosted cluster.
+- **ACM** and **platform GitOps** on the Hub push configuration and governance policies to every cluster.
+- Every cluster above is a hosted cluster: its control plane runs on the Hub (see [Technology Architecture](04-technology-architecture.md)).
 
 ## Supply-chain flow (build to release)
 

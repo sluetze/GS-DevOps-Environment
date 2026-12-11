@@ -1,4 +1,4 @@
-# 6 Compliance Mapping
+# 7 Compliance Mapping
 
 Legend: **T** = technically enforced by the platform, **E** = platform produces evidence, **O** = organisational, outside the platform.
 
@@ -17,8 +17,8 @@ flowchart TB
     DER[DER.1 · DER.2.1]
   end
   subgraph SYSL[Systems]
-    K8S[APP.4.4 Kubernetes<br/>x4 clusters]
-    CTR[SYS.1.6 Containerisation<br/>x4 clusters]
+    K8S[APP.4.4 Kubernetes<br/>Hub + 4 hosted clusters]
+    CTR[SYS.1.6 Containerisation<br/>Hub + 4 hosted clusters]
     NODE[SYS.1.1 · SYS.1.3<br/>RHCOS nodes]
     VIRT[SYS.1.5<br/>if virtualised]
   end
@@ -37,12 +37,12 @@ flowchart TB
 | Target object | Modules |
 |---------------|---------|
 | DevOps environment (whole) | CON.8, OPS.1.1.3, OPS.1.1.6, OPS.1.1.7, DER.1, CON.3 |
-| Each OpenShift cluster | APP.4.4, SYS.1.6, OPS.1.1.5 |
+| Hub cluster and each hosted cluster | APP.4.4, SYS.1.6, OPS.1.1.5 |
 | RHCOS nodes (grouped) | SYS.1.1, SYS.1.3 |
 | Each tool (RHDH, GitLab, Quay, ...) | APP.6 |
 | Keycloak + AD | APP.2.1, APP.2.2, ORP.4 |
 | HSM / key management | CON.1 |
-| Platform network | NET.1.1, NET.1.2, NET.3.2 (firewall) |
+| Admin, User, Developer networks | NET.1.1, NET.1.2, NET.3.2 (segmentation firewall) |
 
 ## APP.4.4 Kubernetes
 
@@ -61,12 +61,12 @@ flowchart TB
 | A11 | Container monitoring | Monitoring, ACS runtime | T |
 | A12 | Infrastructure apps | Hardened operators, infra nodes | T |
 | A13 | Automated config audit | Compliance Operator BSI profiles, ACS | T/E |
-| A14 | Dedicated nodes | Infra + security nodes tainted | T |
-| A15 | Separation on node/cluster level | Separate build / dev / test / mgmt clusters | T |
+| A14 | Dedicated nodes | Control planes on Hub HCP nodes; infra + security nodes tainted | T |
+| A15 | Separation on node/cluster level | Separate services / build / dev / test clusters; control planes hosted on the Hub | T |
 | A16 | Use of operators | OLM operators from mirrored Red Hat catalog | T |
 | A17 | Node attestation | RHCOS secure boot + TPM; *verify scope in project* | T |
 | A18 | Micro-segmentation | NetworkPolicy per workload, ACS network graph | T |
-| A19 | High availability | 3 control-plane, ODF replication | T |
+| A19 | High availability | `HighlyAvailable` hosted control planes, ODF replication | T |
 | A20 | Encrypted storage | etcd encryption, ODF encryption, LUKS | T |
 | A21 | Regular pod restart | Descheduler `LifecycleAndUtilization` profile | T |
 
@@ -98,7 +98,7 @@ flowchart TB
 | Reqs | How |
 |------|-----|
 | A1–A4, A9–A10 (planning, policy) | Documented here; image policy in ACS |
-| A5 (separate admin network) | Admin bastion, API only from management network |
+| A5 (separate admin network) | Admin network with bastion; hosted control-plane endpoints only there ([Network Architecture](05-network-architecture.md)) |
 | A6, A12–A14 (secure images, release, update) | Red Hat UBI base images, Clair/ACS scan, Conforma gate, rebuild on base update |
 | A7 (persistent logs) | Vector → LokiStack + SIEM |
 | A8, A20 (secrets, config) | External Secrets, no secrets in images |
@@ -115,7 +115,7 @@ The full list of 205 requirements is the BSI audit spreadsheet. The table below 
 | Group | Key requirements | Platform control | Evidence for audit | Type |
 |-------|------------------|------------------|--------------------|------|
 | USER.PM.A/B Planning, procurement | A.1–A.6, B.1–B.2 | Tool catalogue in RHDH with requirements per tool | Requirements catalogue, selection record | O/E |
-| USER.PM.C IT operations | C2 tool chains, C5 CIA in lifecycle, C6 signing keys, C9 separate envs, C10 hardened access | This architecture, HSM, 4 clusters, MFA | Docs, HSM logs, cluster inventory | T/E |
+| USER.PM.C IT operations | C2 tool chains, C5 CIA in lifecycle, C6 signing keys, C9 separate envs, C10 hardened access | This architecture, HSM, Hub + 4 hosted clusters, separate networks, MFA | Docs, HSM logs, cluster inventory | T/E |
 | USER.PM.C7–C8 Audit, integrity | C7, C8 | Compliance Operator, File Integrity Operator | Scan reports | T/E |
 | USER.PM.D Personnel | D.1–D.5 | RBAC groups mirror role model | Role model, RBAC export | O/E |
 | USER.TESTREL Tool testing | A.1–A.16 | Test cluster, tool upgrades through GitOps | Test and approval records | O/E |

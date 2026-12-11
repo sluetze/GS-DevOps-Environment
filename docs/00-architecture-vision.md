@@ -31,7 +31,9 @@ Provide one on-premises platform where software is **developed, built, tested an
 | # | Principle | Rationale (source) |
 |---|-----------|--------------------|
 | P1 | **Everything as code, applied by GitOps** | Traceability and change control (PROD.PM.A.11, OPS.1.1.3) |
-| P2 | **Separate environments**: dev, build, test, management | USER.PM.C9, OPS.1.1.6.A13 |
+| P2 | **Separate environments**: services, build, dev, test as separate clusters | USER.PM.C9, OPS.1.1.6.A13 |
+| P2a | **Control planes apart from workloads**: Hosted Control Planes on a Hub in the Admin network | APP.4.4.A14–A15, NET.1.1.A21 |
+| P2b | **Three separated networks**: Admin, User (workloads), Developer | NET.1.1.A4, A.21, SYS.1.6.A5 |
 | P3 | **Hermetic, reproducible builds from VCS only** | PROD.DEV.I.3, PROD.DEV.I.4 |
 | P4 | **Sign and attest every artifact; verify before use** | PROD.REL.1, PROD.DEV.G.2 |
 | P5 | **SBOM for every release; continuous vulnerability matching** | PROD.DEV.L.2, PROD.FIX.A.4 |
@@ -43,5 +45,6 @@ Provide one on-premises platform where software is **developed, built, tested an
 ## Constraints
 
 - On-premises only; disconnected installation of OpenShift.
+- Workload clusters run on Hosted Control Planes (multicluster engine) on bare-metal workers.
 - Protection needs (*Schutzbedarf*) assumed **high** for source code and signing keys, **normal** otherwise. This drives the selection of *H* (high) requirements.
-- Certification baseline: Kompendium Edition 2023. BSI starts certification under Grundschutz++ (BSI-Standard 300-1) on 1 January 2027. Plan a re-mapping (see [Roadmap](07-roadmap-and-decisions.md)).
+- Certification baseline: Kompendium Edition 2023. BSI starts certification under Grundschutz++ (BSI-Standard 300-1) on 1 January 2027. Plan a re-mapping (see [Roadmap](08-roadmap-and-decisions.md)).
