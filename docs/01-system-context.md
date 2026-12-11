@@ -22,7 +22,7 @@ flowchart TB
     PKI[(Corporate PKI)]
     NTP[(NTP)]
     TICK[(Ticket / change system)]
-    MIR[Mirror zone in DMZ<br/>Red Hat CDN, upstream registries,<br/>package repos, CVE feeds]
+    MIR[Mirror zone in DMZ<br/>import pipeline: signature check,<br/>malware scan, quarantine]
     CUST([Customers / production])
   end
 
@@ -50,7 +50,7 @@ flowchart TB
 | Corporate directory | out | LDAPS / OIDC via Keycloak | TLS, service account, read-only |
 | SIEM | out | Syslog-TLS / HTTPS | TLS, mutual auth |
 | Backup | out | S3 (OADP) | TLS, encrypted backups |
-| HSM | out | PKCS#11 | Network isolated, quorum for key ops |
+| HSM | out | PKCS#11 | Own zone; only the release signer and Fulcio; quorum for key administration |
 | Mirror zone | in only | HTTPS pull from mirror registry | Content checked for signatures and scanned before import |
 | Release delivery | out | OCI registry / HTTPS | Signed artifacts, SBOM, provenance |
 

@@ -6,15 +6,16 @@ TOGAF Architecture Building Blocks (ABB, *what*) mapped to Solution Building Blo
 
 | ABB | SBB | Main Grundschutz / TR link |
 |-----|-----|-----------------------------|
-| Developer portal and golden paths | **Red Hat Developer Hub** (Backstage) | CON.8.A11, PROD.PM.A.5 |
-| Cloud workspaces | **OpenShift Dev Spaces** | CON.8.A3, USER.PM.C10 |
+| Developer portal and golden paths | **Red Hat Developer Hub** (Backstage), dynamic plug-ins from an allow-list only | CON.8.A11, PROD.PM.A.5, USER.PM.C4 |
+| Cloud workspaces | **OpenShift Dev Spaces** in **OpenShift sandboxed containers** (Kata) | CON.8.A3, USER.PM.C10, SYS.1.6.A26 |
+| IDE extension registry | Internal Open VSX registry with allow-list | USER.PM.C4, APP.6.A11 |
 | Source control | GitLab self-managed (on-prem) | CON.8.A10, PROD.DEV.H.1 |
 | CI / build | **OpenShift Pipelines** (Tekton) + **Tekton Chains** | PROD.DEV.I.3–4, APP.4.4.A10 |
 | Release policy check | **Conforma** (Enterprise Contract) | PROD.PM.A.14, SYS.1.6.A13 |
 | Signing and transparency log | **Red Hat Trusted Artifact Signer** (Sigstore: Fulcio, Rekor) | PROD.REL.1, USER.PM.C6 |
 | SBOM / VEX / vulnerability analysis | **Red Hat Trusted Profile Analyzer** | PROD.DEV.L.1–2, PROD.FIX.A.4, A.10 |
 | Container registry | **Red Hat Quay** (with Clair) | SYS.1.6.A4, A.12 |
-| Dependency proxy | Artifact repository (e.g. Nexus) fed from mirror zone | CON.8.A6, PROD.DEV.G.1 |
+| Dependency proxy | Artifact repository (e.g. Nexus) fed by the [import pipeline](10-policies.md#import-and-malware-scanning) | CON.8.A6, PROD.DEV.G.1, OPS.1.1.4 |
 | Container security | **Red Hat Advanced Cluster Security** | SYS.1.6.A6, A.24, APP.4.4.A11, A.18 |
 | Cluster lifecycle, control planes | **Hosted Control Planes** (multicluster engine) on the Hub | APP.4.4.A14–A15, NET.1.1.A21 |
 | Multi-cluster management | **Red Hat Advanced Cluster Management** | OPS.1.1.7, APP.4.4.A13 |
@@ -28,6 +29,30 @@ TOGAF Architecture Building Blocks (ABB, *what*) mapped to Solution Building Blo
 | Storage | **OpenShift Data Foundation** (encrypted) | APP.4.4.A20 |
 
 Bold items are Red Hat products. Most of the supply-chain blocks are bundled in **Red Hat Advanced Developer Suite – software supply chain**.
+
+## Tool requirements catalogue
+
+Every tool is selected against this catalogue, and a selection record is kept for each one (USER.PM.A.2, B.1–B.2, APP.6.A1–A3, A.7).
+
+| # | Requirement | Weight |
+|---|-------------|--------|
+| T1 | Runs fully disconnected on OpenShift; installed from signed artifacts | must |
+| T2 | SSO via OIDC (Keycloak); RBAC mapped from groups; no local admin accounts in daily use | must |
+| T3 | Audit log of security-relevant actions, exportable to SIEM | must |
+| T4 | Vendor support and security advisories (CSAF) for the whole operating period | must |
+| T5 | Backup and restore procedure; HA option | must |
+| T6 | Plug-ins can be restricted to an allow-list | must, if plug-ins exist |
+| T7 | Data encrypted in transit and at rest | must |
+| T8 | Supported by Red Hat Developer Hub and OpenShift Pipelines integrations | should |
+| T9 | Proven in the public sector; certifications (e.g. BSI C5, CC) | should |
+
+| Tool slot | Candidate | Selection record |
+|-----------|-----------|------------------|
+| Source control | GitLab self-managed | open |
+| Secret store | e.g. HashiCorp Vault | open |
+| Dependency proxy | e.g. Sonatype Nexus | open |
+| Malware engines (import) | two vendors | open |
+| Red Hat products | as listed above | one record for the Red Hat portfolio |
 
 ## Component view
 
@@ -87,6 +112,8 @@ sequenceDiagram
   participant S as ACS
   participant C as Conforma
   actor PO as Product owner
+  participant RS as Release signer (Services)
+  participant H as HSM
 
   D->>G: Merge request (signed commits)
   G->>G: Reviewer approves (not author)
@@ -101,10 +128,13 @@ sequenceDiagram
   C-->>P: Pass / fail
   P->>Q: Promote to test repo
   Note over P,Q: Deploy to test cluster, run tests
-  PO->>P: Approve release
-  P->>T: Release signature (HSM key)
-  P->>Q: Tag release version
-  P->>A: Publish VEX / advisory
+  PO->>G: Approve release (protected environment)
+  G->>RS: Start release pipeline
+  RS->>C: Re-verify artifact
+  RS->>H: Sign with release key
+  RS->>T: Record in Rekor
+  RS->>Q: Tag release (immutable)
+  RS->>A: Publish VEX / advisory
 ```
 
-Step 9–11 is the release gate. Images that fail are never promoted. ACS admission control on all clusters refuses unsigned images (SYS.1.6.A13).
+Steps 9–11 are the build gate, and steps 13–19 the release gate. The Build cluster never talks to the HSM. Only the release signer on the Services security nodes does, and only after the PO's approval is recorded in GitLab. Images that fail are never promoted. ACS admission control on all clusters refuses unsigned images (SYS.1.6.A13).
