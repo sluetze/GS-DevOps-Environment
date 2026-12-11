@@ -1,4 +1,4 @@
-# 5 Security Architecture
+# 6 Security Architecture
 
 ## Trust boundaries
 
@@ -21,6 +21,7 @@ flowchart LR
     REG[Quay release repos]
   end
   subgraph TB4[Very high trust]
+    HUB[Hub + hosted control planes<br/>Admin network]
     KEY[HSM release key]
     REKOR[Rekor log]
   end
@@ -29,6 +30,7 @@ flowchart LR
   GIT == reviewed merge ==> BUILD
   BUILD == signed ==> REG
   REG == release approval ==> KEY
+  BUILD -. outbound only .-> HUB
 ```
 
 Each `==>` arrow is a control point. Content only crosses it after a check (review, signature, scan, approval).
@@ -47,6 +49,7 @@ flowchart LR
 - One identity per person; groups from AD drive RBAC in every tool (ORP.4.A18).
 - MFA for all users; hardware tokens for admins (ORP.4.A21, USER.PM.C10).
 - Admin accounts separate from daily accounts (OPS.1.1.2.A22). `kubeadmin` removed after install.
+- The Hub and hosted control planes use a separate admin Keycloak in the Admin network. User identities cannot log in there.
 - Break-glass account sealed, use alarmed in SIEM.
 - Quarterly access recertification exported from Keycloak and RBAC (ORP.4.A3, PROD.PM.C.4).
 
