@@ -1,0 +1,17 @@
+{
+  "terminal.integrated.profiles.linux": {
+    "bash (recorded)": {
+      "path": "/usr/bin/tlog-rec-session",
+      "icon": "record"
+    },
+    "bash": null,
+    "sh": null,
+    "tmux": null,
+    "pwsh": null
+  },
+  "terminal.integrated.defaultProfile.linux": "bash (recorded)",
+  "terminal.integrated.automationProfile.linux": {
+    "path": "/usr/bin/tlog-rec-session"
+  },
+  "terminal.integrated.inheritEnv": true
+}

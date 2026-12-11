@@ -1,0 +1,60 @@
+# Session-recording OpenShift AI workbench
+#
+# Rebuilds a default OpenShift AI workbench image (code-server or JupyterLab)
+# with every interactive terminal wrapped in tlog-rec-session. Recordings are
+# written as JSON lines to the container's stdout, so OpenShift Logging
+# (Vector/ClusterLogForwarder) ships them to the SIEM with pod, namespace and
+# user metadata.
+#
+# The upstream images are built hermetically by Red Hat (opendatahub-io/notebooks).
+# This file layers on top of them instead of forking that build, so the
+# supported image, its packages and its CVE fixes stay unchanged.
+#
+#   podman build -f Containerfile --build-arg-file build-args/codeserver.conf -t workbench-codeserver-tlog .
+#   podman build -f Containerfile --build-arg-file build-args/jupyter-minimal.conf -t workbench-jupyter-tlog .
+
+ARG BASE_IMAGE=registry.redhat.io/rhoai/odh-workbench-codeserver-datascience-cpu-py312-rhel9:v3.6.0-1793392432@sha256:2469d749ebc76b50562e237d57e67dc11bf4b4f32c01260d9023faf877c64746
+FROM ${BASE_IMAGE}
+
+# Original start command of the base image (setting ENTRYPOINT clears the inherited CMD).
+ARG WORKBENCH_CMD=/opt/app-root/bin/run-code-server.sh
+
+LABEL summary="OpenShift AI workbench with tlog terminal session recording" \
+      io.k8s.display-name="Workbench (session recording)" \
+      io.openshift.tags="workbench,tlog,session-recording"
+
+USER 0
+
+# tlog is in RHEL 9 / CentOS Stream 9 AppStream, not in the UBI repos.
+# RHEL-based images need an entitled build (subscription secret mounted into the build).
+# nss_wrapper gives the random OpenShift UID a passwd entry; tlog refuses to record without one.
+RUN dnf install -y --setopt=tsflags=nodocs tlog nss_wrapper \
+ && dnf clean all && rm -rf /var/cache/dnf
+
+# Recorder configuration: root-owned and read-only for the workbench user.
+COPY --chown=0:0 --chmod=0444 tlog-rec-session.conf /etc/tlog/tlog-rec-session.conf
+COPY --chown=0:0 --chmod=0444 vscode-machine-settings.json /etc/workbench-tlog/vscode-machine-settings.json
+COPY --chown=0:0 --chmod=0444 jupyter-tlog.json /etc/jupyter/jupyter_server_config.d/zz-tlog.json
+COPY --chown=0:0 --chmod=0555 workbench-entrypoint.sh /usr/local/bin/workbench-entrypoint
+
+# - Drop setuid/setgid: under the restricted-v2 SCC (no_new_privs) they are ignored anyway,
+#   and the behaviour must not depend on the SCC.
+# - Make the session lock directory unwritable. In a container every process shares the
+#   unset audit session ID (4294967295), so the first terminal would take the lock and every
+#   later terminal would run unrecorded. Without a lock tlog records every session.
+RUN chown 0:0 /usr/bin/tlog-rec-session && chmod 0755 /usr/bin/tlog-rec-session \
+ && rm -rf /var/run/tlog && mkdir -p /var/run/tlog && chown 0:0 /var/run/tlog && chmod 0555 /var/run/tlog \
+ && chown -R 0:0 /etc/tlog && chmod 0555 /etc/tlog \
+ && tlog-rec-session --version
+
+# Every program that honours $SHELL (code-server, VS Code, terminado, tmux, ...) starts
+# the recorder, which then starts the real shell.
+ENV SHELL=/usr/bin/tlog-rec-session \
+    TLOG_REC_SESSION_SHELL=/bin/bash \
+    WORKBENCH_CMD=${WORKBENCH_CMD}
+
+USER 1001
+WORKDIR /opt/app-root/src
+
+ENTRYPOINT ["/usr/local/bin/workbench-entrypoint"]
+CMD []

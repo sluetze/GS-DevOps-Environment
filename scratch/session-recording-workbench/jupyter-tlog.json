@@ -1,0 +1,7 @@
+{
+  "ServerApp": {
+    "terminado_settings": {
+      "shell_command": ["/usr/bin/tlog-rec-session"]
+    }
+  }
+}
