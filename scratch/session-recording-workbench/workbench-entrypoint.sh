@@ -42,6 +42,12 @@ else
     tail -n +1 -F "${TLOG_SINK}" 2>/dev/null &
 fi
 
+# tlog's session lock must fail, otherwise only the first terminal is recorded.
+if [ -w /var/run/tlog ] || [ -u /usr/bin/tlog-rec-session ]; then
+    echo "FATAL: tlog session lock is usable; terminals after the first would not be recorded." >&2
+    exit 1
+fi
+
 # code-server: Machine settings take precedence over User settings. They are
 # rewritten on every start so that edits do not survive a restart.
 machine_dir="${HOME:-/opt/app-root/src}/.local/share/code-server/Machine"

@@ -1,0 +1,58 @@
+# Docker-strategy build of the session-recording workbench on OpenShift.
+# Needs the entitlement secret in this namespace (see README) because tlog
+# comes from RHEL AppStream.
+apiVersion: build.openshift.io/v1
+kind: BuildConfig
+metadata:
+  name: jupyter-minimal-tlog
+  namespace: workbench-images
+spec:
+  runPolicy: Serial
+  source:
+    type: Git
+    git:
+      uri: https://github.com/sluetze/gs-devops-environment.git
+      ref: main
+    contextDir: scratch/session-recording-workbench
+  strategy:
+    type: Docker
+    dockerStrategy:
+      dockerfilePath: Containerfile
+      # Replaces the FROM image of the Containerfile.
+      from:
+        kind: ImageStreamTag
+        name: rhoai-jupyter-minimal:3.6
+      buildArgs:
+        - name: WORKBENCH_CMD
+          value: /opt/app-root/bin/start-notebook.sh
+      volumes:
+        - name: etc-pki-entitlement
+          mounts:
+            - destinationPath: /etc/pki/entitlement
+          source:
+            type: Secret
+            secret:
+              secretName: etc-pki-entitlement
+        # Satellite or repository mirror instead of the Red Hat CDN:
+        # - name: yum-repos
+        #   mounts:
+        #     - destinationPath: /etc/yum.repos.d
+        #   source:
+        #     type: ConfigMap
+        #     configMap:
+        #       name: yum-repos
+  output:
+    to:
+      kind: ImageStreamTag
+      name: jupyter-minimal-tlog:latest
+  triggers:
+    - type: ConfigChange
+    # Rebuild when the pinned base image is changed.
+    - type: ImageChange
+      imageChange: {}
+  resources:
+    requests:
+      cpu: 500m
+      memory: 1Gi
+    limits:
+      memory: 4Gi
