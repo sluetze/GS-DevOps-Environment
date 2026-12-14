@@ -15,18 +15,40 @@ The upstream images ([opendatahub-io/notebooks](https://github.com/opendatahub-i
 | `vscode-machine-settings.json` | Pins the VS Code terminal profile and the task (automation) profile to the recorder; rewritten on every start |
 | `jupyter-tlog.json` | Sets terminado's shell command for JupyterLab terminals |
 | `workbench-entrypoint.sh` | Adds a passwd entry for the random UID, points the recorder at PID 1's stdout (or a file copied there by `tail`), refuses to start if recording was reconfigured via env, then runs the original start command |
-| `/var/run/tlog` read-only, setuid bit removed | In a container all processes share the unset audit session ID, so tlog's per-session lock would leave every terminal after the first unrecorded |
+| setuid bit removed from `tlog-rec-session` | In a container all processes share the unset audit session ID, so tlog's per-session lock would leave every terminal after the first unrecorded. Without the bit the lock always fails and every terminal is recorded; the entrypoint refuses to start otherwise |
 
-## Build
+## Build on OpenShift
 
-`tlog` is in RHEL 9 / CentOS Stream 9 AppStream, not in UBI. Build with a RHEL subscription (entitled build on OpenShift, or a subscribed host).
+`openshift/` holds a Docker-strategy BuildConfig per variant. The Containerfile only uses features of the OpenShift Docker build strategy (no `COPY --chmod`, heredocs or `RUN --mount`).
+
+| Manifest | Purpose |
+|---|---|
+| `base-imagestreams.yaml` | Imports the RHOAI base images by digest with `referencePolicy: Local`, so the build pulls through the internal registry (cluster pull secret, mirror via IDMS) |
+| `buildconfig-*.yaml` | Builds from Git (`contextDir: scratch/session-recording-workbench`), mounts the entitlement secret, rebuilds when the base tag changes |
+| `output-imagestreams.yaml`, `rbac.yaml` | Build output in `workbench-images`; all service accounts may pull it (workbench pods run in the users' projects) |
+| `workbench-imagestreams.yaml` | Registers both images as workbench images in the OpenShift AI dashboard (`redhat-ods-applications`) |
+
+`tlog` comes from RHEL 9 AppStream, not UBI, so the build needs entitlement certificates. Copy them from the cluster (needs cluster-admin; [Red Hat docs](https://docs.redhat.com/en/documentation/openshift_container_platform/4.22/html/builds_using_buildconfig/running-entitled-builds)):
+
+```sh
+oc apply -f openshift/namespace.yaml
+oc get secret etc-pki-entitlement -n openshift-config-managed -o json \
+  | jq 'del(.metadata) | .metadata.name="etc-pki-entitlement"' \
+  | oc apply -n workbench-images -f -
+oc apply -k openshift/                  # the ConfigChange trigger starts both builds
+oc logs -f bc/codeserver-tlog -n workbench-images
+```
+
+With Satellite or a repository mirror, mount a `.repo` ConfigMap at `/etc/yum.repos.d` instead (commented out in the BuildConfigs). The BuildConfigs build from `main`; change `ref` to build another branch.
+
+Locally on a subscribed RHEL host:
 
 ```sh
 podman build -f Containerfile --build-arg-file build-args/codeserver.conf -t workbench-codeserver-tlog .
 podman build -f Containerfile --build-arg-file build-args/jupyter-minimal.conf -t workbench-jupyter-tlog .
 ```
 
-Import the result as a custom workbench image in OpenShift AI. Replay a session from the SIEM export with `tlog-play -r file -i recordings.jsonl`, filtered by the `rec` field.
+Replay a session from the SIEM export with `tlog-play -r file -i recordings.jsonl`, filtered by the `rec` field.
 
 ## Not recorded
 

@@ -1,0 +1,52 @@
+# Registers the built images as workbench images in the OpenShift AI dashboard
+# (same mechanism as a custom image added under Settings > Workbench images).
+# Change the namespace if your OpenShift AI applications namespace differs.
+apiVersion: image.openshift.io/v1
+kind: ImageStream
+metadata:
+  name: codeserver-tlog
+  namespace: redhat-ods-applications
+  labels:
+    opendatahub.io/notebook-image: "true"
+    opendatahub.io/dashboard: "true"
+  annotations:
+    opendatahub.io/notebook-image-name: "Code Server | Data Science | CPU | Python 3.12 | Session recording"
+    opendatahub.io/notebook-image-desc: "Default code-server workbench with tlog terminal session recording to central logging."
+    opendatahub.io/notebook-image-url: "https://github.com/sluetze/gs-devops-environment/tree/main/scratch/session-recording-workbench"
+spec:
+  lookupPolicy:
+    local: true
+  tags:
+    - name: latest
+      from:
+        # Follows every new build; pods pull from workbench-images (see rbac.yaml).
+        kind: ImageStreamTag
+        namespace: workbench-images
+        name: codeserver-tlog:latest
+      referencePolicy:
+        type: Source
+---
+apiVersion: image.openshift.io/v1
+kind: ImageStream
+metadata:
+  name: jupyter-minimal-tlog
+  namespace: redhat-ods-applications
+  labels:
+    opendatahub.io/notebook-image: "true"
+    opendatahub.io/dashboard: "true"
+  annotations:
+    opendatahub.io/notebook-image-name: "Jupyter | Minimal | CPU | Python 3.12 | Session recording"
+    opendatahub.io/notebook-image-desc: "Default minimal JupyterLab workbench with tlog terminal session recording to central logging."
+    opendatahub.io/notebook-image-url: "https://github.com/sluetze/gs-devops-environment/tree/main/scratch/session-recording-workbench"
+spec:
+  lookupPolicy:
+    local: true
+  tags:
+    - name: latest
+      from:
+        # Follows every new build; pods pull from workbench-images (see rbac.yaml).
+        kind: ImageStreamTag
+        namespace: workbench-images
+        name: jupyter-minimal-tlog:latest
+      referencePolicy:
+        type: Source
