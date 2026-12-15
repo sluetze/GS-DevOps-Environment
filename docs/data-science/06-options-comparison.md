@@ -35,6 +35,8 @@ Rating: ++ strong, + good, o neutral, – weak, –– blocking or near-blocking
 | ADR-DS-07 | Models are released as signed OCI ModelCar images through the existing release gate | Copy model files to serving | Reuses TAS, TPA, Conforma, admission control (PROD.REL.1) |
 | ADR-DS-08 | Only safetensors or ONNX model formats cross the airlock and the mirror zone; pickle-based formats are refused | Scan pickle files | Pickle runs code on load (OPS.1.1.4) |
 | ADR-DS-09 | No backups of data science datasets; re-provision instead | Back up buckets | Fewer copies of D2 data; deletion becomes simple (CON.6) |
+| ADR-DS-10 | **Red Hat OpenShift AI** is the data science platform; only the components a cluster needs are `Managed` | Plain JupyterHub, Kubeflow upstream, Dev Spaces for notebooks | Supported, disconnected, integrated with KServe, Kueue, model registry and ModelCar; fits P9 and the tool requirements catalogue |
+| ADR-DS-11 | Data science projects are created by GitOps only, never by self-service in the dashboard | Dashboard self-service | Project = approved data request (DS2); RBAC and bucket bound to the approval |
 
 ## Gap analysis (baseline → target, Option B + B+)
 
@@ -60,7 +62,7 @@ gantt
   WP-DS4 Roles, DPIA template, data request + airlock process :g1, 2027-06, 2M
   WP-DS6 ISMS update, GS-Check rows, works council         :g2, after g1, 2M
   section Platform
-  WP-DS1 DS cluster, HCP pool C, OpenShift AI, Kata, ODF  :p1, 2027-07, 2M
+  WP-DS1 DS cluster, HCP pool C, OpenShift AI (DS-9), Kata, ODF  :p1, 2027-07, 2M
   WP-DS2 Zones U5, D2 VDI, P-DP, flows F12-F15            :p2, 2027-07, 2M
   WP-DS5 ModelCar release, ML-BOM, model import rules      :p3, after p1, 1M
   section Production side
