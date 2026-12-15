@@ -1,6 +1,6 @@
 # Data Science Architecture: working with production data
 
-An **additional architecture** on top of the [DevOps Environment](../../README.md). Data science projects need production data. This architecture compares two ways to provide it and recommends one.
+An **additional architecture** on top of the [DevOps Environment](../../README.md), built around **Red Hat OpenShift AI** as the platform for data science development. Data science projects need production data. This architecture compares two ways to provide it and recommends one.
 
 | Option | Idea |
 |--------|------|
@@ -42,8 +42,11 @@ flowchart LR
 | DS-6 | [Option comparison and decision](06-options-comparison.md) | E | Criteria, ADRs, gap analysis, work packages |
 | DS-7 | [Compliance Mapping](07-compliance-mapping.md) | Requirements Mgmt | Protection needs, modelling, Grundschutz and TR-03185 per option |
 | DS-8 | [Risk Analysis](08-risk-analysis.md) | Requirements Mgmt | BSI 200-3 analysis for data science and ML threats, per option |
+| DS-9 | [OpenShift AI Platform](09-openshift-ai-platform.md) | C/D | OpenShift AI components per cluster, project model, workbenches, pipelines, training, model registry, serving, identity, disconnected install, hardening |
 
 ## Red Hat products added
+
+OpenShift AI is the core. [DS-9](09-openshift-ai-platform.md) describes how it is cut per cluster and hardened.
 
 | Product | Used for |
 |---------|----------|

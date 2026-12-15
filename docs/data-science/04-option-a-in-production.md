@@ -59,6 +59,8 @@ flowchart TB
   Q -- signed model release --> KS
 ```
 
+The enclave runs the same OpenShift AI build as the Data Science cluster of Option B, with the same project model, images and admission rules ([DS-9](09-openshift-ai-platform.md#component-states-per-cluster)). Differences: confidential instead of plain Kata runtime, data through database connections to masked views instead of project buckets.
+
 ## Safeguards
 
 ### Data access
