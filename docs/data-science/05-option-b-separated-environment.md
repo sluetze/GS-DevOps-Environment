@@ -59,6 +59,8 @@ flowchart TB
 
 ## Components
 
+The Data Science cluster is an OpenShift AI cluster. Its components, project model and hardening are in [DS-9](09-openshift-ai-platform.md).
+
 | ABB | SBB | Notes |
 |-----|-----|-------|
 | Data provisioning | Pipeline in the production provisioning zone (OpenShift Pipelines or a batch job), pseudonymisation engine (tool slot), production vault/HSM | Run by production operations. Profiles and requests from Git |
