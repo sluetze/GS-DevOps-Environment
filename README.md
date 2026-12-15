@@ -34,6 +34,10 @@ The documents follow the TOGAF ADM phases.
 | 9 | [Risk Analysis](docs/09-risk-analysis.md) | Requirements Mgmt | BSI 200-3 analysis for HCP, Sigstore, Hub |
 | 10 | [Policies](docs/10-policies.md) | Governance | Key policy settings: logging, keys, backup/DR, patching, hardening, import |
 
+## Additional architecture: data science with production data
+
+[`docs/data-science/`](docs/data-science/README.md) extends this architecture for data science projects that need production data. It compares **Option A** (work in a safeguarded enclave inside production) with **Option B** (a separate Data Science cluster that receives a minimised, pseudonymised subset) and recommends B with a controlled code-to-data extension. All rules of this architecture apply there unchanged.
+
 Working papers for the audit are in [`compliance/`](compliance): the Grundschutz-Check (`grundschutz-check.csv`) and the TR-03185 evidence list (`tr-03185-evidence.csv`).
 
 ## Sources
