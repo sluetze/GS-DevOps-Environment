@@ -1,0 +1,37 @@
+# Upstream Red Hat OpenShift AI workbench images, pinned by version tag.
+# The cluster pull secret is used for the import; referencePolicy Local lets
+# the build pull them through the internal registry without a registry.redhat.io
+# secret in this namespace. In a disconnected cluster the ImageDigestMirrorSet
+# redirects the import to the mirror. ImageChange on the BuildConfigs rebuilds
+# when the imported tag resolves to a new digest.
+apiVersion: image.openshift.io/v1
+kind: ImageStream
+metadata:
+  name: rhoai-codeserver-datascience
+  namespace: workbench-images
+spec:
+  lookupPolicy:
+    local: false
+  tags:
+    - name: "3.5.5"
+      from:
+        kind: DockerImage
+        name: registry.redhat.io/rhoai/odh-workbench-codeserver-datascience-cpu-py312-rhel9:v3.5.5
+      referencePolicy:
+        type: Local
+---
+apiVersion: image.openshift.io/v1
+kind: ImageStream
+metadata:
+  name: rhoai-jupyter-minimal
+  namespace: workbench-images
+spec:
+  lookupPolicy:
+    local: false
+  tags:
+    - name: "3.5.5"
+      from:
+        kind: DockerImage
+        name: registry.redhat.io/rhoai/odh-workbench-jupyter-minimal-cpu-py312-rhel9:v3.5.5
+      referencePolicy:
+        type: Local

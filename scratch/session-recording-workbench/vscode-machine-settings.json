@@ -1,0 +1,29 @@
+{
+  "terminal.integrated.profiles.linux": {
+    "bash (recorded)": {
+      "path": "/usr/bin/tlog-rec-session",
+      "icon": "record"
+    },
+    "bash": null,
+    "bash (2)": null,
+    "sh": null,
+    "sh (2)": null,
+    "ksh": null,
+    "ksh (2)": null,
+    "rksh": null,
+    "rksh (2)": null,
+    "zsh": null,
+    "fish": null,
+    "csh": null,
+    "tcsh": null,
+    "dash": null,
+    "tmux": null,
+    "pwsh": null,
+    "JavaScript Debug Terminal": null
+  },
+  "terminal.integrated.defaultProfile.linux": "bash (recorded)",
+  "terminal.integrated.automationProfile.linux": {
+    "path": "/usr/bin/tlog-rec-session"
+  },
+  "terminal.integrated.inheritEnv": true
+}
