@@ -92,7 +92,10 @@ RUN set -eux; \
     chmod 0755 /usr/lib64/libutempter-stub.so; \
     chown 0:0 /usr/bin/tlog-rec-session; chmod 0755 /usr/bin/tlog-rec-session; \
     test ! -u /usr/bin/tlog-rec-session; \
-    tlog-rec-session --version
+    tlog-rec-session --version; \
+    # code-server scans /etc/shells and lists every path (/bin/bash and /usr/bin/bash →
+    # "bash" + "bash (2)"). Keep only the recorder so detected shells do not reappear.
+    printf '%s\n' /usr/bin/tlog-rec-session > /etc/shells
 
 # Every program that honours $SHELL (code-server, VS Code, terminado, tmux, ...) starts
 # the recorder, which then starts the real shell.
