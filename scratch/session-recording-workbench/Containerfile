@@ -17,7 +17,7 @@
 # Only Dockerfile features supported by the OpenShift Docker build strategy are
 # used (no COPY --chmod, no heredocs, no RUN --mount).
 
-ARG BASE_IMAGE=registry.redhat.io/rhoai/odh-workbench-codeserver-datascience-cpu-py312-rhel9:v3.6.0-1793392432@sha256:2469d749ebc76b50562e237d57e67dc11bf4b4f32c01260d9023faf877c64746
+ARG BASE_IMAGE=registry.redhat.io/rhoai/odh-workbench-codeserver-datascience-cpu-py312-rhel9:v3.5.5
 FROM ${BASE_IMAGE}
 
 # Original start command of the base image (setting ENTRYPOINT clears the inherited CMD).
@@ -39,15 +39,35 @@ COPY workbench-entrypoint.sh /usr/local/bin/workbench-entrypoint
 #   entitlement certificates are mounted at /etc/pki/entitlement by the BuildConfig; the
 #   /etc/rhsm-host link must be removed first so dnf uses them (and is restored afterwards).
 #   A repo file for Satellite or a mirror can be mounted into /etc/yum.repos.d instead.
+# - code-server base: subscription-manager dnf plugin crashes (Py3.12), so write a small
+#   AppStream EUS repo that uses the mounted entitlement.pem pair explicitly.
 # - nss_wrapper gives the random OpenShift UID a passwd entry; tlog refuses to record without
 #   one. The code-server image already has it, the Jupyter images do not.
 RUN set -eux; \
     had_rhsm_host=false; \
     if [ -e /etc/rhsm-host ] || [ -L /etc/rhsm-host ]; then had_rhsm_host=true; rm -rf /etc/rhsm-host; fi; \
+    # Workbench bases ship a huge redhat.repo with no sslclientcert lines; entitlement is
+    # supposed to come from the subscription-manager dnf plugin. That plugin crashes on the
+    # code-server image (Py3.12 vs rhsm built for 3.9), so CDN calls go unauthenticated → 403.
+    # Also avoid enabling *-rhui-* repos (wrong for cluster entitlements).
+    ls -l /etc/pki/entitlement/; \
+    printf '%s\n' \
+      '[workbench-appstream-eus]' \
+      'name=RHEL 9 AppStream EUS (OpenShift entitled build)' \
+      'baseurl=https://cdn.redhat.com/content/eus/rhel9/9.6/x86_64/appstream/os' \
+      'enabled=1' \
+      'gpgcheck=1' \
+      'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-redhat-release' \
+      'sslverify=1' \
+      'sslcacert=/etc/rhsm/ca/redhat-uep.pem' \
+      'sslclientcert=/etc/pki/entitlement/entitlement.pem' \
+      'sslclientkey=/etc/pki/entitlement/entitlement-key.pem' \
+      > /etc/yum.repos.d/workbench-entitled-appstream.repo; \
     pkgs="tlog"; \
     ls /usr/lib64/libnss_wrapper.so* >/dev/null 2>&1 || pkgs="${pkgs} nss_wrapper-libs"; \
-    dnf install -y --setopt=tsflags=nodocs ${pkgs}; \
+    dnf install -y --disablerepo='*' --enablerepo='workbench-appstream-eus' --setopt=tsflags=nodocs ${pkgs}; \
     dnf clean all; rm -rf /var/cache/dnf /var/cache/yum; \
+    rm -f /etc/yum.repos.d/workbench-entitled-appstream.repo; \
     if [ "${had_rhsm_host}" = true ]; then ln -s /run/secrets/rhsm /etc/rhsm-host; fi
 
 # Permissions
@@ -76,4 +96,5 @@ USER 1001
 WORKDIR /opt/app-root/src
 
 ENTRYPOINT ["/usr/local/bin/workbench-entrypoint"]
-CMD []
+# Do not set CMD. An empty CMD [] is stored by OpenShift's Docker strategy as
+# ["/bin/sh","-c","null"]; the entrypoint strips that if it still appears.

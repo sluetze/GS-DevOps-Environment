@@ -23,7 +23,7 @@ The upstream images ([opendatahub-io/notebooks](https://github.com/opendatahub-i
 
 | Manifest | Purpose |
 |---|---|
-| `base-imagestreams.yaml` | Imports the RHOAI base images by digest with `referencePolicy: Local`, so the build pulls through the internal registry (cluster pull secret, mirror via IDMS) |
+| `base-imagestreams.yaml` | Imports the RHOAI base images by version tag (`v3.5.5`) with `referencePolicy: Local`, so the build pulls through the internal registry (cluster pull secret, mirror via IDMS) |
 | `buildconfig-*.yaml` | Builds from Git (`contextDir: scratch/session-recording-workbench`), mounts the entitlement secret, rebuilds when the base tag changes |
 | `output-imagestreams.yaml`, `rbac.yaml` | Build output in `workbench-images`; all service accounts may pull it (workbench pods run in the users' projects) |
 | `workbench-imagestreams.yaml` | Registers both images as workbench images in the OpenShift AI dashboard (`redhat-ods-applications`) |
@@ -32,14 +32,17 @@ The upstream images ([opendatahub-io/notebooks](https://github.com/opendatahub-i
 
 ```sh
 oc apply -f openshift/namespace.yaml
+# Use create, not apply: apply stores the whole object in
+# kubectl.kubernetes.io/last-applied-configuration and entitlement
+# certs exceed the 256Ki annotation limit.
 oc get secret etc-pki-entitlement -n openshift-config-managed -o json \
-  | jq 'del(.metadata) | .metadata.name="etc-pki-entitlement"' \
-  | oc apply -n workbench-images -f -
+  | jq '{apiVersion, kind, type, data, metadata: {name: "etc-pki-entitlement"}}' \
+  | oc create -n workbench-images -f -
 oc apply -k openshift/                  # the ConfigChange trigger starts both builds
 oc logs -f bc/codeserver-tlog -n workbench-images
 ```
 
-With Satellite or a repository mirror, mount a `.repo` ConfigMap at `/etc/yum.repos.d` instead (commented out in the BuildConfigs). The BuildConfigs build from `main`; change `ref` to build another branch.
+With Satellite or a repository mirror, mount a `.repo` ConfigMap at `/etc/yum.repos.d` instead (commented out in the BuildConfigs). The BuildConfigs build from `claude/session-recording-workbench-1797025595` (path not on `main` yet); change `ref` after merge.
 
 Locally on a subscribed RHEL host:
 

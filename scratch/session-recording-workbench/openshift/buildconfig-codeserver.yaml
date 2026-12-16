@@ -12,7 +12,7 @@ spec:
     type: Git
     git:
       uri: https://github.com/sluetze/gs-devops-environment.git
-      ref: main
+      ref: claude/session-recording-workbench-1797025595
     contextDir: scratch/session-recording-workbench
   strategy:
     type: Docker
@@ -21,7 +21,7 @@ spec:
       # Replaces the FROM image of the Containerfile.
       from:
         kind: ImageStreamTag
-        name: rhoai-codeserver-datascience:3.6
+        name: rhoai-codeserver-datascience:3.5.5
       buildArgs:
         - name: WORKBENCH_CMD
           value: /opt/app-root/bin/run-code-server.sh

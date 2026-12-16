@@ -54,6 +54,13 @@ machine_dir="${HOME:-/opt/app-root/src}/.local/share/code-server/Machine"
 mkdir -p "${machine_dir}"
 cp -f /etc/workbench-tlog/vscode-machine-settings.json "${machine_dir}/settings.json"
 
+# OpenShift's Docker build strategy serializes an empty image CMD as
+# ["/bin/sh","-c","null"]. Drop that artifact so it is not treated as a
+# command override (would exec the literal "null" and exit 127).
+if [ "$#" -eq 3 ] && [ "$1" = "/bin/sh" ] && [ "$2" = "-c" ] && [ "$3" = "null" ]; then
+    set --
+fi
+
 # Arguments that look like options go to the workbench command; anything else replaces it.
 if [ "$#" -gt 0 ] && [ "${1#-}" = "$1" ]; then
     exec "$@"
