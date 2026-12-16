@@ -32,7 +32,9 @@ USER 0
 COPY tlog-rec-session.conf /etc/tlog/tlog-rec-session.conf
 COPY vscode-machine-settings.json /etc/workbench-tlog/vscode-machine-settings.json
 COPY jupyter-tlog.json /etc/jupyter/jupyter_server_config.d/zz-tlog.json
+COPY jupyter-tlog.json /opt/app-root/etc/jupyter/jupyter_server_config.d/zz-tlog.json
 COPY workbench-entrypoint.sh /usr/local/bin/workbench-entrypoint
+COPY utempter-stub.c /usr/local/src/utempter-stub.c
 
 # Packages
 # - tlog is in RHEL 9 / CentOS Stream 9 AppStream, not in the UBI repos. On OpenShift the
@@ -43,6 +45,8 @@ COPY workbench-entrypoint.sh /usr/local/bin/workbench-entrypoint
 #   AppStream EUS repo that uses the mounted entitlement.pem pair explicitly.
 # - nss_wrapper gives the random OpenShift UID a passwd entry; tlog refuses to record without
 #   one. The code-server image already has it, the Jupyter images do not.
+# - gcc is temporary: builds libutempter-stub.so so tlog can open a PTY under no_new_privs
+#   (setgid utempter helper is ignored and would abort the I/O tap).
 RUN set -eux; \
     had_rhsm_host=false; \
     if [ -e /etc/rhsm-host ] || [ -L /etc/rhsm-host ]; then had_rhsm_host=true; rm -rf /etc/rhsm-host; fi; \
@@ -63,9 +67,11 @@ RUN set -eux; \
       'sslclientcert=/etc/pki/entitlement/entitlement.pem' \
       'sslclientkey=/etc/pki/entitlement/entitlement-key.pem' \
       > /etc/yum.repos.d/workbench-entitled-appstream.repo; \
-    pkgs="tlog"; \
+    pkgs="tlog gcc"; \
     ls /usr/lib64/libnss_wrapper.so* >/dev/null 2>&1 || pkgs="${pkgs} nss_wrapper-libs"; \
     dnf install -y --disablerepo='*' --enablerepo='workbench-appstream-eus' --setopt=tsflags=nodocs ${pkgs}; \
+    gcc -shared -fPIC -o /usr/lib64/libutempter-stub.so /usr/local/src/utempter-stub.c; \
+    dnf remove -y gcc; \
     dnf clean all; rm -rf /var/cache/dnf /var/cache/yum; \
     rm -f /etc/yum.repos.d/workbench-entitled-appstream.repo; \
     if [ "${had_rhsm_host}" = true ]; then ln -s /run/secrets/rhsm /etc/rhsm-host; fi
@@ -78,19 +84,22 @@ RUN set -eux; \
 #   the first unrecorded. Without the bits the lock always fails and every terminal is recorded
 #   (the entrypoint checks this at start).
 RUN set -eux; \
-    chown -R 0:0 /etc/tlog /etc/workbench-tlog /etc/jupyter/jupyter_server_config.d/zz-tlog.json /usr/local/bin/workbench-entrypoint; \
+    chown -R 0:0 /etc/tlog /etc/workbench-tlog /etc/jupyter/jupyter_server_config.d/zz-tlog.json /usr/local/bin/workbench-entrypoint /usr/lib64/libutempter-stub.so; \
     chmod 0555 /etc/tlog /etc/workbench-tlog; \
     chmod 0444 /etc/tlog/tlog-rec-session.conf /etc/workbench-tlog/vscode-machine-settings.json /etc/jupyter/jupyter_server_config.d/zz-tlog.json; \
     chmod 0555 /usr/local/bin/workbench-entrypoint; \
+    chmod 0755 /usr/lib64/libutempter-stub.so; \
     chown 0:0 /usr/bin/tlog-rec-session; chmod 0755 /usr/bin/tlog-rec-session; \
     test ! -u /usr/bin/tlog-rec-session; \
     tlog-rec-session --version
 
 # Every program that honours $SHELL (code-server, VS Code, terminado, tmux, ...) starts
 # the recorder, which then starts the real shell.
+# LD_PRELOAD: utempter stub (tlog I/O tap under no_new_privs) then jemalloc from the base image.
 ENV SHELL=/usr/bin/tlog-rec-session \
     TLOG_REC_SESSION_SHELL=/bin/bash \
-    WORKBENCH_CMD=${WORKBENCH_CMD}
+    WORKBENCH_CMD=${WORKBENCH_CMD} \
+    LD_PRELOAD=/usr/lib64/libutempter-stub.so:/usr/lib64/libjemalloc.so.2
 
 USER 1001
 WORKDIR /opt/app-root/src

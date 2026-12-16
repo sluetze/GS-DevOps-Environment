@@ -16,6 +16,7 @@ The upstream images ([opendatahub-io/notebooks](https://github.com/opendatahub-i
 | `jupyter-tlog.json` | Sets terminado's shell command for JupyterLab terminals |
 | `workbench-entrypoint.sh` | Adds a passwd entry for the random UID, points the recorder at PID 1's stdout (or a file copied there by `tail`), refuses to start if recording was reconfigured via env, then runs the original start command |
 | setuid bit removed from `tlog-rec-session` | In a container all processes share the unset audit session ID, so tlog's per-session lock would leave every terminal after the first unrecorded. Without the bit the lock always fails and every terminal is recorded; the entrypoint refuses to start otherwise |
+| `libutempter-stub.so` via `LD_PRELOAD` | `restricted-v2` sets `no_new_privs`, so the setgid `utempter` helper cannot run. tlog treats that as fatal (`Failed setting up the I/O tap`) and Jupyter/code-server terminals close with EOF. The stub makes `utempter_add_record` / `utempter_remove_record` succeed without writing utmp |
 
 ## Build on OpenShift
 

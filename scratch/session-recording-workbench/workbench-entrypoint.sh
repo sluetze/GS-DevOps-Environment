@@ -13,9 +13,16 @@ if ! getent passwd "$(id -u)" >/dev/null 2>&1; then
           echo "${USER_NAME:-default}:x:$(id -u):0:Workbench user:${HOME:-/opt/app-root/src}:/bin/bash"
         } > "${passwd_file}"
         export NSS_WRAPPER_PASSWD="${passwd_file}" NSS_WRAPPER_GROUP=/etc/group
-        export LD_PRELOAD="libnss_wrapper.so${LD_PRELOAD:+:${LD_PRELOAD}}"
+        # Keep utempter stub + jemalloc; add nss_wrapper for the random UID.
+        export LD_PRELOAD="/usr/lib64/libutempter-stub.so:libnss_wrapper.so:/usr/lib64/libjemalloc.so.2"
     fi
 fi
+
+# Ensure utempter stub is loaded (pod spec may override LD_PRELOAD to jemalloc only).
+case ":${LD_PRELOAD:-}:" in
+    *:/usr/lib64/libutempter-stub.so:*|*libutempter-stub.so:*) ;;
+    *) export LD_PRELOAD="/usr/lib64/libutempter-stub.so${LD_PRELOAD:+:${LD_PRELOAD}}" ;;
+esac
 
 # Refuse to start if recording was redirected through the pod spec.
 for var in TLOG_REC_SESSION_CONF_TEXT TLOG_REC_SESSION_CONF_FILE; do
