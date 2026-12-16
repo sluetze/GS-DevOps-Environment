@@ -45,8 +45,9 @@ COPY utempter-stub.c /usr/local/src/utempter-stub.c
 #   AppStream EUS repo that uses the mounted entitlement.pem pair explicitly.
 # - nss_wrapper gives the random OpenShift UID a passwd entry; tlog refuses to record without
 #   one. The code-server image already has it, the Jupyter images do not.
-# - gcc is temporary: builds libutempter-stub.so so tlog can open a PTY under no_new_privs
-#   (setgid utempter helper is ignored and would abort the I/O tap).
+# - Build libutempter-stub.so with the base image's gcc (already present). Do not dnf
+#   install/upgrade gcc: AppStream alone cannot satisfy libgcc/libgomp from BaseOS.
+#   The stub lets tlog open a PTY under no_new_privs (setgid utempter is ignored).
 RUN set -eux; \
     had_rhsm_host=false; \
     if [ -e /etc/rhsm-host ] || [ -L /etc/rhsm-host ]; then had_rhsm_host=true; rm -rf /etc/rhsm-host; fi; \
@@ -67,11 +68,11 @@ RUN set -eux; \
       'sslclientcert=/etc/pki/entitlement/entitlement.pem' \
       'sslclientkey=/etc/pki/entitlement/entitlement-key.pem' \
       > /etc/yum.repos.d/workbench-entitled-appstream.repo; \
-    pkgs="tlog gcc"; \
+    pkgs="tlog"; \
     ls /usr/lib64/libnss_wrapper.so* >/dev/null 2>&1 || pkgs="${pkgs} nss_wrapper-libs"; \
     dnf install -y --disablerepo='*' --enablerepo='workbench-appstream-eus' --setopt=tsflags=nodocs ${pkgs}; \
+    command -v gcc >/dev/null; \
     gcc -shared -fPIC -o /usr/lib64/libutempter-stub.so /usr/local/src/utempter-stub.c; \
-    dnf remove -y gcc; \
     dnf clean all; rm -rf /var/cache/dnf /var/cache/yum; \
     rm -f /etc/yum.repos.d/workbench-entitled-appstream.repo; \
     if [ "${had_rhsm_host}" = true ]; then ln -s /run/secrets/rhsm /etc/rhsm-host; fi
