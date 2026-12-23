@@ -1,0 +1,83 @@
+Control,Parameter,Value,Proposed by
+GC.1.1,Recognised standard,BSI Grundschutz++ (BSI-Standard 300-1),design
+ARCH.2.2,Criteria,"Source zone, destination zone, port and purpose from the flow table",design
+ARCH.2.6,Regularly,Daily (NetworkPolicy); quarterly (firewall rules),design
+ARCH.4.2,Responsible role,Network team; approved by merge request,design
+ARCH.5.1.10,Criteria,Allow-list of import sources,design
+ARCH.6.2,Recognised standard,BSI TR-02102,design
+ARCH.7.1,Virtual or physical,Containers on node pools per trust level; physical nodes,design
+ARCH.9.2,Network- or server-based,Network-based (ingress controllers),design
+ASST.2.1.1,Responsible role,Data owner (data sets); product owner (code),design
+ASST.2.3.1,Responsible role,Platform team lead,design
+ASST.2.4.1,Regularly,Daily,design
+ASST.3.10,Responsible role,Data owner,design
+ASST.3.11,Responsible role,Data owner,design
+ASST.4.1,Responsible role,ISB and network team,design
+ASST.4.3,Responsible role,Product owner,design
+ASST.7.2,Retention,"Data sets: at most 180 days, end of project at the latest; see retention table in 07",design
+ASST.7.3,Method,Cryptographic erasure of the bucket key,design
+BER.3.2,Persons or roles,Line manager and product or data owner,design
+BER.3.10,Maximum,5 attempts,design
+BER.3.11,Maximum,5 attempts,design
+BER.3.12,Period,10 minutes,design
+BER.3.13,Period,30 minutes; 10 minutes for admin consoles,design
+BER.3.14,Period,Never reused,design
+BER.4.1.2,Critical resources,"Hub, HSM, release approval, data sets of class D2",design
+BER.4.2,Persons or roles,"Product owner, data owner or platform team lead",design
+BER.4.4,Regularly,Quarterly,design
+BER.4.4.1,Regularly,Daily (automatic),design
+BER.5.4,Recognised standards,BSI TR-02102,design
+BER.7.1,Recognised standard,BSI TR-02102,design
+BER.7.2,Recognised standard,BSI TR-02102,design
+BER.7.5,Criteria,Random numbers from the HSM or from the RHEL kernel generator; class as in BSI AIS 20/31,design
+BER.7.7,Responsible role,Key custodians (3 of 5),design
+BER.7.14,Regularly,Daily (automatic); alert 30 days before expiry,design
+BER.7.16.1,Responsible role,Site PKI; Fulcio for build identities,design
+DET.2.2,Dedicated staff,Site SOC,design
+DET.3.1,Retention,90 days online; 1 year in the SIEM,design
+DET.3.2,Retention,90 days online; 1 year in the SIEM,design
+DET.3.8,Events; person,Signature and release; approver and pipeline identity,design
+DET.3.9,Threshold,80 percent,design
+DET.4.2,Automatic mechanism,ACS and SIEM rules,design
+DET.4.10,Regularly,Daily,design
+DET.4.12.3,Criteria,"Zones A4, A5, I2 and U5",design
+DET.4.14,Thresholds,Node not ready for 5 minutes,design
+DET.4.15,Thresholds,Probe fails for 5 minutes,design
+DET.4.16,Thresholds,85 percent for 15 minutes,design
+DET.5.1.1,Criteria; period,"CVSS, known exploitation, exposure; critical 7 days, high 30 days",design
+DET.5.4,Procedure; regularly,BSI guidance for penetration tests; yearly,design
+DET.5.8,Regularly,Quarterly,design
+DET.5.11,Automatic mechanism,ACM and ACS,design
+DET.5.12,Automatic mechanism,ACS and Trusted Profile Analyzer,design
+DET.6.1.1,Criteria; mechanism,SIEM rule set,design
+DET.6.1.2,Persons; mechanism,On-call platform team and SOC; SIEM and Alertmanager,design
+DEV.5.1,Period,Support period of each product,design
+KONF.2.2,Recognised standards,BSI TR-02102,design
+KONF.2.5,Regularly,Continuous (GitOps); daily (Compliance Operator),design
+KONF.2.5.1,Automatic mechanism,OpenShift GitOps and Compliance Operator,design
+KONF.4.2.1,Algorithm,DNS over TLS,design
+KONF.6.1.2,Certain applications,"Dev Spaces workspaces, OpenShift AI workbenches, training jobs, build tasks",design
+KONF.7.7,Regularly,Monthly,design
+KONF.9.2,Thresholds,Quota per project,design
+KONF.10.2,Recognised standards,BSI TR-02102,design
+KONF.10.5,Regularly,Continuous (GitOps),design
+KONF.10.5.1,Automatic mechanism,OpenShift GitOps,design
+KONF.11.4,Automatic mechanism,Authentication and rate limit at ingress,design
+KONF.12.1,Automatic mechanism,Framework validation; tested with SAST and DAST,design
+KONF.14.1,Recognised standard,BSI TR-02102,design
+KONF.15.1,Account or tenant; thresholds,Tenant (project); quota,design
+KONF.15.2,Account or tenant,Tenant (project),design
+NOT.3.5.1,Criteria,"Test release built, signed and verified",design
+NOT.3.8,Regularly,Yearly,design
+NOT.4.2,Regularly,Hourly (etcd); nodes are rebuilt from Git,design
+NOT.4.3,Regularly,Hourly (GitLab; Quay; Rekor and TPA databases); daily (others),design
+NOT.4.4,Automatic mechanism,OADP and etcd backup,design
+NOT.4.5,Regularly,At every release,design
+NOT.4.5.1,Regularly,At every release,design
+NOT.4.5.2,Regularly,At every release,design
+NOT.4.8,Algorithm,AES-256,design
+NOT.4.13,Regularly,Weekly,design
+NOT.4.15,Regularly,Daily (automatic),design
+NOT.4.15.1,Regularly,Quarterly,design
+NOT.4.16,Regularly,Quarterly,design
+TEST.3.2,Regularly,At every merge,design

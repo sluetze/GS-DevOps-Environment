@@ -1,0 +1,33 @@
+ID,Asset,Processes,C,I,A,Own categories,Inherited,Controls,Operated by
+A01,Hub cluster and staging Hub (OpenShift; ACM; hosted control planes),P1 P2 P3,high,high,high,Virtualisierungslösungen; Webanwendungen,Anwendungen; Webserver,78,Platform team
+A02,Hosted clusters Services and Build,P1 P3 P5,high,high,high,Virtualisierungslösungen; Webanwendungen,Anwendungen; Webserver,78,Platform team
+A03,Cluster nodes (RHCOS; including GPU nodes),P1 P2 P3,high,high,high,Hostsysteme,IT-Systeme,88,Platform team
+A04,Keycloak (user realm and separate admin Keycloak),P1 P2 P3,high,high,high,Verzeichnisdienste; Webanwendungen,Anwendungen; Webserver,78,Platform team
+A05,"Developer tools: Developer Hub, Dev Spaces, GitLab",P1 P3,high,high,normal,Webanwendungen,Anwendungen; Webserver,75,Platform team
+A06,"Supply chain: Pipelines, Conforma, Quay, Trusted Artifact Signer, Trusted Profile Analyzer, dependency proxy",P1 P3 P4 P5,high,high,high,Webanwendungen,Anwendungen; Webserver,76,Platform team
+A07,"OpenShift AI: workbenches, pipelines, training, model registry, evaluation serving",P3,high,high,normal,Webanwendungen,Anwendungen; Webserver,75,Platform team
+A08,"Security and observability: ACS, OpenShift Logging, GitOps, Compliance and File Integrity Operator",P2,high,high,high,Webanwendungen,Anwendungen; Webserver,75,Platform team
+A09,OpenShift Data Foundation (block; file; object),P1 P3 P5,high,high,high,Dateiserver,Anwendungen,70,Platform team
+A10,Secret store,P1 P2 P3,high,high,high,Anwendungen,,67,Platform team
+A11,HSM,P1 P2,high,high,high,Hostsysteme,IT-Systeme,88,Key custodians
+A12,Import pipeline and landing service,P3 P4,high,high,normal,Anwendungen,,68,Platform team
+A13,"External connections: import uplink, landing link from production, release delivery, link to SOC and site B",P1 P3 P4 P5,high,high,high,Externe Netzanschlüsse,Netze,36,Network team
+A14,Internal network segments,P1 P2 P3,high,high,high,Interne Netzsegmente,Netze,28,Network team
+A15,Firewalls and switches,P1 P2 P3,high,high,high,Hostsysteme,IT-Systeme,88,Network team
+A16,VDI for data science,P3,high,high,normal,Virtualisierungslösungen,Anwendungen,70,Platform team
+A17,Browser (VDI; workstations),P1 P3,high,high,normal,Webbrowser,Anwendungen,75,Site IT
+A18,Privileged access workstations and bastion,P2,high,high,high,IT-Systeme,,82,Platform team
+A19,Developer notebooks,P1,high,high,normal,Mobile Endgeräte,IT-Systeme,83,Site IT
+A20,"Source code, build evidence, released artifacts",P1 P5,high,high,high,Daten,Informationen,32,Product owner
+A21,"Data sets, features, models",P3,high,high,normal,Daten,Informationen,32,Data owner
+A22,"Logs, audit trail, session recordings",P2,high,high,high,Daten,Informationen,32,ISB
+A23,Backup storage at site B,P1 P2,high,high,high,Dateiserver; Hostsysteme,Anwendungen; IT-Systeme,158,Platform team
+A24,Software and models the teams produce,P1 P3 P5,high,high,high,Webanwendungen,Anwendungen; Webserver,75,Product owner
+A25,Developers; testers; data scientists,P1 P3,high,high,normal,Mitarbeitende,Nutzende,66,Line management
+A26,Platform and network administrators,P2,high,high,high,Administrierende,Mitarbeitende; Nutzende,71,Line management
+A27,Purchased products (Red Hat; GitLab; hardware; GPUs),P1 P2 P3,high,high,high,IT-Produkte,Einkäufe,38,Procurement
+A28,Vendor support services,P2,high,high,high,Dienstleistungen,Einkäufe,55,Procurement
+A29,Data-centre rooms (sites A and B),P1 P2 P3,high,high,high,Serverräume; Gebäude; Archiv,Räume; Räume für technische Infrastruktur; Standorte,36,Site ISMS
+A30,"Site basic services: AD, DNS, NTP, PKI",P1 P2 P3,high,high,high,Verzeichnisdienste; DNS-Server,Anwendungen,75,Site ISMS
+A31,Management,P1 P2 P3,high,high,high,Institutionsleitung,Führungskräfte; Mitarbeitende; Nutzende,55,Site ISMS
+A32,"Hosted clusters Development, Test and Data Science",P1 P3,high,high,normal,Virtualisierungslösungen; Webanwendungen,Anwendungen; Webserver,78,Platform team

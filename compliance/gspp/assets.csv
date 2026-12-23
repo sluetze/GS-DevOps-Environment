@@ -1,0 +1,33 @@
+ID,Asset,Processes,Categories,Context,Operated by
+A01,Hub cluster and staging Hub (OpenShift; ACM; hosted control planes),P1 P2 P3,Virtualisierungslösungen; Webanwendungen,Hostsysteme,Platform team
+A02,Hosted clusters Services and Build,P1 P3 P5,Virtualisierungslösungen; Webanwendungen,Hostsysteme,Platform team
+A03,Cluster nodes (RHCOS; including GPU nodes),P1 P2 P3,Hostsysteme,,Platform team
+A04,Keycloak (user realm and separate admin Keycloak),P1 P2 P3,Verzeichnisdienste; Webanwendungen,Hostsysteme,Platform team
+A05,"Developer tools: Developer Hub, Dev Spaces, GitLab",P1 P3,Webanwendungen,Hostsysteme,Platform team
+A06,"Supply chain: Pipelines, Conforma, Quay, Trusted Artifact Signer, Trusted Profile Analyzer, dependency proxy",P1 P3 P4 P5,Webanwendungen,Hostsysteme; Externe Netzanschlüsse,Platform team
+A07,"OpenShift AI: workbenches, pipelines, training, model registry, evaluation serving",P3,Webanwendungen,Hostsysteme,Platform team
+A08,"Security and observability: ACS, OpenShift Logging, GitOps, Compliance and File Integrity Operator",P2,Webanwendungen,Hostsysteme,Platform team
+A09,OpenShift Data Foundation (block; file; object),P1 P3 P5,Dateiserver,Hostsysteme,Platform team
+A10,Secret store,P1 P2 P3,Anwendungen,Hostsysteme,Platform team
+A11,HSM,P1 P2,Hostsysteme,,Key custodians
+A12,Import pipeline and landing service,P3 P4,Anwendungen,Hostsysteme; Externe Netzanschlüsse,Platform team
+A13,"External connections: import uplink, landing link from production, release delivery, link to SOC and site B",P1 P3 P4 P5,Externe Netzanschlüsse,,Network team
+A14,Internal network segments,P1 P2 P3,Interne Netzsegmente,,Network team
+A15,Firewalls and switches,P1 P2 P3,Hostsysteme,,Network team
+A16,VDI for data science,P3,Virtualisierungslösungen,Hostsysteme,Platform team
+A17,Browser (VDI; workstations),P1 P3,Webbrowser,,Site IT
+A18,Privileged access workstations and bastion,P2,IT-Systeme,,Platform team
+A19,Developer notebooks,P1,Mobile Endgeräte,,Site IT
+A20,"Source code, build evidence, released artifacts",P1 P5,Daten,,Product owner
+A21,"Data sets, features, models",P3,Daten,,Data owner
+A22,"Logs, audit trail, session recordings",P2,Daten,,ISB
+A23,Backup storage at site B,P1 P2,Dateiserver; Hostsysteme,,Platform team
+A24,Software and models the teams produce,P1 P3 P5,Webanwendungen,Hostsysteme,Product owner
+A25,Developers; testers; data scientists,P1 P3,Mitarbeitende,Mobile Endgeräte; Webbrowser; Virtualisierungslösungen; Anwendungen; Informationen; Standorte; Räume; Gebäude,Line management
+A26,Platform and network administrators,P2,Administrierende,Netze; Webbrowser; Virtualisierungslösungen; Anwendungen; Informationen; Standorte; Räume; Gebäude,Line management
+A27,Purchased products (Red Hat; GitLab; hardware; GPUs),P1 P2 P3,IT-Produkte,,Procurement
+A28,Vendor support services,P2,Dienstleistungen,,Procurement
+A29,Data-centre rooms (sites A and B),P1 P2 P3,Serverräume; Gebäude; Archiv,,Site ISMS
+A30,"Site basic services: AD, DNS, NTP, PKI",P1 P2 P3,Verzeichnisdienste; DNS-Server,Hostsysteme,Site ISMS
+A31,Management,P1 P2 P3,Institutionsleitung,,Site ISMS
+A32,"Hosted clusters Development, Test and Data Science",P1 P3,Virtualisierungslösungen; Webanwendungen,Hostsysteme,Platform team

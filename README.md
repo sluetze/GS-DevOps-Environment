@@ -38,6 +38,10 @@ The documents follow the TOGAF ADM phases.
 
 [`docs/data-science/`](docs/data-science/README.md) extends this architecture for data science projects that need production data. It compares **Option A** (work in a safeguarded enclave inside production) with **Option B** (a separate Data Science cluster that receives a minimised, pseudonymised subset) and recommends B with a controlled code-to-data extension. All rules of this architecture apply there unchanged.
 
+## Architecture on Grundschutz++
+
+[`docs/gspp/`](docs/gspp/README.md) describes DevOps and data science as **one** platform, with requirements from the new **Grundschutz++** catalog. The documents above follow the 2023 edition and stay unchanged.
+
 Working papers for the audit are in [`compliance/`](compliance): the Grundschutz-Check (`grundschutz-check.csv`) and the TR-03185 evidence list (`tr-03185-evidence.csv`).
 
 ## Sources

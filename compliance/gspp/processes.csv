@@ -1,0 +1,6 @@
+ID,Process,C,I,A,Reason
+P1,Develop and release software,high,high,normal,Source code and unreleased products are trade secrets; a manipulated release reaches every customer
+P2,Operate the platform and its keys,high,high,high,Control of the platform means control of all other processes; losing it stops all of them
+P3,Data science with production-derived data,high,high,normal,Pseudonymised data is still personal data; a manipulated model decides wrongly in production
+P4,Import external content,normal,high,normal,Public content; but malware or a poisoned dependency would reach every build
+P5,Handle vulnerabilities and ship updates,high,high,high,Unpublished vulnerabilities are sensitive; fixes must ship even during an outage
