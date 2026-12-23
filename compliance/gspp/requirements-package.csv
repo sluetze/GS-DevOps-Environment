@@ -1,0 +1,1015 @@
+Control,Title (DE),Practice,Level,Verb,Target category,Applies to,Treatment,How,Document,Implemented
+ARCH.1.1,Verfahren und Regelungen,Architektur,normal-SdT,MUSS,,domain,process,Network policy by ISB; content from this design,04,no
+ARCH.1.1.1,Dokumentation,Architektur,normal-SdT,MUSS,,domain,process,Network policy by ISB; content from this design,04,no
+ARCH.1.1.2,Zuweisung der Aufgaben,Architektur,normal-SdT,MUSS,,domain,process,Network policy by ISB; content from this design,04,no
+ARCH.1.1.3,Bekanntgabe,Architektur,normal-SdT,MUSS,,domain,process,Network policy by ISB; content from this design,04,no
+ARCH.1.2,Regelmäßige Überprüfung,Architektur,normal-SdT,MUSS,,domain,process,Network policy by ISB; content from this design,04,no
+ARCH.2.1,Netzsegmente,Architektur,normal-SdT,SOLLTE,Netze,A13 A14,design,Zones,04,no
+ARCH.2.2,Einschränkung von Verbindungen zwischen Segmenten,Architektur,normal-SdT,SOLLTE,Netze,A13 A14,design,Flow table; everything else is denied,04,no
+ARCH.2.2.1,Externe Netzanschlüsse einschränken,Architektur,normal-SdT,SOLLTE,Netze,A13 A14,design,"Four external connections, each through its own gateway",04,no
+ARCH.2.2.2,Gastnetz,Architektur,normal-SdT,SOLLTE,Netze,A13 A14,n/a,No guest network in the information domain,,
+ARCH.2.2.3,Segmentierung von Servern und Clients,Architektur,normal-SdT,SOLLTE,Netze,A13 A14,design,Workstations and VDI apart from cluster networks,04,no
+ARCH.2.2.4,VoIP-Netz,Architektur,erhöht,KANN,Netze,A13 A14,pool,,,
+ARCH.2.2.5,OT-Systeme,Architektur,normal-SdT,SOLLTE,Netze,A13 A14,n/a,No operational technology in the information domain,,
+ARCH.2.2.6,Demilitarisierte Zone,Architektur,normal-SdT,SOLLTE,Netze,A13 A14,design,Import zone is the DMZ,04,no
+ARCH.2.2.7,Management-Netz,Architektur,normal-SdT,SOLLTE,Netze,A13 A14,design,Management zones A1 to A5,04,no
+ARCH.2.2.8,Segmentierung von Test und Betrieb,Architektur,normal-SdT,SOLLTE,Netze,A13 A14,design,"Test, Development and Data Science zones apart from Services and Build",04,no
+ARCH.2.2.9,Segmentierung von IPv4 und IPv6,Architektur,normal-SdT,SOLLTE,Netze,A13 A14,design,IPv4 only at first; IPv6 filtered at the firewall,04,no
+ARCH.2.2.10,Drucker-Netz,Architektur,normal-SdT,SOLLTE,Netze,A13 A14,n/a,No printers in the information domain,,
+ARCH.2.2.11,Physische Segmentierung,Architektur,erhöht,KANN,Netze,A13 A14,design,Zones A1 to A3 on their own switches,04,no
+ARCH.2.2.12,Sprungserver,Architektur,erhöht,KANN,,domain,design,Bastion,04,no
+ARCH.2.3,Mikrosegmentierung,Architektur,erhöht,KANN,IT-Systeme,A03 A11 A15 A18 A19 A23,design,"NetworkPolicy per workload, default deny",04,no
+ARCH.2.4,Inventar der Netze,Architektur,normal-SdT,SOLLTE,,domain,design,Zone table,04,no
+ARCH.2.5,Netzplan,Architektur,normal-SdT,SOLLTE,Netze,A13 A14,design,Network plan in Git,04,no
+ARCH.2.6,Topologieüberwachung,Architektur,normal-SdT,SOLLTE,Netze,A13 A14,design,Firewall rules and NetworkPolicies compared with Git,04,no
+ARCH.3.1,Netzabdeckung,Architektur,normal-SdT,SOLLTE,WLANs,,n/a,No asset of this category in the information domain,,
+ARCH.3.2,Einschränkung in Sicherheitsbereichen,Architektur,erhöht,KANN,WLANs,,n/a,No asset of this category in the information domain,,
+ARCH.3.3,SSIDs,Architektur,normal-SdT,SOLLTE,WLANs,,n/a,No asset of this category in the information domain,,
+ARCH.3.4,Verschlüsselte Netzanbindung,Architektur,normal-SdT,SOLLTE,WLANs,,n/a,No asset of this category in the information domain,,
+ARCH.4.1,Netzzugangskontrolle,Architektur,normal-SdT,SOLLTE,Interne Netzsegmente,A14,design,Known cluster nodes and workstations only,04,no
+ARCH.4.1.1,Dynamische Netzzugangskontrolle,Architektur,normal-SdT,SOLLTE,Interne Netzsegmente,A14,open,Depends on the site network access control product,,no
+ARCH.4.1.2,Quarantäne,Architektur,erhöht,KANN,Interne Netzsegmente,A14,pool,,,
+ARCH.4.2,Autorisiertes Routing,Architektur,normal-SdT,SOLLTE,Netze,A13 A14,design,Static routes from Git,04,no
+ARCH.4.3,Authentifizierung von Routingprotokollen,Architektur,normal-SdT,SOLLTE,Netze,A13 A14,design,No dynamic routing towards clusters (MetalLB in L2 mode),04,no
+ARCH.5.1,Einschränkung und Inspektion von Verbindungen,Architektur,normal-SdT,SOLLTE,Netze,A13 A14,design,Segmentation firewall and NetworkPolicy,04,no
+ARCH.5.1.1,Blockieren anfälliger Netzprotokolle,Architektur,normal-SdT,SOLLTE,Netze,A13 A14,design,Firewall allows TLS and named protocols only,04,no
+ARCH.5.1.2,Netzbasierte Angriffe,Architektur,normal-SdT,SOLLTE,Netze,A13 A14,design,Firewall with intrusion prevention,04,no
+ARCH.5.1.3,TCP-basierte Angriffe,Architektur,normal-SdT,SOLLTE,Netze,A13 A14,design,Firewall with intrusion prevention,04,no
+ARCH.5.1.4,UDP-basierte Angriffe,Architektur,normal-SdT,SOLLTE,Netze,A13 A14,design,Firewall with intrusion prevention,04,no
+ARCH.5.1.5,Deaktivierung von Split Tunneling,Architektur,normal-SdT,SOLLTE,Externe Netzanschlüsse,A13,n/a,No VPN client in the information domain,,
+ARCH.5.1.6,Blockieren direkter Management-Verbindungen,Architektur,normal-SdT,SOLLTE,Externe Netzanschlüsse,A13,design,Management interfaces are only in A1 to A3,04,no
+ARCH.5.1.7,Edge-Routing,Architektur,normal-SdT,SOLLTE,Externe Netzanschlüsse,A13,design,No dynamic routing at external connections,04,no
+ARCH.5.1.8,Inspektion verschlüsselter Verbindungen,Architektur,normal-SdT,SOLLTE,Externe Netzanschlüsse,A13,design,Import proxy inspects content,04,no
+ARCH.5.1.9,Filterung von DNS,Architektur,normal-SdT,SOLLTE,Externe Netzanschlüsse,A13,design,Only the import zone resolves external names,04,no
+ARCH.5.1.10,Webfilterung,Architektur,normal-SdT,SOLLTE,Externe Netzanschlüsse,A13,design,Allow-list of import sources,04,no
+ARCH.5.1.10.1,Bekannte schädliche Inhalte,Architektur,normal-SdT,SOLLTE,Externe Netzanschlüsse,A13,design,Allow-list of import sources,04,no
+ARCH.5.1.10.2,Bekannte illegale Inhalte,Architektur,normal-SdT,SOLLTE,Externe Netzanschlüsse,A13,design,Allow-list of import sources,04,no
+ARCH.5.1.10.3,Speicherdienste,Architektur,normal-SdT,SOLLTE,Externe Netzanschlüsse,A13,design,Allow-list of import sources,04,no
+ARCH.5.1.11,P-A-P-Struktur,Architektur,normal-SdT,SOLLTE,Externe Netzanschlüsse,A13,design,P-A-P at the import zone,04,no
+ARCH.5.1.12,Software-definierte Verbindungen,Architektur,erhöht,KANN,Netze,A13 A14,pool,,,
+ARCH.5.1.13,Produktdiversität,Architektur,erhöht,KANN,Externe Netzanschlüsse,A13,pool,,,
+ARCH.5.2,Blockieren direkter öffentlicher Verbindungen,Architektur,normal-SdT,SOLLTE,IT-Systeme,A03 A11 A15 A18 A19 A23,design,No default route to the internet,04,no
+ARCH.6.1,Kontrollierte Verbindungsführung,Architektur,erhöht,KANN,Externe Netzanschlüsse,A13,pool,,,
+ARCH.6.2,Verschlüsselung von Weiterverkehrsverbindungen,Architektur,normal-SdT,SOLLTE,Externe Netzanschlüsse,A13,design,TLS and link encryption between sites,04,no
+ARCH.7.1,Dedizierte Hostsysteme für Server,Architektur,normal-SdT,SOLLTE,Anwendungen,A01 A02 A04 A05 A06 A07 A08 A09 A10 A12 A16 A17 A23 A24 A30 A32,design,Containers per application; node pools per trust level,03,no
+ARCH.7.2,Dedizierte Hardware,Architektur,erhöht,KANN,Hostsysteme,A03 A11 A15 A23,design,Hub has its own hardware; no circular dependency on Services,03,no
+ARCH.7.3,Entwicklungs- und Testumgebungen,Architektur,normal-SdT,SOLLTE,Virtualisierungslösungen,A01 A02 A16 A32,design,"Development, Test and Data Science on their own worker nodes",03,no
+ARCH.8.1,Redundanz im Kernnetz,Architektur,normal-SdT,SOLLTE,Netze,A13 A14,design,Redundant core switches and firewalls,04,no
+ARCH.8.2,Redundante TK-Anbindung,Architektur,erhöht,KANN,Externe Netzanschlüsse,A13,pool,,,
+ARCH.8.3,Redundante Server,Architektur,erhöht,KANN,Anwendungen,A01 A02 A04 A05 A06 A07 A08 A09 A10 A12 A16 A17 A23 A24 A30 A32,design,Three replicas over nodes; standby Hub at site B,03,no
+ARCH.9.1,Dimensionierung der Netzanbindung,Architektur,normal-SdT,SOLLTE,Netze,A13 A14,process,Sizing before purchase,04,no
+ARCH.9.2,Lastverteilung,Architektur,erhöht,KANN,Anwendungen,A01 A02 A04 A05 A06 A07 A08 A09 A10 A12 A16 A17 A23 A24 A30 A32,design,Ingress controllers with several replicas,03,no
+ARCH.9.3,Automatische Skalierung,Architektur,erhöht,KANN,Anwendungen,A01 A02 A04 A05 A06 A07 A08 A09 A10 A12 A16 A17 A23 A24 A30 A32,pool,,,
+ARCH.9.4,Content Delivery Network,Architektur,erhöht,KANN,Anwendungen,A01 A02 A04 A05 A06 A07 A08 A09 A10 A12 A16 A17 A23 A24 A30 A32,pool,,,
+ARCH.9.5,Schutz gegen volumetrische DoS-Angriffe,Architektur,erhöht,KANN,Netze,A13 A14,pool,,,
+ASST.1.1,Verfahren und Regelungen,Informationen und Assets,normal-SdT,MUSS,,domain,process,Asset rules of the site,,no
+ASST.1.1.1,Dokumentation,Informationen und Assets,normal-SdT,MUSS,,domain,process,Asset rules of the site,,no
+ASST.1.1.2,Zuweisung der Aufgaben,Informationen und Assets,normal-SdT,MUSS,,domain,process,Asset rules of the site,,no
+ASST.1.1.3,Bekanntgabe,Informationen und Assets,normal-SdT,MUSS,,domain,process,Asset rules of the site,,no
+ASST.1.2,Regelmäßige Überprüfung,Informationen und Assets,normal-SdT,MUSS,,domain,process,Asset rules of the site,,no
+ASST.2.1,Inventar der Informationen,Informationen und Assets,normal-SdT,SOLLTE,Daten,A20 A21 A22,design,assets.csv; data catalogue for data sets,02,no
+ASST.2.1.1,Informationsverantwortung,Informationen und Assets,normal-SdT,SOLLTE,Daten,A20 A21 A22,design,Data owner per data set; product owner per repository,06,no
+ASST.2.2,Inventar der Systeme,Informationen und Assets,normal-SdT,SOLLTE,,domain,design,ACM inventory of clusters and nodes from Git,03,no
+ASST.2.2.1,Aufdecken unautorisierter IT-Systeme,Informationen und Assets,normal-SdT,SOLLTE,Netze,A13 A14,design,Switch port control and ACM inventory compared with the network scan,04,no
+ASST.2.3,Inventar der Anwendungen,Informationen und Assets,normal-SdT,SOLLTE,IT-Systeme,A03 A11 A15 A18 A19 A23,design,Operators and images from Git; versions pinned by digest,03,no
+ASST.2.3.1,Autorisierung von Anwendungen,Informationen und Assets,normal-SdT,SOLLTE,IT-Systeme,A03 A11 A15 A18 A19 A23,design,Only software approved by merge request is deployed,03,no
+ASST.2.4,Software Bill of Materials (SBOM),Informationen und Assets,normal-SdT,SOLLTE,Anwendungen,A01 A02 A04 A05 A06 A07 A08 A09 A10 A12 A16 A17 A23 A24 A30 A32,design,SBOM of every image in Trusted Profile Analyzer,05,no
+ASST.2.4.1,Software Discovery,Informationen und Assets,erhöht,KANN,,domain,design,ACS image inventory compared with the SBOM store,05,no
+ASST.2.5,Klassifizierung,Informationen und Assets,normal-SdT,SOLLTE,Daten,A20 A21 A22,design,"Data classes D0 to D3; label on repositories, buckets and namespaces",06,no
+ASST.3.1,Nutzungsvereinbarungen,Informationen und Assets,normal-SdT,SOLLTE,Nutzende,A25 A26 A31,process,Asset rules of the site,,no
+ASST.3.1.1,Weitergabe nur bei Erforderlichkeit,Informationen und Assets,normal-SdT,SOLLTE,Nutzende,A25 A26 A31,process,Asset rules of the site,,no
+ASST.3.2,Entfernung nicht erforderlicher Rest- oder Zusatzdaten,Informationen und Assets,normal-SdT,SOLLTE,Daten,A20 A21 A22,design,Column projection; notebook output removed before Git,06,no
+ASST.3.3,Kennzeichnung,Informationen und Assets,normal-SdT,SOLLTE,,domain,design,data-class label and metadata,06,no
+ASST.3.4,Kennzeichnung ohne vertrauliche Daten,Informationen und Assets,normal-SdT,SOLLTE,IT-Systeme,A03 A11 A15 A18 A19 A23,process,Asset rules of the site,,no
+ASST.3.5,Tainting,Informationen und Assets,erhöht,KANN,Daten,A20 A21 A22,design,Canary records per data set version,06,no
+ASST.3.6,Verifikation,Informationen und Assets,erhöht,KANN,Informationen,A20 A21 A22,pool,,,
+ASST.3.7,Pseudonymisierung,Informationen und Assets,erhöht,KANN,Informationen,A20 A21 A22,design,Pseudonymised on the production side before hand-over,06,no
+ASST.3.8,Anonymisierung,Informationen und Assets,erhöht,KANN,Informationen,A20 A21 A22,design,Anonymised or synthetic data preferred over pseudonymised data,06,no
+ASST.3.9,Aktualisierung,Informationen und Assets,erhöht,KANN,Daten,A20 A21 A22,pool,,,
+ASST.3.10,Autorisierung von Datenlokationen,Informationen und Assets,normal-SdT,SOLLTE,Daten,A20 A21 A22,design,"One bucket per project, approved in the data request",06,no
+ASST.3.11,Autorisierung von Systemen,Informationen und Assets,normal-SdT,SOLLTE,Daten,A20 A21 A22,design,D2 data only in the Data Science cluster,06,no
+ASST.3.11.1,Autorisierung von Peripheriegeräten,Informationen und Assets,normal-SdT,SOLLTE,Daten,A20 A21 A22,process,Asset rules of the site,,no
+ASST.3.12,Autorisierung von Personen oder Institutionen,Informationen und Assets,normal-SdT,SOLLTE,Daten,A20 A21 A22,design,Grant by data owner; group with end date,06,no
+ASST.3.13,Lagerung physischer Assets,Informationen und Assets,normal-SdT,SOLLTE,Administrierende,A26,process,Asset rules of the site,,no
+ASST.3.14,Reserve physischer Assets,Informationen und Assets,normal-SdT,SOLLTE,,domain,process,Asset rules of the site,,no
+ASST.3.15,Ausleihe physischer Assets,Informationen und Assets,erhöht,KANN,,domain,pool,,,
+ASST.4.1,Autorisierung von Schnittstellen,Informationen und Assets,erhöht,KANN,Daten,A20 A21 A22,design,Every flow in the flow table is approved by merge request,04,no
+ASST.4.2,Vertraulichkeit und Integrität beim Transport,Informationen und Assets,normal-SdT,SOLLTE,Daten,A20 A21 A22,design,TLS and signed manifest,06,no
+ASST.4.3,Autorisierung von Veröffentlichungen,Informationen und Assets,normal-SdT,SOLLTE,,domain,design,Release approved by product owner,05,no
+ASST.4.4,Nachweis des Zugangs,Informationen und Assets,erhöht,KANN,Daten,A20 A21 A22,design,Landing record and access log,06,no
+ASST.4.5,Vereinbarungen zum Austausch,Informationen und Assets,normal-SdT,SOLLTE,Daten,A20 A21 A22,design,Data request is the transfer agreement,06,no
+ASST.5.1,Wartungsbedarf dokumentieren,Informationen und Assets,normal-SdT,SOLLTE,IT-Systeme,A03 A11 A15 A18 A19 A23,process,Asset rules of the site,,no
+ASST.5.2,Geregelte Wartungen,Informationen und Assets,normal-SdT,SOLLTE,IT-Systeme,A03 A11 A15 A18 A19 A23,process,Asset rules of the site,,no
+ASST.5.3,Autorisierung von Wartungen,Informationen und Assets,erhöht,KANN,IT-Systeme,A03 A11 A15 A18 A19 A23,pool,,,
+ASST.5.4,Behandlung als Änderungen und Tests,Informationen und Assets,normal-SdT,SOLLTE,IT-Systeme,A03 A11 A15 A18 A19 A23,design,Maintenance runs through GitOps changes,05,no
+ASST.5.5,Wartungsfenster,Informationen und Assets,normal-SdT,SOLLTE,IT-Systeme,A03 A11 A15 A18 A19 A23,process,Asset rules of the site,,no
+ASST.5.6,Wartung durch Externe,Informationen und Assets,erhöht,KANN,Mitarbeitende,A25 A26 A31,pool,,,
+ASST.5.7,Dokumentation von Wartungen,Informationen und Assets,normal-SdT,SOLLTE,IT-Systeme,A03 A11 A15 A18 A19 A23,process,Asset rules of the site,,no
+ASST.5.8,Schutz bei Fernwartungen,Informationen und Assets,normal-SdT,SOLLTE,,domain,process,Asset rules of the site,,no
+ASST.6.1,Abhandenkommen,Informationen und Assets,normal-SdT,SOLLTE,,domain,process,Asset rules of the site,,no
+ASST.6.2,Rückkehr abhandengekommener Assets,Informationen und Assets,normal-SdT,SOLLTE,,domain,process,Asset rules of the site,,no
+ASST.6.3,Konformitätsprüfung,Informationen und Assets,erhöht,KANN,IT-Systeme,A03 A11 A15 A18 A19 A23,pool,,,
+ASST.6.4,Zurücksetzen auf Ausgangszustand,Informationen und Assets,normal-SdT,SOLLTE,IT-Systeme,A03 A11 A15 A18 A19 A23,process,Asset rules of the site,,no
+ASST.7.1,Nicht mehr benötigte Anwendungen,Informationen und Assets,normal-SdT,SOLLTE,Anwendungen,A01 A02 A04 A05 A06 A07 A08 A09 A10 A12 A16 A17 A23 A24 A30 A32,design,GitOps prunes what Git no longer lists,03,no
+ASST.7.2,Aufbewahrungs- und Löschfristen,Informationen und Assets,normal-SdT,SOLLTE,Daten,A20 A21 A22,design,Expiry date per data set; retention table for logs,06,no
+ASST.7.2.1,Langfristige Archivierung,Informationen und Assets,erhöht,KANN,Daten,A20 A21 A22,pool,,,
+ASST.7.3,Geregeltes Löschen oder Vernichten,Informationen und Assets,normal-SdT,SOLLTE,Daten,A20 A21 A22,design,Crypto-erase of the bucket key,06,no
+ASST.7.3.1,Standardisierte Vernichtung,Informationen und Assets,normal-SdT,SOLLTE,Daten,A20 A21 A22,process,Asset rules of the site,,no
+ASST.7.3.2,Löschverfahren,Informationen und Assets,normal-SdT,SOLLTE,Daten,A20 A21 A22,design,"Expiry job deletes bucket, volumes and grants",06,no
+ASST.7.3.3,Zugelassene Löschanwendungen,Informationen und Assets,erhöht,KANN,Daten,A20 A21 A22,pool,,,
+ASST.7.4,Wiederherstelltest,Informationen und Assets,erhöht,KANN,Daten,A20 A21 A22,design,Deletion report checks that data can no longer be read,06,no
+ASST.7.5,Vernichtungseinrichtungen,Informationen und Assets,erhöht,KANN,Standorte,A29,pool,,,
+ASST.7.6,Autorisierung von Veräußerungen,Informationen und Assets,normal-SdT,SOLLTE,,domain,process,Asset rules of the site,,no
+ASST.7.7,Beschriftungen entfernen,Informationen und Assets,normal-SdT,SOLLTE,,domain,process,Asset rules of the site,,no
+BER.1.1,Verfahren und Regelungen,Berechtigung,normal-SdT,MUSS,,domain,process,Identity and access policy by ISB,,no
+BER.1.1.1,Dokumentation,Berechtigung,normal-SdT,MUSS,,domain,process,Identity and access policy by ISB,,no
+BER.1.1.2,Zuweisung der Aufgaben,Berechtigung,normal-SdT,MUSS,,domain,process,Identity and access policy by ISB,,no
+BER.1.1.3,Bekanntgabe,Berechtigung,normal-SdT,MUSS,,domain,process,Identity and access policy by ISB,,no
+BER.1.2,Regelmäßige Überprüfung,Berechtigung,normal-SdT,MUSS,,domain,process,Identity and access policy by ISB,,no
+BER.1.3,Inventar Authentifizierungs- und Autorisierungssysteme,Berechtigung,normal-SdT,SOLLTE,,domain,design,"User Keycloak, admin Keycloak, AD",07,no
+BER.1.4,Inventar der Berechtigungen,Berechtigung,normal-SdT,SOLLTE,,domain,design,Export of groups and RBAC from Git and Keycloak,07,no
+BER.2.1,Person-Identität,Berechtigung,normal-SdT,SOLLTE,,domain,design,One identity per person; one service account per workload,07,no
+BER.2.2,Einschränkung,Berechtigung,normal-SdT,SOLLTE,,domain,process,HR and directory process of the site,,no
+BER.2.3,Stammdatenprüfung,Berechtigung,normal-SdT,SOLLTE,,domain,process,HR and directory process of the site,,no
+BER.2.4,Protokollierung von Stammdatenänderungen,Berechtigung,normal-SdT,SOLLTE,,domain,design,Keycloak admin events,07,no
+BER.2.5,Deaktivierung bei Weggang,Berechtigung,normal-SdT,SOLLTE,,domain,design,"AD account disabled, sessions revoked",07,no
+BER.2.6,Löschen nach Fristablauf,Berechtigung,normal-SdT,SOLLTE,,domain,process,HR and directory process of the site,,no
+BER.3.1,Zentrales Management,Berechtigung,normal-SdT,SOLLTE,,domain,design,Keycloak,07,no
+BER.3.2,Autorisierung neuer Zugangskonten,Berechtigung,normal-SdT,SOLLTE,,domain,design,Group membership approved by line manager and data or product owner,07,no
+BER.3.3,Einschränkung des Managements,Berechtigung,normal-SdT,SOLLTE,,domain,design,Admin realm only,07,no
+BER.3.4,Protokollierung von Änderungen,Berechtigung,normal-SdT,SOLLTE,,domain,design,Keycloak events to SIEM,07,no
+BER.3.5,Eindeutigkeit von Zugangskonten,Berechtigung,normal-SdT,SOLLTE,,domain,design,One account per identity and purpose,07,no
+BER.3.5.1,Keine Gruppenkonten,Berechtigung,normal-SdT,SOLLTE,,domain,design,No shared accounts,07,no
+BER.3.5.2,Gruppenkonten - MFA,Berechtigung,normal-SdT,SOLLTE,,domain,n/a,No shared accounts,,
+BER.3.5.3,Gruppenkonten - Wechsel dokumentieren,Berechtigung,normal-SdT,SOLLTE,,domain,n/a,No shared accounts,,
+BER.3.5.4,Gruppenkonten - Passwortwechsel bei Weggang,Berechtigung,normal-SdT,SOLLTE,,domain,n/a,No shared accounts,,
+BER.3.6,Privilegierte Zugangskonten,Berechtigung,normal-SdT,SOLLTE,Administrierende,A26,design,Separate admin accounts in the admin Keycloak,07,no
+BER.3.7,Single-Sign-On,Berechtigung,normal-SdT,SOLLTE,Anwendungen,A01 A02 A04 A05 A06 A07 A08 A09 A10 A12 A16 A17 A23 A24 A30 A32,design,OIDC for every tool,07,no
+BER.3.8,Hinweise bei Anmeldefehlern,Berechtigung,normal-SdT,SOLLTE,Anwendungen,A01 A02 A04 A05 A06 A07 A08 A09 A10 A12 A16 A17 A23 A24 A30 A32,design,Keycloak returns a neutral error,07,no
+BER.3.9,Ereignisgesteuerte Deaktivierung,Berechtigung,normal-SdT,SOLLTE,,domain,design,Leaver and end-date events disable the account,07,no
+BER.3.10,Anmeldeversuchsgrenze am System,Berechtigung,normal-SdT,SOLLTE,IT-Systeme,A03 A11 A15 A18 A19 A23,design,Lockout on bastion and workstations,07,no
+BER.3.11,Anmeldeversuchsgrenze an der Anwendung,Berechtigung,normal-SdT,SOLLTE,Anwendungen,A01 A02 A04 A05 A06 A07 A08 A09 A10 A12 A16 A17 A23 A24 A30 A32,design,Keycloak brute-force detection,07,no
+BER.3.12,Systemsperre bei Inaktivität,Berechtigung,normal-SdT,SOLLTE,IT-Systeme,A03 A11 A15 A18 A19 A23,design,Session lock on bastion and VDI,07,no
+BER.3.13,Sperre der Anwendung bei Inaktivität,Berechtigung,normal-SdT,SOLLTE,Anwendungen,A01 A02 A04 A05 A06 A07 A08 A09 A10 A12 A16 A17 A23 A24 A30 A32,design,Keycloak session idle time,07,no
+BER.3.14,Kein Recycling von Zugängen,Berechtigung,normal-SdT,SOLLTE,,domain,design,User names are not reused,07,no
+BER.3.15,Zugang löschen nach Fristablauf,Berechtigung,normal-SdT,SOLLTE,,domain,design,Deletion job after the retention period,07,no
+BER.3.16,Zwischenspeicherung von Zugangsdaten,Berechtigung,normal-SdT,SOLLTE,IT-Systeme,A03 A11 A15 A18 A19 A23,design,No cached credentials on nodes and bastion,07,no
+BER.3.17,Dienstekonten,Berechtigung,normal-SdT,SOLLTE,Hostsysteme,A03 A11 A15 A23,design,"Short-lived service account tokens, rotated automatically",07,no
+BER.3.18,Notfallzugang,Berechtigung,erhöht,KANN,,domain,design,Sealed break-glass account per cluster,07,no
+BER.3.19,Notfallzugang Verzeichnisdienst,Berechtigung,normal-SdT,SOLLTE,Verzeichnisdienste,A04 A30,design,Sealed break-glass account in each Keycloak,07,no
+BER.3.20,Alternative Authentifizierung am IT-System,Berechtigung,erhöht,KANN,IT-Systeme,A03 A11 A15 A18 A19 A23,pool,,,
+BER.3.21,Alternative Authentifizierung an der Anwendung,Berechtigung,erhöht,KANN,Anwendungen,A01 A02 A04 A05 A06 A07 A08 A09 A10 A12 A16 A17 A23 A24 A30 A32,pool,,,
+BER.4.1,Prinzip der geringsten Berechtigungen,Berechtigung,normal-SdT,SOLLTE,,domain,design,RBAC per namespace; no cluster-admin in daily work,07,no
+BER.4.1.1,Rollenbasierte Berechtigung,Berechtigung,normal-SdT,SOLLTE,,domain,design,Groups from the role model,07,no
+BER.4.1.2,JIT‑/JEA‑Berechtigungen,Berechtigung,erhöht,KANN,,domain,design,Admin rights and data grants are limited in time,07,no
+BER.4.2,Autorisierung von Berechtigungen,Berechtigung,normal-SdT,SOLLTE,,domain,design,Merge request approval,07,no
+BER.4.3,Begründung von Berechtigungen,Berechtigung,normal-SdT,SOLLTE,,domain,design,Reason in the merge request,07,no
+BER.4.4,Überprüfung von Berechtigungen,Berechtigung,normal-SdT,SOLLTE,,domain,design,Recertification,07,no
+BER.4.4.1,Überprüfung tatsächlicher Berechtigungen,Berechtigung,normal-SdT,SOLLTE,,domain,design,GitOps drift report for RBAC,07,no
+BER.4.5,Systemfunktionen ohne Authentifizierung,Berechtigung,normal-SdT,SOLLTE,IT-Systeme,A03 A11 A15 A18 A19 A23,design,List of unauthenticated functions per system,07,no
+BER.4.6,Anwendungsfunktionen ohne Authentifizierung,Berechtigung,normal-SdT,SOLLTE,Anwendungen,A01 A02 A04 A05 A06 A07 A08 A09 A10 A12 A16 A17 A23 A24 A30 A32,design,List of unauthenticated endpoints per tool,07,no
+BER.4.7,IT-System-Zugangskonto,Berechtigung,erhöht,KANN,IT-Systeme,A03 A11 A15 A18 A19 A23,pool,,,
+BER.4.8,Entzug von Berechtigungen,Berechtigung,normal-SdT,SOLLTE,,domain,design,Revert of the grant in Git,07,no
+BER.5.1,"Ausgabe, Registrierung und Zuordnung",Berechtigung,normal-SdT,SOLLTE,,domain,process,Token and credential process of the site,07,no
+BER.5.1.1,Identität der vorgesehenen Empfänger,Berechtigung,normal-SdT,SOLLTE,,domain,process,Token and credential process of the site,07,no
+BER.5.1.2,Geschützte Übermittlung,Berechtigung,normal-SdT,SOLLTE,,domain,process,Token and credential process of the site,07,no
+BER.5.1.3,Zugang nur durch zwei Personen,Berechtigung,erhöht,KANN,,domain,design,M-of-N quorum for HSM administration,07,no
+BER.5.2,Zurücksetzung und Ersetzung von Authentifizierungsmitteln,Berechtigung,normal-SdT,SOLLTE,,domain,process,Token and credential process of the site,07,no
+BER.5.2.1,Identität vor Zurücksetzung und Ersetzung,Berechtigung,normal-SdT,SOLLTE,,domain,process,Token and credential process of the site,07,no
+BER.5.3,Vorgehensweise zum Widerruf,Berechtigung,normal-SdT,SOLLTE,,domain,process,Token and credential process of the site,07,no
+BER.5.3.1,Kompromittierte Authentifizierungsmittel,Berechtigung,normal-SdT,SOLLTE,,domain,design,Credential revoked in Keycloak,07,no
+BER.5.4,Nur etablierte Kryptographie,Berechtigung,normal-SdT,SOLLTE,,domain,design,Algorithms as in BSI TR-02102,07,no
+BER.5.5,Deaktivierung einfacher Biometrie auf IT-Systemen,Berechtigung,normal-SdT,SOLLTE,IT-Systeme,A03 A11 A15 A18 A19 A23,process,Token and credential process of the site,07,no
+BER.5.6,Vorkonfigurierte Authentisierungsmittel von IT-Systemen,Berechtigung,normal-SdT,SOLLTE,IT-Systeme,A03 A11 A15 A18 A19 A23,design,kubeadmin removed after installation,03,no
+BER.5.7,Vorkonfigurierte Authentisierungsmittel von Anwendungen,Berechtigung,normal-SdT,SOLLTE,Anwendungen,A01 A02 A04 A05 A06 A07 A08 A09 A10 A12 A16 A17 A23 A24 A30 A32,design,Default accounts removed by configuration,03,no
+BER.5.8,Mehr-Faktor-Authentisierung am Perimeter,Berechtigung,normal-SdT,SOLLTE,"Anwendungen, Externe Netzanschlüsse",A06 A12,design,WebAuthn for every externally reachable interface,07,no
+BER.5.9,Mehr-Faktor-Authentisierung für weitreichende Berechtigungen,Berechtigung,normal-SdT,SOLLTE,,domain,design,"WebAuthn hardware token for administrators, release and data approvers",07,no
+BER.5.10,Zugriffsbeschränkung pro IT-System,Berechtigung,normal-SdT,SOLLTE,IT-Systeme,A03 A11 A15 A18 A19 A23,design,Secrets in the secret store; nodes encrypted,07,no
+BER.5.11,Zugriffsbeschränkung pro Anwendung,Berechtigung,normal-SdT,SOLLTE,Anwendungen,A01 A02 A04 A05 A06 A07 A08 A09 A10 A12 A16 A17 A23 A24 A30 A32,design,External Secrets per namespace,07,no
+BER.6.1,Passwortmanager,Berechtigung,normal-SdT,SOLLTE,Nutzende,A25 A26 A31,process,Password rules of the site,07,no
+BER.6.2,Blockieren von Passwort Recycling,Berechtigung,normal-SdT,SOLLTE,Nutzende,A25 A26 A31,process,Password rules of the site,07,no
+BER.6.3,Trivialpasswörter,Berechtigung,normal-SdT,SOLLTE,Nutzende,A25 A26 A31,process,Password rules of the site,07,no
+BER.6.4,Kriterien für die Qualität von Passwörtern,Berechtigung,normal-SdT,SOLLTE,,domain,process,Password rules of the site,07,no
+BER.6.5,Anlassbezogene Passwortwechsel,Berechtigung,normal-SdT,SOLLTE,,domain,process,Password rules of the site,07,no
+BER.6.6,Monitoring von Zugangsdaten,Berechtigung,normal-SdT,SOLLTE,,domain,process,Password rules of the site,07,no
+BER.7.1,Etablierte Algorithmen bei der Schlüsselerzeugung,Berechtigung,normal-SdT,SOLLTE,,domain,design,Key table; algorithms as in BSI TR-02102,07,no
+BER.7.2,Schlüssellänge,Berechtigung,normal-SdT,SOLLTE,,domain,design,Key table; algorithms as in BSI TR-02102,07,no
+BER.7.3,Verzeichnis öffentlicher Schlüssel,Berechtigung,normal-SdT,SOLLTE,,domain,design,Key table; algorithms as in BSI TR-02102,07,no
+BER.7.4,Erzeugung auf sicheren IT-Systemen,Berechtigung,normal-SdT,SOLLTE,,domain,design,Key table; algorithms as in BSI TR-02102,07,no
+BER.7.5,Kriterien für die Qualität von Zufallszahlen,Berechtigung,normal-SdT,SOLLTE,,domain,design,Key table; algorithms as in BSI TR-02102,07,no
+BER.7.6,Etablierte Algorithmen beim Transport,Berechtigung,normal-SdT,SOLLTE,,domain,design,Key table; algorithms as in BSI TR-02102,07,no
+BER.7.7,Kein Transport privater Schlüssel,Berechtigung,erhöht,KANN,,domain,design,Private keys stay in the HSM; export only under quorum,07,no
+BER.7.8,Etablierte Algorithmen bei der Schlüsselnutzung,Berechtigung,normal-SdT,SOLLTE,,domain,design,Key table; algorithms as in BSI TR-02102,07,no
+BER.7.9,Zweckbindung,Berechtigung,normal-SdT,SOLLTE,,domain,design,Key table; algorithms as in BSI TR-02102,07,no
+BER.7.10,Abgelaufene Schlüssel,Berechtigung,normal-SdT,SOLLTE,,domain,design,Key table; algorithms as in BSI TR-02102,07,no
+BER.7.11,Integrität,Berechtigung,normal-SdT,SOLLTE,,domain,design,Key table; algorithms as in BSI TR-02102,07,no
+BER.7.12,Authentizität,Berechtigung,normal-SdT,SOLLTE,,domain,design,Key table; algorithms as in BSI TR-02102,07,no
+BER.7.13,Gültigkeit,Berechtigung,normal-SdT,SOLLTE,,domain,design,Key table; algorithms as in BSI TR-02102,07,no
+BER.7.14,Schlüssel vor Ablauf prüfen,Berechtigung,normal-SdT,SOLLTE,,domain,design,Key table; algorithms as in BSI TR-02102,07,no
+BER.7.15,Vorgehensweise nach Nutzung,Berechtigung,normal-SdT,SOLLTE,,domain,design,Key table; algorithms as in BSI TR-02102,07,no
+BER.7.16,Vorgaben für die Schlüsselbeglaubigung,Berechtigung,normal-SdT,SOLLTE,,domain,design,Key table; algorithms as in BSI TR-02102,07,no
+BER.7.16.1,Zertifizierungsstelle,Berechtigung,normal-SdT,SOLLTE,,domain,design,Key table; algorithms as in BSI TR-02102,07,no
+BER.7.16.2,Beglaubigung,Berechtigung,normal-SdT,SOLLTE,,domain,design,Key table; algorithms as in BSI TR-02102,07,no
+BER.7.16.3,Erneuerung,Berechtigung,normal-SdT,SOLLTE,,domain,design,Key table; algorithms as in BSI TR-02102,07,no
+BER.7.16.4,Revocation,Berechtigung,normal-SdT,SOLLTE,,domain,design,Key table; algorithms as in BSI TR-02102,07,no
+BER.7.16.5,Beglaubigungsstatus,Berechtigung,normal-SdT,SOLLTE,,domain,design,Key table; algorithms as in BSI TR-02102,07,no
+BER.7.16.6,Revocationstatus,Berechtigung,normal-SdT,SOLLTE,,domain,design,Key table; algorithms as in BSI TR-02102,07,no
+BES.1.1,Verfahren und Regelungen,Beschaffungsmanagement,normal-SdT,MUSS,,domain,process,Procurement rules; tool selection records,,no
+BES.1.1.1,Dokumentation,Beschaffungsmanagement,normal-SdT,MUSS,,domain,process,Procurement rules; tool selection records,,no
+BES.1.1.2,Zuweisung der Aufgaben,Beschaffungsmanagement,normal-SdT,MUSS,,domain,process,Procurement rules; tool selection records,,no
+BES.1.1.3,Bekanntgabe,Beschaffungsmanagement,normal-SdT,MUSS,,domain,process,Procurement rules; tool selection records,,no
+BES.1.2,Regelmäßige Überprüfung,Beschaffungsmanagement,normal-SdT,MUSS,,domain,process,Procurement rules; tool selection records,,no
+BES.1.3,Lieferanten- und Dienstleisterverzeichnis,Beschaffungsmanagement,normal-SdT,SOLLTE,Einkäufe,A27 A28,process,Procurement rules; tool selection records,,no
+BES.1.3.1,Gesamte Lieferkette,Beschaffungsmanagement,erhöht,KANN,Einkäufe,A27 A28,pool,,,
+BES.1.4,Outsourcing-Strategie,Beschaffungsmanagement,erhöht,SOLLTE,Outsourcing,,n/a,No asset of this category in the information domain,,
+BES.1.4.1,Freigabe der Strategie,Beschaffungsmanagement,normal-SdT,SOLLTE,Outsourcing,,n/a,No asset of this category in the information domain,,
+BES.1.5,Autorisierung des Bereitstellungsmodells,Beschaffungsmanagement,normal-SdT,SOLLTE,Cloud-Dienste,,n/a,No asset of this category in the information domain,,
+BES.1.6,Dokumentation des Bereitstellungsmodells,Beschaffungsmanagement,normal-SdT,SOLLTE,Cloud-Dienste,,n/a,No asset of this category in the information domain,,
+BES.1.7,Vereinbarung der geteilten Verantwortung,Beschaffungsmanagement,normal-SdT,SOLLTE,Cloud-Dienste,,n/a,No asset of this category in the information domain,,
+BES.2.1,Erfassung des Bedarfes,Beschaffungsmanagement,normal-SdT,SOLLTE,Einkäufe,A27 A28,process,Procurement rules; tool selection records,,no
+BES.2.1.1,Verwendungszweck,Beschaffungsmanagement,normal-SdT,SOLLTE,IT-Produkte,A27,process,Procurement rules; tool selection records,,no
+BES.2.1.2,Geschäftsprozessprofile,Beschaffungsmanagement,normal-SdT,SOLLTE,Outsourcing,,n/a,No asset of this category in the information domain,,
+BES.2.1.3,Systemvoraussetzungen,Beschaffungsmanagement,normal-SdT,SOLLTE,IT-Produkte,A27,process,Procurement rules; tool selection records,,no
+BES.2.1.4,Kompatibilität,Beschaffungsmanagement,normal-SdT,SOLLTE,Einkäufe,A27 A28,process,Procurement rules; tool selection records,,no
+BES.2.1.4.1,Kompatibilität der Schnittstellen,Beschaffungsmanagement,normal-SdT,SOLLTE,Einkäufe,A27 A28,process,Procurement rules; tool selection records,,no
+BES.2.1.4.2,Kompatibilität der Netzanbindung,Beschaffungsmanagement,normal-SdT,SOLLTE,Einkäufe,A27 A28,process,Procurement rules; tool selection records,,no
+BES.2.1.4.3,Kompatibilität des Administrationsmodells,Beschaffungsmanagement,normal-SdT,SOLLTE,Einkäufe,A27 A28,process,Procurement rules; tool selection records,,no
+BES.2.1.4.4,Kompatibilität des Datenmanagementmodells,Beschaffungsmanagement,normal-SdT,SOLLTE,Einkäufe,A27 A28,process,Procurement rules; tool selection records,,no
+BES.2.1.5,Lizenzierung,Beschaffungsmanagement,normal-SdT,SOLLTE,IT-Produkte,A27,process,Procurement rules; tool selection records,,no
+BES.2.1.6,Support- und Wartungsverträge,Beschaffungsmanagement,normal-SdT,SOLLTE,IT-Produkte,A27,process,Procurement rules; tool selection records,,no
+BES.2.2,Dokumentation des Rechtsraums und der Datenlokation,Beschaffungsmanagement,normal-SdT,SOLLTE,Cloud-Dienste,,n/a,No asset of this category in the information domain,,
+BES.2.3,Vereinbarung des Rechtsraums und der Datenlokation,Beschaffungsmanagement,erhöht,KANN,Cloud-Dienste,,n/a,No asset of this category in the information domain,,
+BES.2.4,Anhörung Nutzender,Beschaffungsmanagement,normal-SdT,SOLLTE,Einkäufe,A27 A28,process,Procurement rules; tool selection records,,no
+BES.2.5,Anhörung Administrierender,Beschaffungsmanagement,normal-SdT,SOLLTE,Einkäufe,A27 A28,process,Procurement rules; tool selection records,,no
+BES.2.6,Outsourcing auf Grundlage der Geschäftsprozessprofile,Beschaffungsmanagement,erhöht,KANN,Outsourcing,,n/a,No asset of this category in the information domain,,
+BES.3.1,Klassifizierung von Lieferantenbeziehungen,Beschaffungsmanagement,normal-SdT,SOLLTE,Einkäufe,A27 A28,process,Procurement rules; tool selection records,,no
+BES.3.2,Auswahlkriterien,Beschaffungsmanagement,normal-SdT,SOLLTE,Einkäufe,A27 A28,process,Procurement rules; tool selection records,,no
+BES.3.2.1,Zertifizierte Lieferanten,Beschaffungsmanagement,erhöht,KANN,Einkäufe,A27 A28,pool,,,
+BES.3.2.2,Quellendiversifikation,Beschaffungsmanagement,erhöht,KANN,Einkäufe,A27 A28,pool,,,
+BES.3.3,Unzuverlässige Lieferanten,Beschaffungsmanagement,normal-SdT,SOLLTE,Einkäufe,A27 A28,process,Procurement rules; tool selection records,,no
+BES.4.1,Klassifizierung von Beschaffungsvorhaben,Beschaffungsmanagement,normal-SdT,SOLLTE,Einkäufe,A27 A28,process,Procurement rules; tool selection records,,no
+BES.4.2,Dokumentation der Beschaffungskriterien,Beschaffungsmanagement,normal-SdT,SOLLTE,Einkäufe,A27 A28,process,Procurement rules; tool selection records,,no
+BES.4.3,Beschaffung anhand der Kriterien,Beschaffungsmanagement,normal-SdT,SOLLTE,Einkäufe,A27 A28,process,Procurement rules; tool selection records,,no
+BES.4.4,Vertragsvorlage für Outsourcing,Beschaffungsmanagement,normal-SdT,SOLLTE,Outsourcing,,n/a,No asset of this category in the information domain,,
+BES.4.5,Security by Design,Beschaffungsmanagement,normal-SdT,SOLLTE,Einkäufe,A27 A28,process,Procurement rules; tool selection records,,no
+BES.4.5.1,Entwicklung nach einem Sicherheitslebenszyklus,Beschaffungsmanagement,erhöht,KANN,IT-Produkte,A27,pool,,,
+BES.4.5.2,Mandantentrennung,Beschaffungsmanagement,erhöht,KANN,Outsourcing,,n/a,No asset of this category in the information domain,,
+BES.4.6,Security by Default,Beschaffungsmanagement,normal-SdT,SOLLTE,Einkäufe,A27 A28,process,Procurement rules; tool selection records,,no
+BES.4.6.1,Authentifizierung des Kunden,Beschaffungsmanagement,normal-SdT,SOLLTE,Dienstleistungen,A28,process,Procurement rules; tool selection records,,no
+BES.4.6.2,Verschlüsselung durch den Anbieter,Beschaffungsmanagement,normal-SdT,SOLLTE,Outsourcing,,n/a,No asset of this category in the information domain,,
+BES.4.6.3,Manipulationsschutz,Beschaffungsmanagement,erhöht,KANN,IT-Produkte,A27,pool,,,
+BES.4.7,ISMS beim Dienstleister,Beschaffungsmanagement,normal-SdT,SOLLTE,Outsourcing,,n/a,No asset of this category in the information domain,,
+BES.4.8,Konformitätsnachweise,Beschaffungsmanagement,normal-SdT,SOLLTE,Einkäufe,A27 A28,process,Procurement rules; tool selection records,,no
+BES.4.8.1,Zertifizierung,Beschaffungsmanagement,erhöht,KANN,Einkäufe,A27 A28,pool,,,
+BES.4.8.2,Cloud-Konformität,Beschaffungsmanagement,normal-SdT,SOLLTE,Cloud-Dienste,,n/a,No asset of this category in the information domain,,
+BES.4.8.3,IT-Grundschutz-Analyse der Infrastruktur,Beschaffungsmanagement,erhöht,KANN,Outsourcing,,n/a,No asset of this category in the information domain,,
+BES.4.8.4,Offenlegung der Risikoanalyse,Beschaffungsmanagement,erhöht,KANN,Outsourcing,,n/a,No asset of this category in the information domain,,
+BES.4.9,Sicherheitsüberprüfung (extern),Beschaffungsmanagement,erhöht,KANN,Einkäufe,A27 A28,pool,,,
+BES.5.1,Kompetenzen,Beschaffungsmanagement,normal-SdT,SOLLTE,Dienstleistungen,A28,process,Procurement rules; tool selection records,,no
+BES.5.2,Service Level Agreement,Beschaffungsmanagement,normal-SdT,SOLLTE,Outsourcing,,n/a,No asset of this category in the information domain,,
+BES.5.3,Compliance-Verpflichtungen,Beschaffungsmanagement,normal-SdT,SOLLTE,Einkäufe,A27 A28,process,Procurement rules; tool selection records,,no
+BES.5.4,Informationssicherheitskontrollmechanismen,Beschaffungsmanagement,normal-SdT,SOLLTE,Einkäufe,A27 A28,process,Procurement rules; tool selection records,,no
+BES.5.5,Nutzungsregelungen,Beschaffungsmanagement,normal-SdT,SOLLTE,Dienstleistungen,A28,process,Procurement rules; tool selection records,,no
+BES.5.5.1,Datenlokationen,Beschaffungsmanagement,erhöht,KANN,Dienstleistungen,A28,pool,,,
+BES.5.5.2,Autorisierung der Zugriffsberechtigung,Beschaffungsmanagement,normal-SdT,SOLLTE,Dienstleistungen,A28,process,Procurement rules; tool selection records,,no
+BES.5.6,Vergabe von Unteraufträgen,Beschaffungsmanagement,normal-SdT,SOLLTE,Einkäufe,A27 A28,process,Procurement rules; tool selection records,,no
+BES.5.6.1,Weitergabe der Beschaffungskriterien,Beschaffungsmanagement,normal-SdT,SOLLTE,Einkäufe,A27 A28,process,Procurement rules; tool selection records,,no
+BES.5.6.2,Autorisierung von Unterauftragnehmern,Beschaffungsmanagement,erhöht,KANN,Einkäufe,A27 A28,pool,,,
+BES.5.6.3,Nachverfolgbarkeit der Lieferkette,Beschaffungsmanagement,erhöht,KANN,IT-Produkte,A27,pool,,,
+BES.5.7,Schulung,Beschaffungsmanagement,erhöht,KANN,Einkäufe,A27 A28,pool,,,
+BES.5.8,Rechte für geistges Eigentum,Beschaffungsmanagement,normal-SdT,SOLLTE,Dienstleistungen,A28,process,Procurement rules; tool selection records,,no
+BES.5.9,Umgang mit Änderungen,Beschaffungsmanagement,normal-SdT,SOLLTE,Dienstleistungen,A28,process,Procurement rules; tool selection records,,no
+BES.5.9.1,Autorisierung von Änderungen,Beschaffungsmanagement,erhöht,KANN,Dienstleistungen,A28,pool,,,
+BES.5.10,Behandlung von Vorfällen,Beschaffungsmanagement,normal-SdT,SOLLTE,Einkäufe,A27 A28,process,Procurement rules; tool selection records,,no
+BES.5.10.1,Erreichbarkeit über Meldewege,Beschaffungsmanagement,normal-SdT,SOLLTE,Einkäufe,A27 A28,process,Procurement rules; tool selection records,,no
+BES.5.10.2,Melden von Vorfällen,Beschaffungsmanagement,normal-SdT,SOLLTE,Einkäufe,A27 A28,process,Procurement rules; tool selection records,,no
+BES.5.10.3,Schwachstellenbehebung,Beschaffungsmanagement,normal-SdT,SOLLTE,Einkäufe,A27 A28,process,Procurement rules; tool selection records,,no
+BES.5.10.3.1,Schwachstellenmeldeprozess,Beschaffungsmanagement,erhöht,KANN,IT-Produkte,A27,pool,,,
+BES.5.10.4,Konfliktlösungsprozesse,Beschaffungsmanagement,erhöht,KANN,Einkäufe,A27 A28,pool,,,
+BES.5.10.5,Konsequenzen bei Verstößen,Beschaffungsmanagement,erhöht,KANN,Einkäufe,A27 A28,pool,,,
+BES.5.11,Recht auf Audit,Beschaffungsmanagement,normal-SdT,SOLLTE,Outsourcing,,n/a,No asset of this category in the information domain,,
+BES.5.12,Informationspflichten,Beschaffungsmanagement,normal-SdT,SOLLTE,Dienstleistungen,A28,process,Procurement rules; tool selection records,,no
+BES.5.13,Bereitstellung von Datensicherungen,Beschaffungsmanagement,normal-SdT,SOLLTE,Dienstleistungen,A28,process,Procurement rules; tool selection records,,no
+BES.5.13.1,Datenbereitstellung,Beschaffungsmanagement,erhöht,KANN,Outsourcing,,n/a,No asset of this category in the information domain,,
+BES.5.14,Löschregeln,Beschaffungsmanagement,normal-SdT,SOLLTE,Outsourcing,,n/a,No asset of this category in the information domain,,
+BES.6.1,Entziehung der Zugangsberechtigungen,Beschaffungsmanagement,normal-SdT,SOLLTE,Dienstleistungen,A28,process,Procurement rules; tool selection records,,no
+BES.6.2,Löschung von Daten,Beschaffungsmanagement,normal-SdT,SOLLTE,Dienstleistungen,A28,process,Procurement rules; tool selection records,,no
+BES.6.2.1,Löschverfahren,Beschaffungsmanagement,erhöht,KANN,Dienstleistungen,A28,pool,,,
+BES.6.3,Übertragbarkeit von Daten,Beschaffungsmanagement,normal-SdT,SOLLTE,Dienstleistungen,A28,process,Procurement rules; tool selection records,,no
+BES.6.4,Übertragung von Supportdienstleistungen,Beschaffungsmanagement,erhöht,KANN,Dienstleistungen,A28,pool,,,
+BES.6.5,Behandlung aufzubewahrender Aufzeichnungen,Beschaffungsmanagement,normal-SdT,SOLLTE,Dienstleistungen,A28,process,Procurement rules; tool selection records,,no
+BES.6.6,Rückgewähr von Assets,Beschaffungsmanagement,normal-SdT,SOLLTE,Dienstleistungen,A28,process,Procurement rules; tool selection records,,no
+BES.7.1,Eingangskontrolle,Beschaffungsmanagement,normal-SdT,SOLLTE,Einkäufe,A27 A28,process,Procurement rules; tool selection records,,no
+BES.7.1.1,Test der Kompatibilität,Beschaffungsmanagement,normal-SdT,SOLLTE,Outsourcing,,n/a,No asset of this category in the information domain,,
+BES.7.1.2,Netzcheck,Beschaffungsmanagement,normal-SdT,SOLLTE,Outsourcing,,n/a,No asset of this category in the information domain,,
+BES.7.2,Prozesse vor Netzanbindung,Beschaffungsmanagement,normal-SdT,SOLLTE,Outsourcing,,n/a,No asset of this category in the information domain,,
+BES.7.3,Anhörung Prozessbeteiligter,Beschaffungsmanagement,normal-SdT,SOLLTE,Outsourcing,,n/a,No asset of this category in the information domain,,
+BES.7.4,Vollständigkeit der Unterlagen,Beschaffungsmanagement,normal-SdT,SOLLTE,Einkäufe,A27 A28,process,Procurement rules; tool selection records,,no
+BES.7.4.1,Beschreibung der Sicherheitsarchitektur,Beschaffungsmanagement,normal-SdT,SOLLTE,IT-Produkte,A27,process,Procurement rules; tool selection records,,no
+BES.7.4.2,Beschreibung von Sicherheitsmechanismen,Beschaffungsmanagement,normal-SdT,SOLLTE,IT-Produkte,A27,process,Procurement rules; tool selection records,,no
+BES.7.4.3,Empfohlene Konfiguration,Beschaffungsmanagement,normal-SdT,SOLLTE,IT-Produkte,A27,process,Procurement rules; tool selection records,,no
+BES.7.4.4,Dokumentation der Komponenten,Beschaffungsmanagement,normal-SdT,SOLLTE,Einkäufe,A27 A28,process,Procurement rules; tool selection records,,no
+BES.7.4.4.1,Software Bill of Materials (SBOM),Beschaffungsmanagement,erhöht,KANN,IT-Produkte,A27,design,Vendor SBOMs stored in Trusted Profile Analyzer,05,no
+BES.7.4.5,Netzverbindungen ab Werk,Beschaffungsmanagement,normal-SdT,SOLLTE,IT-Produkte,A27,process,Procurement rules; tool selection records,,no
+BES.7.4.6,Shared Responsibility,Beschaffungsmanagement,normal-SdT,SOLLTE,Dienstleistungen,A28,process,Procurement rules; tool selection records,,no
+BES.7.4.7,Organisatorische Schnittstellen,Beschaffungsmanagement,normal-SdT,SOLLTE,Dienstleistungen,A28,process,Procurement rules; tool selection records,,no
+BES.7.4.8,Technische Schnittstellen,Beschaffungsmanagement,normal-SdT,SOLLTE,Dienstleistungen,A28,process,Procurement rules; tool selection records,,no
+BES.7.4.9,Auslagerungsregister,Beschaffungsmanagement,normal-SdT,SOLLTE,Outsourcing,,n/a,No asset of this category in the information domain,,
+BES.7.4.10,Serviceprofil,Beschaffungsmanagement,normal-SdT,SOLLTE,Cloud-Dienste,,n/a,No asset of this category in the information domain,,
+BES.7.4.11,Dokumentierte Mandantentrennung,Beschaffungsmanagement,erhöht,KANN,Outsourcing,,n/a,No asset of this category in the information domain,,
+BES.7.4.12,Software Bill of Materials (SBOM) - Cloud,Beschaffungsmanagement,erhöht,KANN,Cloud-Dienste,,n/a,No asset of this category in the information domain,,
+BES.8.1,Bereithaltung alternativer Lieferanten,Beschaffungsmanagement,erhöht,KANN,Einkäufe,A27 A28,pool,,,
+BES.8.2,Verfahren zur Übertragung von Geschäftsprozessen,Beschaffungsmanagement,erhöht,KANN,Outsourcing,,n/a,No asset of this category in the information domain,,
+BES.8.3,Ressourcensouveränität,Beschaffungsmanagement,erhöht,KANN,Outsourcing,,n/a,No asset of this category in the information domain,,
+BES.8.4,Individuelle Implementierung kritischer Komponenten,Beschaffungsmanagement,erhöht,KANN,IT-Produkte,A27,pool,,,
+BES.8.5,Treuhand,Beschaffungsmanagement,erhöht,KANN,Dienstleistungen,A28,pool,,,
+DET.1.1,Verfahren und Regelungen,Detektion,normal-SdT,MUSS,,domain,process,Detection policy by ISB,,no
+DET.1.1.1,Dokumentation,Detektion,normal-SdT,MUSS,,domain,process,Detection policy by ISB,,no
+DET.1.1.2,Zuweisung der Aufgaben,Detektion,normal-SdT,MUSS,,domain,process,Detection policy by ISB,,no
+DET.1.1.3,Bekanntgabe,Detektion,normal-SdT,MUSS,,domain,process,Detection policy by ISB,,no
+DET.1.2,Regelmäßige Überprüfung,Detektion,normal-SdT,MUSS,,domain,process,Detection policy by ISB,,no
+DET.2.1,Meldeverfahren,Detektion,normal-SdT,SOLLTE,,domain,process,Reporting process of the site,,no
+DET.2.1.1,Sofortmaßnahmen Nutzender,Detektion,normal-SdT,SOLLTE,,domain,process,Reporting process of the site,,no
+DET.2.1.2,Meldeformulare,Detektion,normal-SdT,SOLLTE,,domain,process,Reporting process of the site,,no
+DET.2.1.3,Rückmeldungen,Detektion,normal-SdT,SOLLTE,,domain,process,Reporting process of the site,,no
+DET.2.2,Security Operations Center,Detektion,erhöht,KANN,,domain,design,SOC receives all alerts,07,no
+DET.2.3,Ständiger Bereitschaftsdienst,Detektion,erhöht,KANN,,domain,pool,,,
+DET.3.1,Protokollierung in Anwendungen,Detektion,normal-SdT,SOLLTE,Anwendungen,A01 A02 A04 A05 A06 A07 A08 A09 A10 A12 A16 A17 A23 A24 A30 A32,design,Logging table,07,no
+DET.3.1.1,"Was, Wann, Wo",Detektion,normal-SdT,SOLLTE,Anwendungen,A01 A02 A04 A05 A06 A07 A08 A09 A10 A12 A16 A17 A23 A24 A30 A32,design,Logging table,07,no
+DET.3.1.2,Privilegierte Ereignisse,Detektion,normal-SdT,SOLLTE,Anwendungen,A01 A02 A04 A05 A06 A07 A08 A09 A10 A12 A16 A17 A23 A24 A30 A32,design,Logging table,07,no
+DET.3.1.3,Fehler der Anwendung,Detektion,normal-SdT,SOLLTE,Anwendungen,A01 A02 A04 A05 A06 A07 A08 A09 A10 A12 A16 A17 A23 A24 A30 A32,design,Logging table,07,no
+DET.3.1.4,Nutzungsstatistik,Detektion,erhöht,KANN,Anwendungen,A01 A02 A04 A05 A06 A07 A08 A09 A10 A12 A16 A17 A23 A24 A30 A32,pool,Usage statistics are not needed and touch employee data,,
+DET.3.1.5,Anwendungsspezifische Ereignisse,Detektion,erhöht,KANN,Anwendungen,A01 A02 A04 A05 A06 A07 A08 A09 A10 A12 A16 A17 A23 A24 A30 A32,pool,,,
+DET.3.2,Protokollierung in IT-Systemen,Detektion,normal-SdT,SOLLTE,IT-Systeme,A03 A11 A15 A18 A19 A23,design,Logging table,07,no
+DET.3.2.1,Authentifizierungen,Detektion,normal-SdT,SOLLTE,IT-Systeme,A03 A11 A15 A18 A19 A23,design,Logging table,07,no
+DET.3.2.2,Ausgeführte Kommandozeilenbefehle,Detektion,normal-SdT,SOLLTE,IT-Systeme,A03 A11 A15 A18 A19 A23,design,Audit on nodes; ACS process events and recorded terminals in workspaces,07,no
+DET.3.2.3,Anbindung von Peripheriegeräten,Detektion,normal-SdT,SOLLTE,IT-Systeme,A03 A11 A15 A18 A19 A23,design,Logging table,07,no
+DET.3.2.4,Systemfehler,Detektion,normal-SdT,SOLLTE,IT-Systeme,A03 A11 A15 A18 A19 A23,design,Logging table,07,no
+DET.3.2.5,Störungen der Netzerreichbarkeit,Detektion,erhöht,KANN,IT-Systeme,A03 A11 A15 A18 A19 A23,pool,,,
+DET.3.2.6,Systemspezifische Ereignisse,Detektion,erhöht,KANN,IT-Systeme,A03 A11 A15 A18 A19 A23,pool,,,
+DET.3.2.7,Privilegierte Ereignisse,Detektion,normal-SdT,SOLLTE,IT-Systeme,A03 A11 A15 A18 A19 A23,design,Logging table,07,no
+DET.3.3,Datenverarbeitungen,Detektion,erhöht,KANN,Daten,A20 A21 A22,design,Read and write access to project buckets is logged,06,no
+DET.3.4,Integration von Cloud-Diensten,Detektion,erhöht,KANN,Cloud-Dienste,,n/a,No asset of this category in the information domain,,
+DET.3.5,Filterung nicht benötigter Inhalte,Detektion,erhöht,KANN,,domain,pool,,,
+DET.3.6,Gesonderte Aufbewahrung,Detektion,normal-SdT,SOLLTE,,domain,design,Logging table,07,no
+DET.3.7,Revisionssicherheit,Detektion,normal-SdT,SOLLTE,,domain,design,Logging table,07,no
+DET.3.8,Unbestreitbarkeit,Detektion,erhöht,KANN,Daten,A20 A21 A22,design,Transparency log for signatures and releases,05,no
+DET.3.9,Speicherkapazität,Detektion,normal-SdT,SOLLTE,,domain,design,Logging table,07,no
+DET.4.1,Überwachung der Protokollierung,Detektion,normal-SdT,SOLLTE,,domain,design,Alert when a log source is silent,07,no
+DET.4.2,Automatische Angriffserkennung,Detektion,normal-SdT,SOLLTE,IT-Systeme,A03 A11 A15 A18 A19 A23,design,ACS runtime policies and SIEM rules,07,no
+DET.4.3,Überwachung der Angriffserkennung,Detektion,normal-SdT,SOLLTE,,domain,design,Daily test event,07,no
+DET.4.4,Änderungen an Sicherheitsrichtlinien,Detektion,normal-SdT,SOLLTE,,domain,design,Policies are in Git; ACS policy change raises an alert,07,no
+DET.4.5,Integrität von Daten,Detektion,normal-SdT,SOLLTE,Daten,A20 A21 A22,design,File Integrity Operator; digests of artifacts and data sets,07,no
+DET.4.6,Unerwünschte Datenabflüsse,Detektion,erhöht,KANN,Daten,A20 A21 A22,design,Egress and airlock monitoring,06,no
+DET.4.7,Anomale Nutzung der Anwendung,Detektion,erhöht,KANN,Anwendungen,A01 A02 A04 A05 A06 A07 A08 A09 A10 A12 A16 A17 A23 A24 A30 A32,design,ACS baseline per workload,07,no
+DET.4.7.1,Verhaltensanalyse von Zugangskonten,Detektion,erhöht,KANN,Verzeichnisdienste,A04 A30,design,Login anomalies from Keycloak events in the SIEM,07,no
+DET.4.8,Auslaufen von Domains,Detektion,erhöht,KANN,Webserver,A01 A02 A04 A05 A06 A07 A08 A24 A32,pool,,,
+DET.4.9,Ausstellung neuer HTTPS-Zertifikate,Detektion,erhöht,KANN,Webserver,A01 A02 A04 A05 A06 A07 A08 A24 A32,pool,,,
+DET.4.10,Manipulations-Checkup,Detektion,erhöht,KANN,IT-Systeme,A03 A11 A15 A18 A19 A23,design,File Integrity Operator and Compliance Operator scans,07,no
+DET.4.11,Host-basierte Köder,Detektion,erhöht,KANN,IT-Systeme,A03 A11 A15 A18 A19 A23,pool,,,
+DET.4.12,Anomalien in Netzen und am Perimeter,Detektion,normal-SdT,SOLLTE,Netze,A13 A14,design,Firewall and ACS network graph,07,no
+DET.4.12.1,Authentifizierungsversuche an externen Schnittstellen,Detektion,erhöht,KANN,Externe Netzanschlüsse,A13,pool,,,
+DET.4.12.2,Netzwerk-Honeypots,Detektion,erhöht,KANN,Netze,A13 A14,pool,,,
+DET.4.12.3,Netzverkehrsfluss,Detektion,erhöht,KANN,Netze,A13 A14,design,"Flows to A4, A5, the HSM and the landing service",04,no
+DET.4.13,Monitoring der Netzverfügbarkeit,Detektion,normal-SdT,SOLLTE,Netze,A13 A14,design,Network monitoring,07,no
+DET.4.13.1,Auslastung des Netzes,Detektion,erhöht,SOLLTE,Netze,A13 A14,design,Network monitoring,07,no
+DET.4.14,Verfügbarkeit des Hostsystems,Detektion,normal-SdT,SOLLTE,Hostsysteme,A03 A11 A15 A23,design,OpenShift monitoring,07,no
+DET.4.15,Verfügbarkeit der Anwendung,Detektion,normal-SdT,SOLLTE,Anwendungen,A01 A02 A04 A05 A06 A07 A08 A09 A10 A12 A16 A17 A23 A24 A30 A32,design,OpenShift monitoring,07,no
+DET.4.16,Ressourcenauslastung von Hostsystemen,Detektion,normal-SdT,SOLLTE,Hostsysteme,A03 A11 A15 A23,design,OpenShift monitoring,07,no
+DET.4.17,Ressourcenauslastung der Server-Dienste,Detektion,erhöht,KANN,Anwendungen,A01 A02 A04 A05 A06 A07 A08 A09 A10 A12 A16 A17 A23 A24 A30 A32,pool,,,
+DET.4.18,Anwendungsbasiertes Kapazitätsmanagement,Detektion,erhöht,KANN,Anwendungen,A01 A02 A04 A05 A06 A07 A08 A09 A10 A12 A16 A17 A23 A24 A30 A32,pool,,,
+DET.4.19,Öffentliche Blocklisten,Detektion,erhöht,KANN,E-Mail,,n/a,No asset of this category in the information domain,,
+DET.4.20,Unautorisierte Sendeanlagen,Detektion,erhöht,KANN,Räume,A29,pool,,,
+DET.5.1,Zeitnahes Schwachstellenmanagement,Detektion,normal-SdT,SOLLTE,,domain,design,Vulnerability process,07,no
+DET.5.1.1,Risikobasierte Priorisierung,Detektion,erhöht,KANN,,domain,design,Priority by exploitability and exposure,07,no
+DET.5.2,Schwachstellenregister,Detektion,normal-SdT,SOLLTE,,domain,design,Vulnerability process,07,no
+DET.5.3,Schwachstellenscans,Detektion,normal-SdT,SOLLTE,,domain,design,Vulnerability process,07,no
+DET.5.3.1,Autorisierung kritischer Scans,Detektion,normal-SdT,SOLLTE,,domain,design,Vulnerability process,07,no
+DET.5.3.2,Korrelation komplexer Angriffswege,Detektion,erhöht,KANN,,domain,pool,,,
+DET.5.3.3,Historische Analyse,Detektion,erhöht,KANN,,domain,pool,,,
+DET.5.4,Regelmäßige Penetrationstests,Detektion,erhöht,KANN,IT-Systeme,A03 A11 A15 A18 A19 A23,design,Yearly penetration test,07,no
+DET.5.5,Red Teaming,Detektion,erhöht,KANN,IT-Systeme,A03 A11 A15 A18 A19 A23,pool,,,
+DET.5.6,Threat Hunting,Detektion,erhöht,KANN,,domain,pool,,,
+DET.5.7,Analyse verdeckter Kanäle,Detektion,erhöht,KANN,,domain,pool,,,
+DET.5.8,Bedrohungsanalyse,Detektion,normal-SdT,SOLLTE,,domain,design,Threat model review,07,no
+DET.5.8.1,Automatische Auswertung öffentlicher Quellen,Detektion,erhöht,KANN,,domain,pool,,,
+DET.5.8.1.1,Unautorisierte Publikation,Detektion,erhöht,KANN,,domain,pool,,,
+DET.5.8.2,Austausch mit externen Stellen,Detektion,erhöht,KANN,,domain,pool,,,
+DET.5.9,Koordinierte Offenlegung von Sicherheitslücken,Detektion,normal-SdT,SOLLTE,,domain,design,Vulnerability process,07,no
+DET.5.9.1,Bonusprogramm,Detektion,erhöht,KANN,,domain,pool,,,
+DET.5.10,Zeitnahes Patchmanagement,Detektion,normal-SdT,SOLLTE,,domain,design,Vulnerability process,07,no
+DET.5.10.1,Autorisierte Bezugsquellen,Detektion,normal-SdT,SOLLTE,,domain,design,Vulnerability process,07,no
+DET.5.10.2,Integritätsprüfung von Patches,Detektion,normal-SdT,SOLLTE,,domain,design,Vulnerability process,07,no
+DET.5.10.3,Test gemäß Änderungsmanagement,Detektion,erhöht,KANN,,domain,pool,,,
+DET.5.11,Automatisierte Überwachung von Systemupdates,Detektion,normal-SdT,SOLLTE,IT-Systeme,A03 A11 A15 A18 A19 A23,design,Vulnerability process,07,no
+DET.5.12,Automatisierte Überwachung von Anwendungsupdates,Detektion,erhöht,KANN,Anwendungen,A01 A02 A04 A05 A06 A07 A08 A09 A10 A12 A16 A17 A23 A24 A30 A32,pool,,,
+DET.6.1,Beurteilung von Ereignissen,Detektion,normal-SdT,SOLLTE,,domain,process,Assessment by the SOC,07,no
+DET.6.1.1,Automatisierte Feststellung,Detektion,normal-SdT,SOLLTE,,domain,design,SIEM rules,07,no
+DET.6.1.2,Automatische Alarmierung,Detektion,normal-SdT,SOLLTE,,domain,design,Alert to on-call and SOC,07,no
+DET.6.1.3,Dokumentation von Ergebnissen,Detektion,erhöht,KANN,,domain,pool,,,
+DET.6.2,Beurteilung von Eingängen,Detektion,normal-SdT,SOLLTE,,domain,process,Assessment by the SOC,07,no
+DET.6.2.1,Dynamische Sandbox-Analyse,Detektion,erhöht,KANN,,domain,pool,,,
+DET.6.2.2,Datenträgerschleuse,Detektion,erhöht,KANN,,domain,pool,,,
+DEV.1.1,Verfahren und Regelungen,Entwicklung,normal-SdT,MUSS,,domain,process,Development policy by ISB; published in Developer Hub,,no
+DEV.1.1.1,Dokumentation,Entwicklung,normal-SdT,MUSS,,domain,process,Development policy by ISB; published in Developer Hub,,no
+DEV.1.1.2,Zuweisung der Aufgaben,Entwicklung,normal-SdT,MUSS,,domain,process,Development policy by ISB; published in Developer Hub,,no
+DEV.1.1.3,Bekanntgabe,Entwicklung,normal-SdT,MUSS,,domain,process,Development policy by ISB; published in Developer Hub,,no
+DEV.1.2,Regelmäßige Überprüfung,Entwicklung,normal-SdT,MUSS,,domain,process,Development policy by ISB; published in Developer Hub,,no
+DEV.2.1,Security by Design Architektur,Entwicklung,normal-SdT,SOLLTE,,domain,design,Threat model in every repository,05,no
+DEV.2.2,Dokumentation der (Software-)Architektur,Entwicklung,normal-SdT,SOLLTE,Anwendungen,A01 A02 A04 A05 A06 A07 A08 A09 A10 A12 A16 A17 A23 A24 A30 A32,design,Architecture document in every repository,05,no
+DEV.2.3,Ausführbarkeit mit minimalen Rechten,Entwicklung,normal-SdT,SOLLTE,Anwendungen,A01 A02 A04 A05 A06 A07 A08 A09 A10 A12 A16 A17 A23 A24 A30 A32,design,Runs under the restricted-v3 SCC in test,05,no
+DEV.2.4,Einschränkung Zugriffs auf Quellcode,Entwicklung,normal-SdT,SOLLTE,,domain,design,Protected branches,05,no
+DEV.2.5,Einschränkung des Zugriffs auf Zugangsdaten,Entwicklung,normal-SdT,SOLLTE,Anwendungen,A01 A02 A04 A05 A06 A07 A08 A09 A10 A12 A16 A17 A23 A24 A30 A32,design,Secret store; secret scan on push,07,no
+DEV.2.6,Widerstandsfähigkeit gegen gängige Angriffsmuster,Entwicklung,normal-SdT,SOLLTE,Anwendungen,A01 A02 A04 A05 A06 A07 A08 A09 A10 A12 A16 A17 A23 A24 A30 A32,design,"Coding rules, SAST and DAST",05,no
+DEV.2.6.1,Eingabevalidierung,Entwicklung,normal-SdT,SOLLTE,Anwendungen,A01 A02 A04 A05 A06 A07 A08 A09 A10 A12 A16 A17 A23 A24 A30 A32,design,"Coding rules, SAST and DAST",05,no
+DEV.2.6.2,Ausgabekodierung,Entwicklung,normal-SdT,SOLLTE,Anwendungen,A01 A02 A04 A05 A06 A07 A08 A09 A10 A12 A16 A17 A23 A24 A30 A32,design,"Coding rules, SAST and DAST",05,no
+DEV.3.1,Replay-Angriffe,Entwicklung,normal-SdT,SOLLTE,Anwendungen,A01 A02 A04 A05 A06 A07 A08 A09 A10 A12 A16 A17 A23 A24 A30 A32,design,"Coding rules, SAST and DAST",05,no
+DEV.3.2,Routinen zur Fehlerbehandlung,Entwicklung,normal-SdT,SOLLTE,Anwendungen,A01 A02 A04 A05 A06 A07 A08 A09 A10 A12 A16 A17 A23 A24 A30 A32,design,"Coding rules, SAST and DAST",05,no
+DEV.3.3,Deaktivierung der Ausgabe schützenswerter Daten durch Fehlermeldungen,Entwicklung,normal-SdT,SOLLTE,Anwendungen,A01 A02 A04 A05 A06 A07 A08 A09 A10 A12 A16 A17 A23 A24 A30 A32,design,"Coding rules, SAST and DAST",05,no
+DEV.3.4,Passwort-Hashing,Entwicklung,normal-SdT,SOLLTE,Anwendungen,A01 A02 A04 A05 A06 A07 A08 A09 A10 A12 A16 A17 A23 A24 A30 A32,design,"Coding rules, SAST and DAST",05,no
+DEV.4.1,Nutzerinformation bei kritischen Ereignissen,Entwicklung,normal-SdT,SOLLTE,Anwendungen,A01 A02 A04 A05 A06 A07 A08 A09 A10 A12 A16 A17 A23 A24 A30 A32,design,Coding rules,05,no
+DEV.4.2,Einbindung externer Software,Entwicklung,normal-SdT,SOLLTE,Anwendungen,A01 A02 A04 A05 A06 A07 A08 A09 A10 A12 A16 A17 A23 A24 A30 A32,design,Dependency proxy with allow-list,05,no
+DEV.4.3,Softwarebestandteile (SBOM),Entwicklung,normal-SdT,SOLLTE,Anwendungen,A01 A02 A04 A05 A06 A07 A08 A09 A10 A12 A16 A17 A23 A24 A30 A32,design,SBOM per build,05,no
+DEV.4.4,Integrität externer Software,Entwicklung,normal-SdT,SOLLTE,Anwendungen,A01 A02 A04 A05 A06 A07 A08 A09 A10 A12 A16 A17 A23 A24 A30 A32,design,Checksums and signatures in the build,05,no
+DEV.4.5,Updates externer Software,Entwicklung,normal-SdT,SOLLTE,Anwendungen,A01 A02 A04 A05 A06 A07 A08 A09 A10 A12 A16 A17 A23 A24 A30 A32,design,SBOM matched with advisories before release,05,no
+DEV.4.6,Compileroptionen,Entwicklung,normal-SdT,SOLLTE,Anwendungen,A01 A02 A04 A05 A06 A07 A08 A09 A10 A12 A16 A17 A23 A24 A30 A32,design,Build flags checked in the release gate,05,no
+DEV.4.7,Deterministischer Binärcode,Entwicklung,erhöht,KANN,Anwendungen,A01 A02 A04 A05 A06 A07 A08 A09 A10 A12 A16 A17 A23 A24 A30 A32,design,Hermetic build; rebuild compared for releases,05,no
+DEV.4.8,Default-Zugangsdaten,Entwicklung,normal-SdT,SOLLTE,Anwendungen,A01 A02 A04 A05 A06 A07 A08 A09 A10 A12 A16 A17 A23 A24 A30 A32,design,Release checklist,05,no
+DEV.4.9,"Voreinstellungen nach dem Prinzip ""Security by Default""",Entwicklung,normal-SdT,SOLLTE,Anwendungen,A01 A02 A04 A05 A06 A07 A08 A09 A10 A12 A16 A17 A23 A24 A30 A32,design,Release checklist,05,no
+DEV.4.10,Protokollierung von Codeänderungen,Entwicklung,normal-SdT,SOLLTE,Anwendungen,A01 A02 A04 A05 A06 A07 A08 A09 A10 A12 A16 A17 A23 A24 A30 A32,design,Signed commits,05,no
+DEV.4.11,Test bei Änderungen am Quellcode,Entwicklung,normal-SdT,SOLLTE,Anwendungen,A01 A02 A04 A05 A06 A07 A08 A09 A10 A12 A16 A17 A23 A24 A30 A32,design,Pipeline on every merge,05,no
+DEV.5.1,Verankerung des Zeitraums für Updates,Entwicklung,normal-SdT,SOLLTE,Anwendungen,A01 A02 A04 A05 A06 A07 A08 A09 A10 A12 A16 A17 A23 A24 A30 A32,design,Support period per product,05,no
+DEV.5.2,Information über Zeitraum für Updates,Entwicklung,normal-SdT,SOLLTE,Anwendungen,A01 A02 A04 A05 A06 A07 A08 A09 A10 A12 A16 A17 A23 A24 A30 A32,design,Support period in the release notes,05,no
+DEV.5.3,Integritätsprüfung,Entwicklung,normal-SdT,SOLLTE,Anwendungen,A01 A02 A04 A05 A06 A07 A08 A09 A10 A12 A16 A17 A23 A24 A30 A32,design,Public key and verification guide with every release,05,no
+DEV.6.1,Freigabe nach Änderungen und Tests,Entwicklung,normal-SdT,SOLLTE,,domain,design,Release gate and product owner,05,no
+DEV.7.1,Sichere Bereitstellung,Entwicklung,normal-SdT,SOLLTE,,domain,design,Signed release through Quay,05,no
+DEV.7.2,Zertifikatsmonitoring,Entwicklung,normal-SdT,SOLLTE,Anwendungen,A01 A02 A04 A05 A06 A07 A08 A09 A10 A12 A16 A17 A23 A24 A30 A32,process,Operator of the released product,,no
+DLS.1.1,Verfahren und Regelungen,Dienstleistersteuerung,normal-SdT,MUSS,Dienstleistungen,A28,process,Vendor support contracts,,no
+DLS.1.1.1,Dokumentation,Dienstleistersteuerung,normal-SdT,MUSS,Dienstleistungen,A28,process,Vendor support contracts,,no
+DLS.1.1.2,Zuweisung der Aufgaben,Dienstleistersteuerung,normal-SdT,MUSS,Dienstleistungen,A28,process,Vendor support contracts,,no
+DLS.1.1.3,Bekanntgabe,Dienstleistersteuerung,normal-SdT,MUSS,Dienstleistungen,A28,process,Vendor support contracts,,no
+DLS.1.2,Regelmäßige Überprüfung,Dienstleistersteuerung,normal-SdT,MUSS,Dienstleistungen,A28,process,Vendor support contracts,,no
+DLS.2.1,Mehr-Faktor-Authentifizierung,Dienstleistersteuerung,normal-SdT,SOLLTE,Dienstleistungen,A28,process,Vendor support contracts,,no
+DLS.2.2,Transportverschlüsselung,Dienstleistersteuerung,normal-SdT,SOLLTE,Daten,A20 A21 A22,process,Vendor support contracts,,no
+DLS.2.3,Vollverschlüsselung,Dienstleistersteuerung,erhöht,KANN,Daten,A20 A21 A22,pool,,,
+DLS.3.1,Einhaltung der Sicherheitsvorgaben,Dienstleistersteuerung,normal-SdT,SOLLTE,Dienstleistungen,A28,process,Vendor support contracts,,no
+DLS.3.1.1,Audit oder Zertifikat,Dienstleistersteuerung,normal-SdT,SOLLTE,Outsourcing,,n/a,No asset of this category in the information domain,,
+DLS.3.2,Checkup,Dienstleistersteuerung,erhöht,KANN,Outsourcing,,n/a,No asset of this category in the information domain,,
+DLS.3.3,Strategie-Check,Dienstleistersteuerung,erhöht,KANN,Outsourcing,,n/a,No asset of this category in the information domain,,
+DLS.3.4,Anhörung,Dienstleistersteuerung,normal-SdT,SOLLTE,Outsourcing,,n/a,No asset of this category in the information domain,,
+DLS.3.5,Blockierung unzuverlässiger Dienstleister,Dienstleistersteuerung,normal-SdT,SOLLTE,Dienstleistungen,A28,process,Vendor support contracts,,no
+DLS.3.6,Portabilität,Dienstleistersteuerung,erhöht,KANN,Outsourcing,,n/a,No asset of this category in the information domain,,
+DLS.4.1,Dekomissionierung,Dienstleistersteuerung,normal-SdT,SOLLTE,Dienstleistungen,A28,process,Vendor support contracts,,no
+DLS.4.1.1,Unabhängigkeit,Dienstleistersteuerung,normal-SdT,SOLLTE,Outsourcing,,n/a,No asset of this category in the information domain,,
+DLS.4.1.2,Berechtigungen deaktivieren,Dienstleistersteuerung,normal-SdT,SOLLTE,Dienstleistungen,A28,process,Vendor support contracts,,no
+GC.1.1,Errichtung und Aufrechterhaltung eines ISMS,Governance und Compliance,normal-SdT,MUSS,,domain,process,"ISB and management, in the site ISMS",,no
+GC.1.2,Freigabe des ISMS,Governance und Compliance,normal-SdT,MUSS,,domain,process,"ISB and management, in the site ISMS",,no
+GC.2.1,Festlegung des externen Kontextes der Institution,Governance und Compliance,normal-SdT,MUSS,,domain,design,Drivers and constraints of the context,01,no
+GC.2.2,Festlegung des internen Kontextes der Institution,Governance und Compliance,normal-SdT,MUSS,,domain,design,Drivers and constraints of the context,01,no
+GC.3.1,Verfahren und Regelungen,Governance und Compliance,normal-SdT,MUSS,,domain,process,"ISB and management, in the site ISMS",,no
+GC.3.1.1,Gesetzliche Verpflichtungen,Governance und Compliance,normal-SdT,MUSS,,domain,design,"Obligations feeding the package: GDPR, BDSG, EU AI Act, TR-03185",01,no
+GC.3.1.2,Anhörung zuständiger Stellen,Governance und Compliance,normal-SdT,SOLLTE,,domain,process,"ISB and management, in the site ISMS",,no
+GC.3.1.3,Vertragliche Verpflichtungen,Governance und Compliance,normal-SdT,SOLLTE,,domain,process,"ISB and management, in the site ISMS",,no
+GC.3.1.4,Prävention von Verstößen,Governance und Compliance,normal-SdT,MUSS,,domain,process,"ISB and management, in the site ISMS",,no
+GC.4.1,Analyse der externen interessierten Parteien,Governance und Compliance,normal-SdT,MUSS,,domain,design,Stakeholders and concerns,01,no
+GC.4.2,Analyse der internen interessierten Parteien,Governance und Compliance,normal-SdT,MUSS,,domain,design,Stakeholders and concerns,01,no
+GC.5.1,Festlegung von Zielen für die Informationssicherheit,Governance und Compliance,normal-SdT,MUSS,,domain,process,"ISB and management, in the site ISMS",,no
+GC.5.1.1,Festlegung einer Informationssicherheitsstrategie,Governance und Compliance,normal-SdT,MUSS,,domain,process,"ISB and management, in the site ISMS",,no
+GC.5.1.2,Verpflichtung der Institutionsleitung,Governance und Compliance,normal-SdT,MUSS,,domain,process,"ISB and management, in the site ISMS",,no
+GC.5.1.3,Erstellung einer Informationssicherheitsleitlinie,Governance und Compliance,normal-SdT,MUSS,,domain,process,"ISB and management, in the site ISMS",,no
+GC.5.1.4,Freigabe der Informationssicherheitsleitlinie,Governance und Compliance,normal-SdT,MUSS,,domain,process,"ISB and management, in the site ISMS",,no
+GC.6.1,Festlegung des Anwendungsbereichs,Governance und Compliance,normal-SdT,MUSS,,domain,design,Scope proposed; management approves it,01,no
+GC.7.1,Vorgehen bei der Informationssicherheitseinstufung,Governance und Compliance,normal-SdT,MUSS,,domain,process,"ISB and management, in the site ISMS",,no
+GC.7.1.1,Festlegung der Geschäftsprozesse,Governance und Compliance,normal-SdT,MUSS,,domain,design,Processes P1 to P5 proposed,01,no
+GC.7.1.2,Festlegung des Schutzbedarfs,Governance und Compliance,normal-SdT,MUSS,,domain,design,Protection needs proposed; management approves them,01,no
+GC.7.2,Geschäftsprozesse mit hohem Schutzbedarf,Governance und Compliance,normal-SdT,MUSS,,domain,design,Risk assessment started for P1 to P5,08,no
+GC.8.1,Verfahren zur Ressourcenplanung,Governance und Compliance,normal-SdT,MUSS,,domain,process,"ISB and management, in the site ISMS",,no
+GC.9.1,Festlegung einer Sicherheitsorganisation,Governance und Compliance,normal-SdT,MUSS,,domain,process,"ISB and management, in the site ISMS",,no
+GC.9.1.1,Festlegung von Rollen und Zuständigkeiten,Governance und Compliance,normal-SdT,MUSS,,domain,process,"ISB and management, in the site ISMS",,no
+GC.9.1.1.1,Informationssicherheitsbeauftragter,Governance und Compliance,normal-SdT,MUSS,,domain,process,"ISB and management, in the site ISMS",,no
+GC.9.1.1.1.1,Ressourcen für den Informationssicherheitsbeauftragten,Governance und Compliance,normal-SdT,MUSS,,domain,process,"ISB and management, in the site ISMS",,no
+GC.9.1.1.1.2,Verantwortung und Vorspracherecht des Informationssicherheitsbeauftragten,Governance und Compliance,normal-SdT,MUSS,,domain,process,"ISB and management, in the site ISMS",,no
+GC.9.1.1.2,Stellvertreterregelungen,Governance und Compliance,normal-SdT,MUSS,,domain,process,"ISB and management, in the site ISMS",,no
+GC.9.1.1.3,Vermeidung von Interessenkonflikten,Governance und Compliance,normal-SdT,MUSS,,domain,process,"ISB and management, in the site ISMS",,no
+GC.9.1.1.4,Sicherstellung der Qualifikation,Governance und Compliance,normal-SdT,MUSS,,domain,process,"ISB and management, in the site ISMS",,no
+GC.10.1,Festlegung eines Verfahrens zum Kommunikationsmanagement,Governance und Compliance,normal-SdT,MUSS,,domain,process,"ISB and management, in the site ISMS",,no
+GC.10.1.1,Externer Austausch zur Informationssicherheit,Governance und Compliance,normal-SdT,SOLLTE,,domain,process,"ISB and management, in the site ISMS",,no
+GC.10.1.2,Kommunikation im Projektmanagement,Governance und Compliance,normal-SdT,MUSS,,domain,process,"ISB and management, in the site ISMS",,no
+GC.11.1,Dokumentenlenkung,Governance und Compliance,normal-SdT,MUSS,,domain,process,"ISB and management, in the site ISMS",,no
+GC.12.1,Methodik für das Risikomanagement,Governance und Compliance,normal-SdT,MUSS,,domain,process,"ISB and management, in the site ISMS",,no
+GEB.1.1,Verfahren und Regelungen,Gebäudemanagement,normal-SdT,MUSS,Standorte,A29,site,Data-centre rooms of the site ISMS,,no
+GEB.1.1.1,Dokumentation,Gebäudemanagement,normal-SdT,MUSS,Standorte,A29,site,Data-centre rooms of the site ISMS,,no
+GEB.1.1.2,Zuweisung der Aufgaben,Gebäudemanagement,normal-SdT,MUSS,Standorte,A29,site,Data-centre rooms of the site ISMS,,no
+GEB.1.1.3,Bekanntgabe,Gebäudemanagement,normal-SdT,MUSS,Standorte,A29,site,Data-centre rooms of the site ISMS,,no
+GEB.1.2,Regelmäßige Überprüfung,Gebäudemanagement,normal-SdT,MUSS,Standorte,A29,site,Data-centre rooms of the site ISMS,,no
+GEB.1.3,Autorisierung von Standorten,Gebäudemanagement,normal-SdT,SOLLTE,Standorte,A29,site,Data-centre rooms of the site ISMS,,no
+GEB.1.3.1,Abnahme von Standorten,Gebäudemanagement,normal-SdT,SOLLTE,Standorte,A29,site,Data-centre rooms of the site ISMS,,no
+GEB.1.4,Exponierte Bereiche,Gebäudemanagement,normal-SdT,SOLLTE,Standorte,A29,site,Data-centre rooms of the site ISMS,,no
+GEB.1.5,Strukturpläne,Gebäudemanagement,normal-SdT,SOLLTE,Standorte,A29,site,Data-centre rooms of the site ISMS,,no
+GEB.2.1,Installation von Perimetern,Gebäudemanagement,normal-SdT,SOLLTE,Standorte,A29,site,Data-centre rooms of the site ISMS,,no
+GEB.2.2,Dokumentation öffentlicher Bereiche,Gebäudemanagement,normal-SdT,SOLLTE,Gebäude,A29,site,Data-centre rooms of the site ISMS,,no
+GEB.2.3,Erkundung aus dem öffentlichen Raum,Gebäudemanagement,normal-SdT,SOLLTE,Standorte,A29,site,Data-centre rooms of the site ISMS,,no
+GEB.2.4,Elektromagnetische Abschirmung,Gebäudemanagement,erhöht,KANN,Standorte,A29,pool,,,
+GEB.3.1,Überwachung von Zutrittspunkten,Gebäudemanagement,normal-SdT,SOLLTE,Standorte,A29,site,Data-centre rooms of the site ISMS,,no
+GEB.3.1.1,Videoüberwachung,Gebäudemanagement,erhöht,KANN,Standorte,A29,pool,,,
+GEB.3.1.2,Überprüfung mitgeführter Gegenstände,Gebäudemanagement,erhöht,KANN,Standorte,A29,pool,,,
+GEB.3.2,Anmelde- und Empfangsbereiche,Gebäudemanagement,normal-SdT,SOLLTE,Standorte,A29,site,Data-centre rooms of the site ISMS,,no
+GEB.3.3,Authentifizierung vor Zutritt,Gebäudemanagement,normal-SdT,SOLLTE,Standorte,A29,site,Data-centre rooms of the site ISMS,,no
+GEB.3.3.1,Zugangskontrollanlage,Gebäudemanagement,erhöht,KANN,Standorte,A29,pool,,,
+GEB.3.3.2,Dokumentation von Zutritten,Gebäudemanagement,erhöht,KANN,Standorte,A29,pool,,,
+GEB.3.3.3,Besucheranmeldung,Gebäudemanagement,normal-SdT,SOLLTE,Standorte,A29,site,Data-centre rooms of the site ISMS,,no
+GEB.3.4,Berechtigungsmarkierung,Gebäudemanagement,erhöht,KANN,"Nutzende, Standorte",A25 A26,pool,,,
+GEB.3.5,Einbruchhemmung,Gebäudemanagement,erhöht,KANN,Standorte,A29,pool,,,
+GEB.3.6,Einbruchmeldeanlagen,Gebäudemanagement,erhöht,KANN,Standorte,A29,pool,,,
+GEB.3.7,Kontrolle der Zutrittskontrolle,Gebäudemanagement,normal-SdT,SOLLTE,Standorte,A29,site,Data-centre rooms of the site ISMS,,no
+GEB.4.1,Einrichtung,Gebäudemanagement,erhöht,KANN,Standorte,A29,pool,,,
+GEB.4.2,Gesonderte Autorisierung,Gebäudemanagement,erhöht,KANN,Standorte,A29,pool,,,
+GEB.4.3,Schleusen,Gebäudemanagement,erhöht,KANN,Standorte,A29,pool,,,
+GEB.4.4,Vereinzelungsanlage,Gebäudemanagement,erhöht,KANN,Standorte,A29,pool,,,
+GEB.5.1,Lieferzugang,Gebäudemanagement,normal-SdT,SOLLTE,Standorte,A29,site,Data-centre rooms of the site ISMS,,no
+GEB.5.2,Schutz gegen Manipulation,Gebäudemanagement,erhöht,KANN,IT-Systeme,A03 A11 A15 A18 A19 A23,pool,,,
+GEB.5.3,Physische Mikrosegmentierung,Gebäudemanagement,erhöht,KANN,IT-Systeme,A03 A11 A15 A18 A19 A23,pool,,,
+GEB.6.1,Zugang zu Ausgabesystemen,Gebäudemanagement,normal-SdT,SOLLTE,IT-Systeme,A03 A11 A15 A18 A19 A23,site,Data-centre rooms of the site ISMS,,no
+GEB.6.2,Geschützte Aufstellung,Gebäudemanagement,normal-SdT,SOLLTE,IT-Systeme,A03 A11 A15 A18 A19 A23,site,Data-centre rooms of the site ISMS,,no
+GEB.6.2.1,Hostsysteme,Gebäudemanagement,normal-SdT,SOLLTE,Hostsysteme,A03 A11 A15 A23,site,Data-centre rooms of the site ISMS,,no
+GEB.6.3,Netzkomponenten,Gebäudemanagement,normal-SdT,SOLLTE,Netze,A13 A14,site,Data-centre rooms of the site ISMS,,no
+GEB.6.4,Normgerechte Rechenzentren,Gebäudemanagement,erhöht,KANN,Serverräume,A29,pool,,,
+GEB.7.1,Schlüsselbeauftragte,Gebäudemanagement,normal-SdT,SOLLTE,Standorte,A29,site,Data-centre rooms of the site ISMS,,no
+GEB.7.2,Verwahrung von Schlüsseln,Gebäudemanagement,normal-SdT,SOLLTE,"Nutzende, Standorte",A25 A26,site,Data-centre rooms of the site ISMS,,no
+GEB.7.3,Schlüsselaudit,Gebäudemanagement,normal-SdT,SOLLTE,Standorte,A29,site,Data-centre rooms of the site ISMS,,no
+GEB.8.1,Gesonderte Aufbewahrung,Gebäudemanagement,normal-SdT,SOLLTE,Standorte,A29,site,Data-centre rooms of the site ISMS,,no
+GEB.8.1.1,Kritische Medien ins Archiv,Gebäudemanagement,erhöht,KANN,Standorte,A29,pool,,,
+GEB.8.2,Staub und Schmutz,Gebäudemanagement,erhöht,KANN,Archiv,A29,pool,,,
+GEB.8.3,Schutz der Datenträger vor Brandschäden,Gebäudemanagement,erhöht,KANN,Standorte,A29,pool,,,
+GEB.8.4,Überwachung schonender Klimatisierung,Gebäudemanagement,erhöht,KANN,Archiv,A29,pool,,,
+GEB.9.1,Normgerechte Stromversorgung,Gebäudemanagement,normal-SdT,SOLLTE,Standorte,A29,site,Data-centre rooms of the site ISMS,,no
+GEB.9.1.1,Vorausschauende Lastanalyse,Gebäudemanagement,erhöht,KANN,Standorte,A29,pool,,,
+GEB.9.1.2,Dedizierte Elektrounterverteilung,Gebäudemanagement,erhöht,KANN,Standorte,A29,pool,,,
+GEB.9.1.3,Redundante Stromversorgung,Gebäudemanagement,erhöht,KANN,Standorte,A29,pool,,,
+GEB.9.1.4,Langanhaltende Sekundärversorgung,Gebäudemanagement,erhöht,KANN,Standorte,A29,pool,,,
+GEB.9.2,Lasttest,Gebäudemanagement,erhöht,KANN,Standorte,A29,pool,,,
+GEB.9.3,Notaus,Gebäudemanagement,erhöht,KANN,Standorte,A29,pool,,,
+GEB.9.4,Überspannungsschutz,Gebäudemanagement,erhöht,KANN,Standorte,A29,pool,,,
+GEB.9.5,Strukturierte Datenverkabelung,Gebäudemanagement,normal-SdT,SOLLTE,Standorte,A29,site,Data-centre rooms of the site ISMS,,no
+GEB.9.5.1,Physisch geschützte Verlegung,Gebäudemanagement,normal-SdT,SOLLTE,Standorte,A29,site,Data-centre rooms of the site ISMS,,no
+GEB.9.6,Zugang zu Räumen für technische Infrastruktur,Gebäudemanagement,normal-SdT,SOLLTE,Räume für technische Infrastruktur,A29,site,Data-centre rooms of the site ISMS,,no
+GEB.9.7,Zweckentfremdung,Gebäudemanagement,normal-SdT,SOLLTE,Räume für technische Infrastruktur,A29,site,Data-centre rooms of the site ISMS,,no
+GEB.10.1,Klimatisierung,Gebäudemanagement,normal-SdT,SOLLTE,Standorte,A29,site,Data-centre rooms of the site ISMS,,no
+GEB.10.1.1,Luftstrom-Analyse,Gebäudemanagement,erhöht,KANN,Serverräume,A29,pool,,,
+GEB.10.1.2,Klimamessung,Gebäudemanagement,normal-SdT,SOLLTE,Serverräume,A29,site,Data-centre rooms of the site ISMS,,no
+GEB.10.1.3,Redundante Klimatisierung,Gebäudemanagement,erhöht,KANN,Standorte,A29,pool,,,
+GEB.10.2,Brandschutz,Gebäudemanagement,normal-SdT,SOLLTE,Standorte,A29,site,Data-centre rooms of the site ISMS,,no
+GEB.10.2.1,Baulicher Brandschutz,Gebäudemanagement,normal-SdT,SOLLTE,Räume,A29,site,Data-centre rooms of the site ISMS,,no
+GEB.10.2.2,Brandabschnitte,Gebäudemanagement,normal-SdT,SOLLTE,Räume,A29,site,Data-centre rooms of the site ISMS,,no
+GEB.10.2.3,Rauchdichtheit,Gebäudemanagement,erhöht,KANN,Räume,A29,pool,,,
+GEB.10.2.4,Brandwiderstandsklassen,Gebäudemanagement,erhöht,KANN,Räume,A29,pool,,,
+GEB.10.2.5,Brandmeldeanlagen,Gebäudemanagement,normal-SdT,SOLLTE,Standorte,A29,site,Data-centre rooms of the site ISMS,,no
+GEB.10.2.6,Brandunterdrückung,Gebäudemanagement,erhöht,KANN,Serverräume,A29,pool,,,
+GEB.10.2.7,Brandschutzprüfung,Gebäudemanagement,normal-SdT,SOLLTE,Standorte,A29,site,Data-centre rooms of the site ISMS,,no
+GEB.10.3,Wasserschutz,Gebäudemanagement,normal-SdT,SOLLTE,Standorte,A29,site,Data-centre rooms of the site ISMS,,no
+GEB.10.3.1,Doppelter baulicher Wasserschutz,Gebäudemanagement,erhöht,KANN,Standorte,A29,pool,,,
+GEB.10.3.2,Leckagesensor,Gebäudemanagement,erhöht,KANN,Standorte,A29,pool,,,
+GEB.10.4,Blitzschutzeinrichtungen,Gebäudemanagement,normal-SdT,SOLLTE,Standorte,A29,site,Data-centre rooms of the site ISMS,,no
+GEB.10.4.1,Niederohmigkeit,Gebäudemanagement,erhöht,KANN,Standorte,A29,pool,,,
+GEB.10.5,Ableitfähiger Fußbodenbelag,Gebäudemanagement,erhöht,KANN,Räume für technische Infrastruktur,A29,pool,,,
+KONF.1.1,Verfahren und Regelungen,Konfiguration,normal-SdT,MUSS,,domain,process,Configuration policy by ISB,,no
+KONF.1.1.1,Dokumentation,Konfiguration,normal-SdT,MUSS,,domain,process,Configuration policy by ISB,,no
+KONF.1.1.2,Zuweisung der Aufgaben,Konfiguration,normal-SdT,MUSS,,domain,process,Configuration policy by ISB,,no
+KONF.1.1.3,Bekanntgabe,Konfiguration,normal-SdT,MUSS,,domain,process,Configuration policy by ISB,,no
+KONF.1.2,Regelmäßige Überprüfung,Konfiguration,normal-SdT,MUSS,,domain,process,Configuration policy by ISB,,no
+KONF.1.3,Management von Werkzeugen,Konfiguration,normal-SdT,SOLLTE,,domain,design,GitOps and Compliance Operator,03,no
+KONF.1.4,Einschränkung des Zugriffs auf Dokumentation,Konfiguration,normal-SdT,SOLLTE,,domain,design,Platform repository is readable by the platform team and ISB only,03,no
+KONF.1.5,Verschlüsselung von Konfigurationsgeheimnissen,Konfiguration,normal-SdT,SOLLTE,,domain,design,"Secrets in the secret store, never in Git",07,no
+KONF.2.1,Grundkonfiguration für Systeme,Konfiguration,normal-SdT,SOLLTE,IT-Systeme,A03 A11 A15 A18 A19 A23,design,MachineConfig and operators in Git,03,no
+KONF.2.1.1,Versionierung der Systemkonfiguration,Konfiguration,normal-SdT,SOLLTE,IT-Systeme,A03 A11 A15 A18 A19 A23,design,Git history,03,no
+KONF.2.2,Kryptographische Verfahren in IT-Systemen,Konfiguration,normal-SdT,SOLLTE,IT-Systeme,A03 A11 A15 A18 A19 A23,design,TLS profile of the cluster as in BSI TR-02102,03,no
+KONF.2.3,Default-Zugangsdaten in IT-Systemen,Konfiguration,normal-SdT,SOLLTE,IT-Systeme,A03 A11 A15 A18 A19 A23,design,Default access removed at installation,03,no
+KONF.2.4,Deaktivierung nicht benötigter Systemfunktionen,Konfiguration,normal-SdT,SOLLTE,IT-Systeme,A03 A11 A15 A18 A19 A23,design,Minimal RHCOS; optional cluster capabilities off,03,no
+KONF.2.4.1,Nicht benötigte Zertifikate,Konfiguration,normal-SdT,SOLLTE,IT-Systeme,A03 A11 A15 A18 A19 A23,design,Trusted certificate list from Git,03,no
+KONF.2.4.2,Externe Cloud-Anbindungen,Konfiguration,normal-SdT,SOLLTE,IT-Systeme,A03 A11 A15 A18 A19 A23,design,Telemetry and Insights upload off,03,no
+KONF.2.5,Überprüfung der Systemkonfiguration,Konfiguration,normal-SdT,SOLLTE,IT-Systeme,A03 A11 A15 A18 A19 A23,design,GitOps drift check and Compliance Operator,03,no
+KONF.2.5.1,Automatische Konfigurationsverwaltung,Konfiguration,erhöht,KANN,IT-Systeme,A03 A11 A15 A18 A19 A23,design,GitOps and Compliance Operator,03,no
+KONF.2.6,Mobile Device Management,Konfiguration,normal-SdT,SOLLTE,Mobile Endgeräte,A19,site,Device management of the site,,no
+KONF.2.7,Souveräne Werkzeuge,Konfiguration,erhöht,KANN,IT-Systeme,A03 A11 A15 A18 A19 A23,pool,,,
+KONF.2.8,Alternative Administrationszugänge,Konfiguration,erhöht,KANN,IT-Systeme,A03 A11 A15 A18 A19 A23,design,Out-of-band access in A3,03,no
+KONF.2.9,Abgesicherter und authentisierter Bootprozess,Konfiguration,erhöht,KANN,IT-Systeme,A03 A11 A15 A18 A19 A23,design,Secure boot,03,no
+KONF.3.1,Kryptographischer Hardwarespeicher,Konfiguration,normal-SdT,SOLLTE,IT-Systeme,A03 A11 A15 A18 A19 A23,design,TPM on nodes; HSM for keys,03,no
+KONF.3.2,Speicherverschlüsselung,Konfiguration,normal-SdT,SOLLTE,IT-Systeme,A03 A11 A15 A18 A19 A23,design,LUKS bound to the TPM,03,no
+KONF.3.3,SIM-PIN,Konfiguration,normal-SdT,SOLLTE,IT-Systeme,A03 A11 A15 A18 A19 A23,site,Device management of the site,,no
+KONF.3.4,Physischer Diebstahlschutz,Konfiguration,erhöht,KANN,Mobile Endgeräte,A19,pool,,,
+KONF.3.5,Standortbestimmung,Konfiguration,erhöht,KANN,IT-Systeme,A03 A11 A15 A18 A19 A23,pool,,,
+KONF.3.6,Fernlöschung oder -sperre,Konfiguration,erhöht,KANN,Mobile Endgeräte,A19,pool,,,
+KONF.3.6.1,Automatische Fernlöschung oder -sperre,Konfiguration,erhöht,KANN,Mobile Endgeräte,A19,pool,,,
+KONF.3.7,Einschränkung angeschlossener Peripherie,Konfiguration,normal-SdT,SOLLTE,IT-Systeme,A03 A11 A15 A18 A19 A23,design,USB storage off on nodes and VDI,03,no
+KONF.3.8,Einschränkung von Wechselmedien,Konfiguration,normal-SdT,SOLLTE,IT-Systeme,A03 A11 A15 A18 A19 A23,design,USB storage off on nodes and VDI,03,no
+KONF.4.1,Anbindung an Verzeichnisdienst,Konfiguration,normal-SdT,SOLLTE,IT-Systeme,A03 A11 A15 A18 A19 A23,design,Bastion and workstations use the admin directory,07,no
+KONF.4.1.1,Weiterleitung von Anmeldeinformationen,Konfiguration,normal-SdT,SOLLTE,IT-Systeme,A03 A11 A15 A18 A19 A23,design,No agent or ticket forwarding on the bastion,07,no
+KONF.4.2,DNS-Anbindung,Konfiguration,normal-SdT,SOLLTE,IT-Systeme,A03 A11 A15 A18 A19 A23,design,Site DNS only,04,no
+KONF.4.2.1,DNS-Verschlüsselung,Konfiguration,normal-SdT,SOLLTE,IT-Systeme,A03 A11 A15 A18 A19 A23,partial,DNS over TLS from clusters to site DNS; not between pod and cluster DNS (R9),08,no
+KONF.4.3,Authentifizierung von Fernwartungsfunktionen,Konfiguration,normal-SdT,SOLLTE,IT-Systeme,A03 A11 A15 A18 A19 A23,design,Bastion with admin Keycloak or certificate,07,no
+KONF.4.4,Einschränkung von Fernwartungsfunktionen,Konfiguration,normal-SdT,SOLLTE,IT-Systeme,A03 A11 A15 A18 A19 A23,design,SSH only from A1,04,no
+KONF.4.5,Zeitquellen,Konfiguration,normal-SdT,SOLLTE,IT-Systeme,A03 A11 A15 A18 A19 A23,design,Site NTP only,04,no
+KONF.4.6,Automatischer Rückfallmodus,Konfiguration,normal-SdT,SOLLTE,IT-Systeme,A03 A11 A15 A18 A19 A23,design,Workloads keep running without the control plane; RHCOS boots the last good image,03,no
+KONF.5.1,Authentifizierung am System,Konfiguration,normal-SdT,SOLLTE,IT-Systeme,A03 A11 A15 A18 A19 A23,design,SSH certificate; password login off,07,no
+KONF.5.1.1,Authentifizierung an der Firmware,Konfiguration,normal-SdT,SOLLTE,IT-Systeme,A03 A11 A15 A18 A19 A23,design,Firmware password; BMC accounts from the admin directory,03,no
+KONF.5.1.2,Pre-Boot-Authentifizierung,Konfiguration,erhöht,KANN,Mobile Endgeräte,A19,pool,,,
+KONF.5.2,Keine Mehrfachanmeldung,Konfiguration,normal-SdT,SOLLTE,IT-Systeme,A03 A11 A15 A18 A19 A23,design,One session identity on bastion and VDI,07,no
+KONF.6.1,Minimal erforderliche Berechtigungen für Anwendungen,Konfiguration,normal-SdT,SOLLTE,IT-Systeme,A03 A11 A15 A18 A19 A23,design,restricted-v3 SCC; own service account per workload,03,no
+KONF.6.1.1,Datenkapselung,Konfiguration,erhöht,KANN,IT-Systeme,A03 A11 A15 A18 A19 A23,design,SELinux category per pod; encrypted volumes per project,03,no
+KONF.6.1.2,Isolierung von Anwendungen,Konfiguration,erhöht,KANN,IT-Systeme,A03 A11 A15 A18 A19 A23,design,"User namespaces and node pools for workspaces, workbenches and training",03,no
+KONF.6.1.3,Isolierte Arbeitsumgebungen,Konfiguration,erhöht,KANN,Mobile Endgeräte,A19,pool,,,
+KONF.6.2,Gemeinsam genutzte Verzeichnisse,Konfiguration,normal-SdT,SOLLTE,Dateiserver,A09 A23,design,Bucket policy per project,03,no
+KONF.6.3,Kiosk-Modus,Konfiguration,erhöht,KANN,Mobile Endgeräte,A19,pool,,,
+KONF.6.4,Privilegierte Systemfunktionen,Konfiguration,normal-SdT,SOLLTE,IT-Systeme,A03 A11 A15 A18 A19 A23,design,Privileged SCC only for listed operators,03,no
+KONF.6.4.1,Rollenbasierte Privilegierung,Konfiguration,erhöht,KANN,IT-Systeme,A03 A11 A15 A18 A19 A23,design,RBAC and SCC,03,no
+KONF.6.5,Dynamische Zugriffskontrolle im System,Konfiguration,erhöht,KANN,IT-Systeme,A03 A11 A15 A18 A19 A23,pool,,,
+KONF.6.6,Getrennte Datenhaltung,Konfiguration,normal-SdT,SOLLTE,Anwendungen,A01 A02 A04 A05 A06 A07 A08 A09 A10 A12 A16 A17 A23 A24 A30 A32,design,RBAC per project,07,no
+KONF.6.6.1,Mandantenfähigkeit,Konfiguration,normal-SdT,SOLLTE,Anwendungen,A01 A02 A04 A05 A06 A07 A08 A09 A10 A12 A16 A17 A23 A24 A30 A32,design,"Namespace, bucket, queue and group per project",07,no
+KONF.6.7,Privilegierte Funktionen der Anwendung,Konfiguration,normal-SdT,SOLLTE,Anwendungen,A01 A02 A04 A05 A06 A07 A08 A09 A10 A12 A16 A17 A23 A24 A30 A32,design,Admin roles only for admin groups,07,no
+KONF.6.8,Berechtigungen des Webserver-Prozesses,Konfiguration,normal-SdT,SOLLTE,Webserver,A01 A02 A04 A05 A06 A07 A08 A24 A32,design,No root in containers,03,no
+KONF.6.9,Zugriff auf Code,Konfiguration,normal-SdT,SOLLTE,Webserver,A01 A02 A04 A05 A06 A07 A08 A24 A32,design,Read-only root file system,03,no
+KONF.6.10,Auflistung von Verzeichnisinhalten,Konfiguration,normal-SdT,SOLLTE,Webserver,A01 A02 A04 A05 A06 A07 A08 A24 A32,design,Hardened UBI web server images,03,no
+KONF.6.11,Einschränkung von Uploads,Konfiguration,normal-SdT,SOLLTE,Webserver,A01 A02 A04 A05 A06 A07 A08 A24 A32,design,Upload only for authenticated users; scanned,05,no
+KONF.6.12,Konferenzmoderation,Konfiguration,normal-SdT,SOLLTE,VK-Anwendungen,,n/a,No asset of this category in the information domain,,
+KONF.6.13,Dynamische Zugriffskontrolle in der Anwendung,Konfiguration,erhöht,KANN,Anwendungen,A01 A02 A04 A05 A06 A07 A08 A09 A10 A12 A16 A17 A23 A24 A30 A32,pool,,,
+KONF.6.14,Browser Sandboxing,Konfiguration,normal-SdT,SOLLTE,Webbrowser,A17,site,Browser baseline of the site,,no
+KONF.6.15,Virtualisierte Browser-Umgebung,Konfiguration,erhöht,KANN,Webbrowser,A17,design,Data scientists use the browser in the VDI,06,no
+KONF.6.16,Datenaustausch in der Virtualisierung,Konfiguration,erhöht,KANN,Virtualisierungslösungen,A01 A02 A16 A32,design,Clipboard and file transfer from the VDI off; NetworkPolicy between pods,06,no
+KONF.7.1,Echtzeitscanner,Konfiguration,normal-SdT,SOLLTE,IT-Systeme,A03 A11 A15 A18 A19 A23,partial,"Scan at import, in Quay and at the landing service; ACS at runtime instead of an on-access scanner on nodes (R8)",08,no
+KONF.7.2,Regelmäßige Scans,Konfiguration,normal-SdT,SOLLTE,IT-Systeme,A03 A11 A15 A18 A19 A23,partial,Daily rescan of images and buckets; no file scanner on immutable nodes (R8),08,no
+KONF.7.3,Host-basierte Angriffserkennung,Konfiguration,erhöht,KANN,IT-Systeme,A03 A11 A15 A18 A19 A23,design,ACS runtime detection,07,no
+KONF.7.4,Angriffserkennung anhand von Netzverkehr,Konfiguration,erhöht,KANN,IT-Systeme,A03 A11 A15 A18 A19 A23,design,ACS network baseline,07,no
+KONF.7.5,Alarmierung,Konfiguration,normal-SdT,SOLLTE,IT-Systeme,A03 A11 A15 A18 A19 A23,design,Alert to SIEM,07,no
+KONF.7.6,Automatische Updates,Konfiguration,normal-SdT,SOLLTE,IT-Systeme,A03 A11 A15 A18 A19 A23,design,Daily import of scanner data,05,no
+KONF.7.7,Regelmäßiger Funktionstest,Konfiguration,erhöht,KANN,IT-Systeme,A03 A11 A15 A18 A19 A23,design,EICAR test file through the import zone,07,no
+KONF.7.8,Dual-Engine-Strategie,Konfiguration,erhöht,KANN,IT-Systeme,A03 A11 A15 A18 A19 A23,design,Two scan engines in the import zone,05,no
+KONF.7.9,Einschränkung der Installation,Konfiguration,normal-SdT,SOLLTE,IT-Systeme,A03 A11 A15 A18 A19 A23,design,Admission control; no package installation on nodes,03,no
+KONF.7.10,Einschränkung der Ausführung,Konfiguration,normal-SdT,SOLLTE,IT-Systeme,A03 A11 A15 A18 A19 A23,design,Signed images only,03,no
+KONF.7.11,Einschränkung von Softwarebibliotheken,Konfiguration,erhöht,KANN,IT-Systeme,A03 A11 A15 A18 A19 A23,design,Libraries only from the dependency proxy; checked at build,05,no
+KONF.7.12,Einschränkung von Skripten,Konfiguration,erhöht,KANN,IT-Systeme,A03 A11 A15 A18 A19 A23,pool,,,
+KONF.7.13,Einschränkung von Systemaufrufen,Konfiguration,erhöht,KANN,IT-Systeme,A03 A11 A15 A18 A19 A23,design,Seccomp profile RuntimeDefault,03,no
+KONF.7.14,Code-Signierung im Betriebssystemkern,Konfiguration,normal-SdT,SOLLTE,IT-Systeme,A03 A11 A15 A18 A19 A23,design,"Secure boot with signed kernel modules, including the GPU driver",03,no
+KONF.7.15,Lokale Firewall,Konfiguration,normal-SdT,SOLLTE,IT-Systeme,A03 A11 A15 A18 A19 A23,design,NetworkPolicy; node firewall,04,no
+KONF.7.16,Anti-Exploit,Konfiguration,normal-SdT,SOLLTE,IT-Systeme,A03 A11 A15 A18 A19 A23,design,"SELinux enforcing, ASLR, seccomp",03,no
+KONF.7.16.1,Anti-Exploit für den Arbeitsspeicher,Konfiguration,normal-SdT,SOLLTE,IT-Systeme,A03 A11 A15 A18 A19 A23,design,"RHEL kernel defaults (NX, ASLR)",03,no
+KONF.8.1,Automatische Überprüfung,Konfiguration,normal-SdT,SOLLTE,IT-Systeme,A03 A11 A15 A18 A19 A23,design,Daily feed import,05,no
+KONF.8.1.1,Automatische Sicherheitsupdates,Konfiguration,normal-SdT,SOLLTE,IT-Systeme,A03 A11 A15 A18 A19 A23,partial,Automatic up to the staging Hub; release to production clusters after approval (R7),08,no
+KONF.8.2,Automatische Updates der Anwendung,Konfiguration,normal-SdT,SOLLTE,Anwendungen,A01 A02 A04 A05 A06 A07 A08 A09 A10 A12 A16 A17 A23 A24 A30 A32,partial,Automatic up to the staging Hub; release to production clusters after approval (R7),08,no
+KONF.9.1,Speicherplatzbegrenzung,Konfiguration,normal-SdT,SOLLTE,IT-Systeme,A03 A11 A15 A18 A19 A23,design,Quota per project,03,no
+KONF.9.2,Begrenzung der Hostleistung,Konfiguration,erhöht,KANN,Hostsysteme,A03 A11 A15 A23,design,"ResourceQuota, LimitRange and Kueue",03,no
+KONF.9.3,Alternative Komponenten für kritische Funktionen,Konfiguration,erhöht,KANN,IT-Systeme,A03 A11 A15 A18 A19 A23,pool,,,
+KONF.10.1,Grundkonfiguration für Anwendungen,Konfiguration,normal-SdT,SOLLTE,Anwendungen,A01 A02 A04 A05 A06 A07 A08 A09 A10 A12 A16 A17 A23 A24 A30 A32,design,Tool configuration in Git,03,no
+KONF.10.1.1,Versionierung der Anwendungskonfiguration,Konfiguration,normal-SdT,SOLLTE,Anwendungen,A01 A02 A04 A05 A06 A07 A08 A09 A10 A12 A16 A17 A23 A24 A30 A32,design,Git history,03,no
+KONF.10.2,Kryptographische Verfahren in Anwendungen,Konfiguration,normal-SdT,SOLLTE,Anwendungen,A01 A02 A04 A05 A06 A07 A08 A09 A10 A12 A16 A17 A23 A24 A30 A32,design,TLS as in BSI TR-02102,03,no
+KONF.10.3,Default-Zugangsdaten in Anwendungen,Konfiguration,normal-SdT,SOLLTE,Anwendungen,A01 A02 A04 A05 A06 A07 A08 A09 A10 A12 A16 A17 A23 A24 A30 A32,design,Default accounts removed by configuration,03,no
+KONF.10.4,Deaktivierung nicht benötigter Anwendungsfunktionen,Konfiguration,normal-SdT,SOLLTE,Anwendungen,A01 A02 A04 A05 A06 A07 A08 A09 A10 A12 A16 A17 A23 A24 A30 A32,design,Only needed components of each operator are on,03,no
+KONF.10.5,Überprüfung der Konfiguration,Konfiguration,normal-SdT,SOLLTE,Anwendungen,A01 A02 A04 A05 A06 A07 A08 A09 A10 A12 A16 A17 A23 A24 A30 A32,design,GitOps drift check,03,no
+KONF.10.5.1,Automatisierte Überprüfung der Konfiguration,Konfiguration,erhöht,KANN,Anwendungen,A01 A02 A04 A05 A06 A07 A08 A09 A10 A12 A16 A17 A23 A24 A30 A32,design,GitOps drift check,03,no
+KONF.11.1,Authentifizierung vor dem Zugriff,Konfiguration,normal-SdT,SOLLTE,Anwendungen,A01 A02 A04 A05 A06 A07 A08 A09 A10 A12 A16 A17 A23 A24 A30 A32,design,OIDC before any access,07,no
+KONF.11.1.1,Authentifizierung von geplanten Konversationen,Konfiguration,normal-SdT,SOLLTE,TK-Anwendungen,,n/a,No asset of this category in the information domain,,
+KONF.11.1.2,Authentifizierung von Netzverbindungen - clientseitig,Konfiguration,normal-SdT,SOLLTE,Anwendungen,A01 A02 A04 A05 A06 A07 A08 A09 A10 A12 A16 A17 A23 A24 A30 A32,design,mTLS or verified server certificate,03,no
+KONF.11.2,Warteraum,Konfiguration,normal-SdT,SOLLTE,VK-Anwendungen,,n/a,No asset of this category in the information domain,,
+KONF.11.3,Veröffentlichung von Domain-Infomationen,Konfiguration,normal-SdT,SOLLTE,DNS-Server,A30,site,Site DNS,,no
+KONF.11.4,Erraten von Zugriffslinks,Konfiguration,normal-SdT,SOLLTE,Webanwendungen,A01 A02 A04 A05 A06 A07 A08 A24 A32,design,Access needs authentication; rate limit at ingress,03,no
+KONF.11.5,Einschränkung unauthentifizierter Anschlüsse,Konfiguration,normal-SdT,SOLLTE,TK-Anwendungen,,n/a,No asset of this category in the information domain,,
+KONF.11.6,Übersicht angemeldeter Verbindungen,Konfiguration,erhöht,KANN,Anwendungen,A01 A02 A04 A05 A06 A07 A08 A09 A10 A12 A16 A17 A23 A24 A30 A32,pool,,,
+KONF.11.7,Einschränkung von Schnittstellen,Konfiguration,normal-SdT,SOLLTE,Anwendungen,A01 A02 A04 A05 A06 A07 A08 A09 A10 A12 A16 A17 A23 A24 A30 A32,design,"Plug-in allow-lists for Developer Hub, IDE, JupyterLab",03,no
+KONF.11.7.1,Einschränkung von Zonentransfers,Konfiguration,normal-SdT,SOLLTE,DNS-Server,A30,site,Site DNS,,no
+KONF.11.7.2,Einschränkung von TK-Verbindungen,Konfiguration,normal-SdT,SOLLTE,TK-Anwendungen,,n/a,No asset of this category in the information domain,,
+KONF.11.7.2.1,Einschränkung der TK-Gegenstellen,Konfiguration,normal-SdT,SOLLTE,TK-Anwendungen,,n/a,No asset of this category in the information domain,,
+KONF.11.8,Verschlüsselung schützenswerter Daten (at-rest),Konfiguration,erhöht,KANN,Anwendungen,A01 A02 A04 A05 A06 A07 A08 A09 A10 A12 A16 A17 A23 A24 A30 A32,design,ODF encryption with a key per bucket,03,no
+KONF.12.1,Eingabevalidierung,Konfiguration,normal-SdT,SOLLTE,Anwendungen,A01 A02 A04 A05 A06 A07 A08 A09 A10 A12 A16 A17 A23 A24 A30 A32,design,Rules for own software; vendor function of tools,05,no
+KONF.12.1.1,Zertifikatsprüfung,Konfiguration,normal-SdT,SOLLTE,Webbrowser,A17,site,Browser baseline of the site,,no
+KONF.12.1.2,Content Security Policy (CSP),Konfiguration,normal-SdT,SOLLTE,Webbrowser,A17,site,Browser baseline of the site,,no
+KONF.12.1.3,Same-Origin-Policy,Konfiguration,normal-SdT,SOLLTE,Webbrowser,A17,site,Browser baseline of the site,,no
+KONF.12.1.4,Subresource Integrity-Prüfung,Konfiguration,normal-SdT,SOLLTE,Webbrowser,A17,site,Browser baseline of the site,,no
+KONF.12.1.5,HTTP Strict Transport Security (HSTS),Konfiguration,normal-SdT,SOLLTE,Webbrowser,A17,site,Browser baseline of the site,,no
+KONF.12.1.6,JavaScript,Konfiguration,erhöht,KANN,Webbrowser,A17,pool,,,
+KONF.12.1.7,Filtern schädlicher Webinhalte,Konfiguration,normal-SdT,SOLLTE,Webanwendungen,A01 A02 A04 A05 A06 A07 A08 A24 A32,design,Upload and content rules; tested in the test stage,05,no
+KONF.12.1.8,Duplikate im Verzeichnisbaum,Konfiguration,normal-SdT,SOLLTE,Verzeichnisdienste,A04 A30,design,Keycloak unique attributes,07,no
+KONF.12.1.9,Journaling,Konfiguration,normal-SdT,SOLLTE,Dateiserver,A09 A23,design,Ceph journaling,03,no
+KONF.12.1.10,HTTP-Response-Header,Konfiguration,normal-SdT,SOLLTE,Webanwendungen,A01 A02 A04 A05 A06 A07 A08 A24 A32,design,Security headers checked in the test stage,05,no
+KONF.12.1.11,Aktive Dateiinhalte,Konfiguration,normal-SdT,SOLLTE,Office-Anwendungen,,n/a,No asset of this category in the information domain,,
+KONF.12.2,Verschlüsselungsstatus der aktuellen Verbindung,Konfiguration,normal-SdT,SOLLTE,Webbrowser,A17,site,Browser baseline of the site,,no
+KONF.12.3,Cookies,Konfiguration,normal-SdT,SOLLTE,Webbrowser,A17,site,Browser baseline of the site,,no
+KONF.12.4,Speicherung von Zugangsdaten,Konfiguration,normal-SdT,SOLLTE,Webbrowser,A17,site,Browser baseline of the site,,no
+KONF.12.5,Auto-Vervollständigung von Daten,Konfiguration,normal-SdT,SOLLTE,Webbrowser,A17,site,Browser baseline of the site,,no
+KONF.12.6,Browser-Historie,Konfiguration,erhöht,KANN,Webbrowser,A17,pool,,,
+KONF.12.7,Erweiterte Attribute,Konfiguration,normal-SdT,SOLLTE,Dateiserver,A09 A23,design,SELinux labels on volumes,03,no
+KONF.12.8,Teilnahme per Default ohne Bild und Ton,Konfiguration,normal-SdT,SOLLTE,VK-Anwendungen,,n/a,No asset of this category in the information domain,,
+KONF.12.9,Keine heimliche Aufzeichnung,Konfiguration,normal-SdT,SOLLTE,VK-Anwendungen,,n/a,No asset of this category in the information domain,,
+KONF.12.10,Cookie-Attribute,Konfiguration,normal-SdT,SOLLTE,Webanwendungen,A01 A02 A04 A05 A06 A07 A08 A24 A32,design,Security headers and cookies checked in the test stage,05,no
+KONF.12.11,Anonyme oder Pseudonyme Kommunikation,Konfiguration,erhöht,KANN,TK-Anwendungen,,n/a,No asset of this category in the information domain,,
+KONF.12.12,Verbindungsprotokoll,Konfiguration,normal-SdT,SOLLTE,TK-Anwendungen,,n/a,No asset of this category in the information domain,,
+KONF.12.13,Sendebericht,Konfiguration,normal-SdT,SOLLTE,Faxanwendungen,,n/a,No asset of this category in the information domain,,
+KONF.12.14,DNS-Falschinformationen,Konfiguration,normal-SdT,SOLLTE,DNS-Server,A30,site,Site DNS,,no
+KONF.13.1,Filtern schädlicher Nachrichten,Konfiguration,normal-SdT,SOLLTE,Interpersonelle Kommunikation,,n/a,No asset of this category in the information domain,,
+KONF.13.1.1,SPAM-Filter,Konfiguration,normal-SdT,SOLLTE,Interpersonelle Kommunikation,,n/a,No asset of this category in the information domain,,
+KONF.13.1.2,Interpretation aktiver Inhalte,Konfiguration,normal-SdT,SOLLTE,Interpersonelle Kommunikation,,n/a,No asset of this category in the information domain,,
+KONF.13.2,Authentizität von Nachrichten,Konfiguration,normal-SdT,SOLLTE,Interpersonelle Kommunikation,,n/a,No asset of this category in the information domain,,
+KONF.13.2.1,Verifikation der Sendeberechtigung,Konfiguration,normal-SdT,SOLLTE,E-Mail,,n/a,No asset of this category in the information domain,,
+KONF.13.2.2,Verifikation der Serversignatur,Konfiguration,normal-SdT,SOLLTE,E-Mail,,n/a,No asset of this category in the information domain,,
+KONF.13.3,Kryptographische Signatur des Mailservers,Konfiguration,normal-SdT,SOLLTE,E-Mail,,n/a,No asset of this category in the information domain,,
+KONF.13.4,Kryptographische Signatur durch Nutzende,Konfiguration,erhöht,KANN,E-Mail,,n/a,No asset of this category in the information domain,,
+KONF.13.5,Publikation der Sendeberechtigung,Konfiguration,normal-SdT,SOLLTE,E-Mail,,n/a,No asset of this category in the information domain,,
+KONF.13.5.1,Strenge Senderpolicy,Konfiguration,normal-SdT,SOLLTE,E-Mail,,n/a,No asset of this category in the information domain,,
+KONF.13.6,Publikation der Serversignatur,Konfiguration,normal-SdT,SOLLTE,E-Mail,,n/a,No asset of this category in the information domain,,
+KONF.13.7,TLS-Reports,Konfiguration,erhöht,KANN,E-Mail,,n/a,No asset of this category in the information domain,,
+KONF.13.8,DMARC-Reports,Konfiguration,erhöht,KANN,E-Mail,,n/a,No asset of this category in the information domain,,
+KONF.13.9,Publikation der DMARC-Richtlinie,Konfiguration,normal-SdT,SOLLTE,E-Mail,,n/a,No asset of this category in the information domain,,
+KONF.13.10,Authentifizierung der Server-Zertifikate über DNS,Konfiguration,normal-SdT,SOLLTE,E-Mail,,n/a,No asset of this category in the information domain,,
+KONF.13.11,MTA-STS,Konfiguration,normal-SdT,SOLLTE,E-Mail,,n/a,No asset of this category in the information domain,,
+KONF.14.1,Verschlüsselung beim Transport,Konfiguration,normal-SdT,SOLLTE,Anwendungen,A01 A02 A04 A05 A06 A07 A08 A09 A10 A12 A16 A17 A23 A24 A30 A32,design,TLS as in BSI TR-02102,03,no
+KONF.14.1.1,Obligatorische Verschlüsselung,Konfiguration,normal-SdT,SOLLTE,Anwendungen,A01 A02 A04 A05 A06 A07 A08 A09 A10 A12 A16 A17 A23 A24 A30 A32,design,No plain HTTP routes,03,no
+KONF.14.1.2,Ende-zu-Ende-Verschlüsselung,Konfiguration,erhöht,KANN,Anwendungen,A01 A02 A04 A05 A06 A07 A08 A09 A10 A12 A16 A17 A23 A24 A30 A32,pool,,,
+KONF.14.2,Source Port Randomisierung,Konfiguration,normal-SdT,SOLLTE,DNS-Server,A30,site,Site DNS,,no
+KONF.14.3,Iterative Beantwortung,Konfiguration,normal-SdT,SOLLTE,DNS-Server,A30,site,Site DNS,,no
+KONF.14.4,Caching,Konfiguration,erhöht,KANN,"Anwendungen, Mobile Endgeräte",,n/a,No asset of this category in the information domain,,
+KONF.14.5,Zeitüberschreitung von Netzverbindungen,Konfiguration,normal-SdT,SOLLTE,Anwendungen,A01 A02 A04 A05 A06 A07 A08 A09 A10 A12 A16 A17 A23 A24 A30 A32,design,Timeouts at ingress,03,no
+KONF.15.1,Begrenzung des Speicherplatzes,Konfiguration,erhöht,KANN,"Anwendungen, Hostsysteme",A01 A02 A04 A05 A06 A07 A08 A09 A10 A12 A16 A23 A24 A30 A32,design,Quota per project,03,no
+KONF.15.2,Begrenzung der Rechenleistung,Konfiguration,erhöht,KANN,"Anwendungen, Hostsysteme",A01 A02 A04 A05 A06 A07 A08 A09 A10 A12 A16 A23 A24 A30 A32,design,Quota per project; Kueue for GPUs,03,no
+KONF.15.3,Schutz gegen Denial of Service,Konfiguration,erhöht,KANN,"Anwendungen, Hostsysteme",A01 A02 A04 A05 A06 A07 A08 A09 A10 A12 A16 A23 A24 A30 A32,design,Rate limit and connection limit at ingress,03,no
+KONF.15.4,Überbuchung von virtualisierten Ressourcen,Konfiguration,erhöht,KANN,Virtualisierungslösungen,A01 A02 A16 A32,design,No overcommit on the Hub and Services,03,no
+NOT.1.1,Verfahren und Regelungen,Notfallplanung,normal-SdT,MUSS,,domain,process,Emergency policy by ISB,,no
+NOT.1.1.1,Dokumentation,Notfallplanung,normal-SdT,MUSS,,domain,process,Emergency policy by ISB,,no
+NOT.1.1.2,Zuweisung der Aufgaben,Notfallplanung,normal-SdT,MUSS,,domain,process,Emergency policy by ISB,,no
+NOT.1.1.3,Bekanntgabe,Notfallplanung,normal-SdT,MUSS,,domain,process,Emergency policy by ISB,,no
+NOT.1.1.4,Business Continuity Management System,Notfallplanung,erhöht,KANN,,domain,pool,BCMS is a decision of the institution,,
+NOT.1.2,Regelmäßige Überprüfung,Notfallplanung,normal-SdT,MUSS,,domain,process,Emergency policy by ISB,,no
+NOT.2.1,Verfahren und Regelungen zur BAO,Notfallplanung,normal-SdT,SOLLTE,,domain,site,Crisis organisation of the site,,no
+NOT.2.1.1,Rollen,Notfallplanung,normal-SdT,SOLLTE,,domain,site,Crisis organisation of the site,,no
+NOT.2.1.2,Alarmierung,Notfallplanung,normal-SdT,SOLLTE,,domain,site,Crisis organisation of the site,,no
+NOT.2.1.3,Stabsraum,Notfallplanung,erhöht,KANN,,domain,pool,,,
+NOT.2.1.4,Stabsübung,Notfallplanung,erhöht,KANN,,domain,pool,,,
+NOT.3.1,Geschäftsfortführungsplan,Notfallplanung,erhöht,KANN,,domain,pool,,,
+NOT.3.2,Ausweich-Telekommunikation,Notfallplanung,normal-SdT,SOLLTE,,domain,site,Crisis organisation of the site,,no
+NOT.3.3,Sicherheitsmechanismen,Notfallplanung,normal-SdT,SOLLTE,,domain,design,Break-glass access and offline runbook,07,no
+NOT.3.4,Physischer Zutritt in Notfällen,Notfallplanung,normal-SdT,SOLLTE,Standorte,A29,site,Rooms of the site,,no
+NOT.3.5,Wiederanlaufplan,Notfallplanung,normal-SdT,SOLLTE,,domain,design,Restart order,07,no
+NOT.3.5.1,Kriterien für den Abschluss des Wiederanlaufs,Notfallplanung,normal-SdT,SOLLTE,,domain,design,Release smoke test passes,07,no
+NOT.3.6,Automatische Wiederherstellung von Daten,Notfallplanung,erhöht,KANN,Daten,A20 A21 A22,pool,,,
+NOT.3.7,Sensibilisierung zum Vorgehen im Notfall,Notfallplanung,normal-SdT,SOLLTE,Nutzende,A25 A26 A31,process,Awareness programme of the site,,no
+NOT.3.8,Funktionstest,Notfallplanung,erhöht,KANN,,domain,design,Yearly recovery test at site B,07,no
+NOT.4.1,Dokumentation der Quellen,Notfallplanung,normal-SdT,SOLLTE,,domain,design,Backup table,07,no
+NOT.4.2,Sicherung des Systems,Notfallplanung,normal-SdT,SOLLTE,IT-Systeme,A03 A11 A15 A18 A19 A23,design,Backup table,07,no
+NOT.4.3,Sicherung der Anwendung,Notfallplanung,normal-SdT,SOLLTE,Anwendungen,A01 A02 A04 A05 A06 A07 A08 A09 A10 A12 A16 A17 A23 A24 A30 A32,design,Backup table,07,no
+NOT.4.4,Automatische Datensicherung,Notfallplanung,normal-SdT,SOLLTE,Daten,A20 A21 A22,design,Backup table,07,no
+NOT.4.5,Archivierung langfristig benötigter Daten,Notfallplanung,normal-SdT,SOLLTE,Daten,A20 A21 A22,design,Release archive,05,no
+NOT.4.5.1,Zum Archiv gehörende Assets,Notfallplanung,normal-SdT,SOLLTE,Daten,A20 A21 A22,design,Build images and toolchain are archived with the release,05,no
+NOT.4.5.2,Zum Archiv gehörende Dokumentation,Notfallplanung,normal-SdT,SOLLTE,Daten,A20 A21 A22,design,Documentation is archived with the release,05,no
+NOT.4.6,Geschützte Aufbewahrung,Notfallplanung,normal-SdT,SOLLTE,,domain,design,Backup table,07,no
+NOT.4.6.1,Getrennte Aufbewahrung,Notfallplanung,normal-SdT,SOLLTE,,domain,design,Backup table,07,no
+NOT.4.7,Versionierte Datensicherung,Notfallplanung,normal-SdT,SOLLTE,,domain,design,Backup table,07,no
+NOT.4.8,Verschlüsselte Datensicherung,Notfallplanung,normal-SdT,SOLLTE,,domain,design,Backup table,07,no
+NOT.4.9,Speichermedien,Notfallplanung,normal-SdT,SOLLTE,,domain,design,Backup table,07,no
+NOT.4.10,Datenträgerarchiv,Notfallplanung,normal-SdT,SOLLTE,,domain,site,Media archive of the site,,no
+NOT.4.11,Georedundanz,Notfallplanung,erhöht,KANN,,domain,design,Backups at site B,07,no
+NOT.4.12,Datensouveränität,Notfallplanung,normal-SdT,SOLLTE,Outsourcing,,n/a,No asset of this category in the information domain,,
+NOT.4.13,Offline-Kopie,Notfallplanung,normal-SdT,SOLLTE,Daten,A20 A21 A22,design,Backup table,07,no
+NOT.4.14,Vorgehen zur Wiederherstellung,Notfallplanung,normal-SdT,SOLLTE,,domain,design,Backup table,07,no
+NOT.4.15,Test der Datensicherung,Notfallplanung,normal-SdT,SOLLTE,Daten,A20 A21 A22,design,Backup table,07,no
+NOT.4.15.1,Test der Wiederherstellung,Notfallplanung,normal-SdT,SOLLTE,Daten,A20 A21 A22,design,Backup table,07,no
+NOT.4.16,Anwendungstest,Notfallplanung,erhöht,KANN,Anwendungen,A01 A02 A04 A05 A06 A07 A08 A09 A10 A12 A16 A17 A23 A24 A30 A32,design,Application test after restore,07,no
+PERF.1.1,Verfahren und Regelungen,Monitoring-Evaluation,normal-SdT,MUSS,,domain,process,Site ISMS audits and management review,,no
+PERF.1.2,Evaluation des Umsetzungsplans,Monitoring-Evaluation,normal-SdT,MUSS,,domain,process,Site ISMS audits and management review,,no
+PERF.1.3,Aktualität der Anforderungen,Monitoring-Evaluation,normal-SdT,MUSS,,domain,process,Site ISMS audits and management review,,no
+PERF.2.1,Überprüfung der Einhaltung von Verpflichtungen,Monitoring-Evaluation,normal-SdT,SOLLTE,,domain,process,Site ISMS audits and management review,,no
+PERF.3.1,Aufbau und Pflege eines Auditprogramms,Monitoring-Evaluation,normal-SdT,MUSS,,domain,process,Site ISMS audits and management review,,no
+PERF.3.1.1,Erstellen eines Auditsplans,Monitoring-Evaluation,normal-SdT,SOLLTE,,domain,process,Site ISMS audits and management review,,no
+PERF.3.1.2,Planen von internen Audits,Monitoring-Evaluation,normal-SdT,MUSS,,domain,process,Site ISMS audits and management review,,no
+PERF.3.1.3,Auswahl des Auditteams,Monitoring-Evaluation,normal-SdT,MUSS,,domain,process,Site ISMS audits and management review,,no
+PERF.3.1.4,Umfang von Audits,Monitoring-Evaluation,normal-SdT,MUSS,,domain,process,Site ISMS audits and management review,,no
+PERF.3.2,Dokumentation von Auditergebnissen,Monitoring-Evaluation,normal-SdT,MUSS,,domain,process,Site ISMS audits and management review,,no
+PERF.3.2.1,Einheitliches Bewertungsschema,Monitoring-Evaluation,normal-SdT,SOLLTE,,domain,process,Site ISMS audits and management review,,no
+PERF.3.2.2,Kommunikation an Stakeholder,Monitoring-Evaluation,normal-SdT,MUSS,,domain,process,Site ISMS audits and management review,,no
+PERF.4.1,Eignungsprüfung,Monitoring-Evaluation,normal-SdT,MUSS,,domain,process,Site ISMS audits and management review,,no
+PERF.4.1.1,Ergebnisse von Folgemaßnahmen,Monitoring-Evaluation,normal-SdT,SOLLTE,,domain,process,Site ISMS audits and management review,,no
+PERF.4.1.2,Geänderte Rahmenbedingungen,Monitoring-Evaluation,normal-SdT,SOLLTE,,domain,process,Site ISMS audits and management review,,no
+PERF.4.1.3,Erfolge und Probleme,Monitoring-Evaluation,normal-SdT,SOLLTE,,domain,process,Site ISMS audits and management review,,no
+PERF.4.1.4,Interne Überprüfungen und Audits,Monitoring-Evaluation,normal-SdT,SOLLTE,,domain,process,Site ISMS audits and management review,,no
+PERF.4.1.5,Eignungsprüfung bisheriger Sicherheitsmaßnahmen,Monitoring-Evaluation,normal-SdT,SOLLTE,,domain,process,Site ISMS audits and management review,,no
+PERF.4.1.6,Rückmeldung von Stakeholdern,Monitoring-Evaluation,normal-SdT,SOLLTE,,domain,process,Site ISMS audits and management review,,no
+PERF.4.1.7,Status des Realisierungsplans,Monitoring-Evaluation,normal-SdT,SOLLTE,,domain,process,Site ISMS audits and management review,,no
+PERF.4.1.8,Verbesserungen,Monitoring-Evaluation,normal-SdT,SOLLTE,,domain,process,Site ISMS audits and management review,,no
+PERF.4.1.9,Maßnahmenvorschläge,Monitoring-Evaluation,normal-SdT,MUSS,,domain,process,Site ISMS audits and management review,,no
+PERF.4.2,Bericht an die Institutionsleitung,Monitoring-Evaluation,normal-SdT,MUSS,,domain,process,Site ISMS audits and management review,,no
+PERF.5.1,Methoden und Tools,Monitoring-Evaluation,normal-SdT,MUSS,,domain,design,Monitoring methods and tools,07,no
+PERS.1.1,Verfahren und Regelungen,Personal,normal-SdT,MUSS,,domain,process,HR and line management,,no
+PERS.1.1.1,Dokumentation,Personal,normal-SdT,MUSS,,domain,process,HR and line management,,no
+PERS.1.1.2,Zuweisung der Aufgaben,Personal,normal-SdT,MUSS,,domain,process,HR and line management,,no
+PERS.1.1.3,Bekanntgabe,Personal,normal-SdT,MUSS,,domain,process,HR and line management,,no
+PERS.1.2,Regelmäßige Überprüfung,Personal,normal-SdT,MUSS,,domain,process,HR and line management,,no
+PERS.2.1,Aufgaben,Personal,normal-SdT,SOLLTE,,domain,process,HR and line management,,no
+PERS.2.2,Rollen,Personal,normal-SdT,SOLLTE,,domain,design,Role model,01,no
+PERS.2.3,Rollentrennung,Personal,normal-SdT,SOLLTE,,domain,design,Separation of duties,01,no
+PERS.2.3.1,Rollentrennung - Verzeichnisdienst,Personal,normal-SdT,SOLLTE,,domain,design,Keycloak administration apart from group membership data,07,no
+PERS.2.3.2,Rollentrennung - Virtualisierung,Personal,normal-SdT,SOLLTE,,domain,design,Hub administrators apart from workload administrators,03,no
+PERS.2.3.3,Rollentrennung - Audits,Personal,normal-SdT,SOLLTE,,domain,design,ISB reads evidence and does not administer,01,no
+PERS.2.3.4,Rollentrennung - Änderungen und Tests,Personal,normal-SdT,SOLLTE,,domain,design,Tester is not the developer,01,no
+PERS.2.4,Zuständigkeiten,Personal,normal-SdT,SOLLTE,,domain,process,HR and line management,,no
+PERS.3.1,Dienst- oder Arbeitsvertrag,Personal,normal-SdT,SOLLTE,Mitarbeitende,A25 A26 A31,process,HR and line management,,no
+PERS.3.2,Verfahrensanweisungen,Personal,normal-SdT,SOLLTE,Mitarbeitende,A25 A26 A31,process,HR and line management,,no
+PERS.3.3,Betriebs- und Geschäftsgeheimnisse,Personal,normal-SdT,SOLLTE,Mitarbeitende,A25 A26 A31,process,HR and line management,,no
+PERS.3.4,Stellenbeschreibungen,Personal,normal-SdT,SOLLTE,,domain,process,HR and line management,,no
+PERS.3.5,Prüfung der Bewerbungsunterlagen,Personal,normal-SdT,SOLLTE,,domain,process,HR and line management,,no
+PERS.3.6,Vertrauenswürdigkeit von Bewerbenden,Personal,normal-SdT,SOLLTE,,domain,process,HR and line management,,no
+PERS.3.6.1,Sicherheitsüberprüfung (intern),Personal,erhöht,KANN,,domain,pool,,,
+PERS.3.7,Einarbeitung,Personal,normal-SdT,SOLLTE,Mitarbeitende,A25 A26 A31,process,HR and line management,,no
+PERS.4.1,Qualifikationsbedarf,Personal,normal-SdT,SOLLTE,Mitarbeitende,A25 A26 A31,process,HR and line management,,no
+PERS.4.2,Rollenspezifische Schulungen und Sensibilisierungen,Personal,normal-SdT,SOLLTE,Nutzende,A25 A26 A31,process,HR and line management,,no
+PERS.4.2.1,Produktspezifische Schulungen und Sensibilisierungen,Personal,normal-SdT,SOLLTE,Administrierende,A26,process,HR and line management,,no
+PERS.5.1,Maßregelung,Personal,normal-SdT,SOLLTE,,domain,process,HR and line management,,no
+PERS.5.2,Innentäter,Personal,normal-SdT,SOLLTE,,domain,process,HR and line management,,no
+PERS.5.3,Vertrauens-Check sicherheitskritischer Rollen,Personal,normal-SdT,SOLLTE,,domain,process,HR and line management,,no
+PERS.6.1,Vorgehensweise für den Weggang,Personal,normal-SdT,SOLLTE,Nutzende,A25 A26 A31,process,HR and line management,,no
+PERS.6.1.1,Entzug von Berechtigungen gemäß BER,Personal,normal-SdT,SOLLTE,Nutzende,A25 A26 A31,process,HR and line management,,no
+PERS.6.1.2,Neubesetzung,Personal,normal-SdT,SOLLTE,Mitarbeitende,A25 A26 A31,process,HR and line management,,no
+REA.1.1,Verfahren und Regelungen,Sicherheitsvorfallsbehandlung,normal-SdT,MUSS,,domain,process,Incident process of the site,07,no
+REA.1.1.1,Dokumentation,Sicherheitsvorfallsbehandlung,normal-SdT,MUSS,,domain,process,Incident process of the site,07,no
+REA.1.1.2,Zuweisung der Aufgaben,Sicherheitsvorfallsbehandlung,normal-SdT,MUSS,,domain,process,Incident process of the site,07,no
+REA.1.1.3,Bekanntgabe,Sicherheitsvorfallsbehandlung,normal-SdT,MUSS,,domain,process,Incident process of the site,07,no
+REA.1.2,Regelmäßige Überprüfung,Sicherheitsvorfallsbehandlung,normal-SdT,MUSS,,domain,process,Incident process of the site,07,no
+REA.1.3,Übungen zur Vorfallsbehandlung,Sicherheitsvorfallsbehandlung,erhöht,KANN,,domain,pool,,,
+REA.2.1,Triage und Erstreaktion,Sicherheitsvorfallsbehandlung,normal-SdT,SOLLTE,,domain,process,Incident process of the site,07,no
+REA.2.2,Automatische Erstreaktion,Sicherheitsvorfallsbehandlung,erhöht,KANN,,domain,design,ACS stops the pod and blocks the image,07,no
+REA.2.3,Dokumentation von Vorfällen,Sicherheitsvorfallsbehandlung,normal-SdT,SOLLTE,,domain,process,Incident process of the site,07,no
+REA.2.4,Diagnosedaten,Sicherheitsvorfallsbehandlung,normal-SdT,SOLLTE,,domain,design,Extra audit level and packet capture on demand,07,no
+REA.2.5,IT-Forensik,Sicherheitsvorfallsbehandlung,erhöht,SOLLTE,,domain,process,Incident process of the site,07,no
+REA.2.5.1,Rechtssichere Beweissicherung,Sicherheitsvorfallsbehandlung,normal-SdT,SOLLTE,,domain,process,Incident process of the site,07,no
+REA.2.5.2,Vier-Augen-Prinzip,Sicherheitsvorfallsbehandlung,erhöht,KANN,,domain,pool,,,
+REA.2.5.3,Forensik-Dienstleister,Sicherheitsvorfallsbehandlung,erhöht,KANN,,domain,pool,,,
+REA.2.6,Ursachenanalyse und Behandlung,Sicherheitsvorfallsbehandlung,normal-SdT,SOLLTE,,domain,process,Incident process of the site,07,no
+REA.2.6.1,Dokumentation des Vorgehens,Sicherheitsvorfallsbehandlung,normal-SdT,SOLLTE,,domain,process,Incident process of the site,07,no
+REA.2.6.2,Kommunikation bei Vorfällen,Sicherheitsvorfallsbehandlung,normal-SdT,SOLLTE,,domain,process,Incident process of the site,07,no
+REA.2.6.2.1,Information zuständiger Behörden,Sicherheitsvorfallsbehandlung,normal-SdT,SOLLTE,,domain,process,Incident process of the site,07,no
+REA.2.6.2.2,Kommunikationsbeauftragte Person,Sicherheitsvorfallsbehandlung,erhöht,KANN,,domain,pool,,,
+REA.2.6.3,Koordinierung,Sicherheitsvorfallsbehandlung,normal-SdT,SOLLTE,,domain,process,Incident process of the site,07,no
+REA.2.6.4,Service Level,Sicherheitsvorfallsbehandlung,erhöht,KANN,,domain,pool,,,
+REA.2.6.5,Eskalation,Sicherheitsvorfallsbehandlung,normal-SdT,SOLLTE,,domain,process,Incident process of the site,07,no
+REA.2.7,Kriterien für den Abschluss,Sicherheitsvorfallsbehandlung,normal-SdT,SOLLTE,,domain,process,Incident process of the site,07,no
+REA.3.1,Verbesserung durch Erkenntnisse,Sicherheitsvorfallsbehandlung,normal-SdT,SOLLTE,,domain,process,Incident process of the site,07,no
+REA.3.1.1,Quantitative Analyse,Sicherheitsvorfallsbehandlung,normal-SdT,SOLLTE,,domain,process,Incident process of the site,07,no
+RISK.1.1,Methodik für das Risikomanagement,Rahmenwerk des Risikomanagements,normal-SdT,MUSS,,domain,process,Method and risk owners set by management,08,no
+RISK.1.3,Risikoeigentümer,Rahmenwerk des Risikomanagements,normal-SdT,MUSS,,domain,process,Method and risk owners set by management,08,no
+RISK.1.5,Freigabe des Risikomanagements,Rahmenwerk des Risikomanagements,normal-SdT,MUSS,,domain,process,Method and risk owners set by management,08,no
+RISK.1.10,Freigabe der Umsetzungsplanung,Risikobehandlung,normal-SdT,MUSS,,domain,process,Method and risk owners set by management,08,no
+SENS.1.1,Verfahren und Regelungen,Sensibilisierung,normal-SdT,MUSS,,domain,process,Awareness programme of the site,,no
+SENS.1.1.1,Dokumentation,Sensibilisierung,normal-SdT,MUSS,,domain,process,Awareness programme of the site,,no
+SENS.1.1.2,Zuweisung der Aufgaben,Sensibilisierung,normal-SdT,MUSS,,domain,process,Awareness programme of the site,,no
+SENS.1.1.3,Bekanntgabe,Sensibilisierung,normal-SdT,MUSS,,domain,process,Awareness programme of the site,,no
+SENS.1.2,Erfolgsmessung,Sensibilisierung,normal-SdT,SOLLTE,,domain,process,Awareness programme of the site,,no
+SENS.2.1,Schutzziele,Sensibilisierung,normal-SdT,SOLLTE,Nutzende,A25 A26 A31,process,Awareness programme of the site,,no
+SENS.2.2,Meldewege,Sensibilisierung,normal-SdT,SOLLTE,Nutzende,A25 A26 A31,process,Awareness programme of the site,,no
+SENS.2.3,Verschlüsselung und Signatur,Sensibilisierung,normal-SdT,SOLLTE,"Nutzende, Anwendungen",A25 A26,process,Awareness programme of the site,,no
+SENS.2.4,Nutzung unautorisierter Assets,Sensibilisierung,normal-SdT,SOLLTE,Nutzende,A25 A26 A31,process,Awareness programme of the site,,no
+SENS.2.4.1,Verbindung unautorisierter IT-Systeme,Sensibilisierung,normal-SdT,SOLLTE,Nutzende,A25 A26 A31,process,Awareness programme of the site,,no
+SENS.2.5,Zuständigkeitsbereiche,Sensibilisierung,normal-SdT,SOLLTE,Nutzende,A25 A26 A31,process,Awareness programme of the site,,no
+SENS.2.6,Umgehung von Sicherheitsfunktionen,Sensibilisierung,normal-SdT,SOLLTE,Nutzende,A25 A26 A31,process,Awareness programme of the site,,no
+SENS.2.7,Änderung von Konfigurationen,Sensibilisierung,normal-SdT,SOLLTE,Nutzende,A25 A26 A31,process,Awareness programme of the site,,no
+SENS.2.8,Melden von Ereignissen,Sensibilisierung,normal-SdT,SOLLTE,Nutzende,A25 A26 A31,process,Awareness programme of the site,,no
+SENS.2.8.1,Melden von Fehler- und Warnmeldungen,Sensibilisierung,normal-SdT,SOLLTE,Nutzende,A25 A26 A31,process,Awareness programme of the site,,no
+SENS.2.9,Umgang mit potenziellen Innentätern,Sensibilisierung,normal-SdT,SOLLTE,Mitarbeitende,A25 A26 A31,process,Awareness programme of the site,,no
+SENS.3.1,Schadprogramme,Sensibilisierung,normal-SdT,SOLLTE,Nutzende,A25 A26 A31,process,Awareness programme of the site,,no
+SENS.3.2,Öffnen in der Sandbox,Sensibilisierung,erhöht,KANN,Nutzende,A25 A26 A31,pool,,,
+SENS.3.3,Umwandeln verdächtiger Dateien,Sensibilisierung,erhöht,KANN,Nutzende,A25 A26 A31,pool,,,
+SENS.4.1,Personengebundene Authentisierungsmittel,Sensibilisierung,normal-SdT,SOLLTE,Nutzende,A25 A26 A31,process,Awareness programme of the site,,no
+SENS.4.1.1,Verdeckte Eingabe,Sensibilisierung,normal-SdT,SOLLTE,Nutzende,A25 A26 A31,process,Awareness programme of the site,,no
+SENS.4.1.2,Untersagung von Passwort Recycling,Sensibilisierung,normal-SdT,SOLLTE,Nutzende,A25 A26 A31,process,Awareness programme of the site,,no
+SENS.4.1.3,Wahl von Passwörtern,Sensibilisierung,normal-SdT,SOLLTE,Nutzende,A25 A26 A31,process,Awareness programme of the site,,no
+SENS.4.1.4,Passwörter nur im Passwortmanager,Sensibilisierung,normal-SdT,SOLLTE,Nutzende,A25 A26 A31,process,Awareness programme of the site,,no
+SENS.4.1.5,Biometrische Authentifikation,Sensibilisierung,normal-SdT,SOLLTE,Nutzende,A25 A26 A31,process,Awareness programme of the site,,no
+SENS.4.1.6,Keine Weitergabe personengebundener Authentisierungsmittel,Sensibilisierung,normal-SdT,SOLLTE,Nutzende,A25 A26 A31,process,Awareness programme of the site,,no
+SENS.4.2,Mehrfachnutzung von Zugängen,Sensibilisierung,normal-SdT,SOLLTE,Nutzende,A25 A26 A31,process,Awareness programme of the site,,no
+SENS.4.3,Abmelden nach Nutzung,Sensibilisierung,normal-SdT,SOLLTE,Nutzende,A25 A26 A31,process,Awareness programme of the site,,no
+SENS.5.1,Datenablage,Sensibilisierung,normal-SdT,SOLLTE,Nutzende,A25 A26 A31,process,Awareness programme of the site,,no
+SENS.5.2,Weitergabe von Informationen,Sensibilisierung,normal-SdT,SOLLTE,"Nutzende, Informationen",A25 A26,process,Awareness programme of the site,,no
+SENS.5.3,Weitergabe von Erreichbarkeiten,Sensibilisierung,erhöht,KANN,Nutzende,A25 A26 A31,pool,,,
+SENS.5.4,Rest- und Zusatzdaten,Sensibilisierung,normal-SdT,SOLLTE,Nutzende,A25 A26 A31,process,Awareness programme of the site,,no
+SENS.5.5,Löschfristen,Sensibilisierung,normal-SdT,SOLLTE,Nutzende,A25 A26 A31,process,Awareness programme of the site,,no
+SENS.5.6,Papiervernichtung,Sensibilisierung,normal-SdT,SOLLTE,Nutzende,A25 A26 A31,process,Awareness programme of the site,,no
+SENS.6.1,Scan angenommener Wechseldatenträger,Sensibilisierung,normal-SdT,SOLLTE,Nutzende,A25 A26 A31,process,Awareness programme of the site,,no
+SENS.6.2,Verschlüsselung,Sensibilisierung,normal-SdT,SOLLTE,Nutzende,A25 A26 A31,process,Awareness programme of the site,,no
+SENS.7.1,Spezifische Sensibilisierung,Sensibilisierung,normal-SdT,SOLLTE,Nutzende,A25 A26 A31,process,Awareness programme of the site,,no
+SENS.7.2,Virenscan,Sensibilisierung,normal-SdT,SOLLTE,"Nutzende, Interpersonelle Kommunikation",,n/a,No asset of this category in the information domain,,
+SENS.7.3,Automatische Antworten,Sensibilisierung,normal-SdT,SOLLTE,"Nutzende, Interpersonelle Kommunikation",,n/a,No asset of this category in the information domain,,
+SENS.7.4,SPAM - Löschen oder Melden,Sensibilisierung,normal-SdT,SOLLTE,"Nutzende, Interpersonelle Kommunikation",,n/a,No asset of this category in the information domain,,
+SENS.7.5,SPAM - Nichtbeantwortung,Sensibilisierung,normal-SdT,SOLLTE,"Nutzende, Interpersonelle Kommunikation",,n/a,No asset of this category in the information domain,,
+SENS.7.6,SPAM - Links,Sensibilisierung,normal-SdT,SOLLTE,"Nutzende, Interpersonelle Kommunikation",,n/a,No asset of this category in the information domain,,
+SENS.7.7,SPAM - Anhänge,Sensibilisierung,normal-SdT,SOLLTE,"Nutzende, Interpersonelle Kommunikation",,n/a,No asset of this category in the information domain,,
+SENS.7.8,Gefälschte E-Mails,Sensibilisierung,normal-SdT,SOLLTE,"Nutzende, E-Mail",,n/a,No asset of this category in the information domain,,
+SENS.7.9,Aktive Inhalte,Sensibilisierung,normal-SdT,SOLLTE,"Nutzende, Office-Anwendungen",,n/a,No asset of this category in the information domain,,
+SENS.7.10,Trennen nicht benötigter Anschlüsse,Sensibilisierung,normal-SdT,SOLLTE,"Nutzende, Virtualisierungslösungen",A25 A26,process,Awareness programme of the site,,no
+SENS.7.11,Heimliche Aufzeichnung,Sensibilisierung,normal-SdT,SOLLTE,"Nutzende, VK-Anwendungen",,n/a,No asset of this category in the information domain,,
+SENS.7.12,Öffentliche WLANs,Sensibilisierung,normal-SdT,SOLLTE,"Nutzende, Mobile Endgeräte",A25,process,Awareness programme of the site,,no
+SENS.7.13,Unverschlüsselte WLANs,Sensibilisierung,normal-SdT,SOLLTE,"Nutzende, Mobile Endgeräte",A25,process,Awareness programme of the site,,no
+SENS.7.14,Unautorisierte WLANs,Sensibilisierung,erhöht,KANN,"Nutzende, Mobile Endgeräte",A25,pool,,,
+SENS.7.15,Social Engineering Anrufe,Sensibilisierung,normal-SdT,SOLLTE,"Nutzende, TK-Anwendungen",,n/a,No asset of this category in the information domain,,
+SENS.7.16,Mailbox-PIN und Co.,Sensibilisierung,normal-SdT,SOLLTE,"Nutzende, TK-Anwendungen",,n/a,No asset of this category in the information domain,,
+SENS.7.17,Unverschlüsseltes Telefonieren,Sensibilisierung,normal-SdT,SOLLTE,"Nutzende, TK-Anwendungen",,n/a,No asset of this category in the information domain,,
+SENS.7.18,Mobile Endgeräte in Sicherheitsbereichen,Sensibilisierung,erhöht,KANN,"Nutzende, Mobile Endgeräte",A25,pool,,,
+SENS.7.19,Unverschlüsselte SMS oder MMS,Sensibilisierung,erhöht,KANN,"Nutzende, Mobile Endgeräte",A25,pool,,,
+SENS.7.20,Authentifzierung von Gesprächspartnern,Sensibilisierung,normal-SdT,SOLLTE,"Nutzende, Informationen",A25 A26,process,Awareness programme of the site,,no
+SENS.7.21,Rechtsunsicherheit von Faxen,Sensibilisierung,normal-SdT,SOLLTE,"Nutzende, Faxanwendungen",,n/a,No asset of this category in the information domain,,
+SENS.7.22,Unverschlüsselte Faxleitungen,Sensibilisierung,normal-SdT,SOLLTE,"Nutzende, Faxanwendungen",,n/a,No asset of this category in the information domain,,
+SENS.7.23,Geolokation,Sensibilisierung,normal-SdT,SOLLTE,"Nutzende, Mobile Endgeräte",A25,process,Awareness programme of the site,,no
+SENS.7.24,Zertifikatswarnungen,Sensibilisierung,normal-SdT,SOLLTE,"Nutzende, Webbrowser",A25 A26,process,Awareness programme of the site,,no
+SENS.8.1,Screen Lock,Sensibilisierung,normal-SdT,SOLLTE,Nutzende,A25 A26 A31,process,Awareness programme of the site,,no
+SENS.8.2,Clean Desk,Sensibilisierung,normal-SdT,SOLLTE,Nutzende,A25 A26 A31,process,Awareness programme of the site,,no
+SENS.8.3,Risiken der Nutzung von mobilen Endgeräten,Sensibilisierung,normal-SdT,SOLLTE,"Nutzende, Mobile Endgeräte",A25,process,Awareness programme of the site,,no
+SENS.8.4,Schließen von Türen und Fenstern,Sensibilisierung,normal-SdT,SOLLTE,"Nutzende, Gebäude",A25 A26,process,Awareness programme of the site,,no
+SENS.8.5,Mitbringen von IT-Systemen,Sensibilisierung,erhöht,KANN,Nutzende,A25 A26 A31,pool,,,
+SENS.8.6,Begleitung Externer,Sensibilisierung,erhöht,KANN,"Mitarbeitende, Standorte",A25 A26,pool,,,
+SENS.8.7,Beaufsichtigung Externer,Sensibilisierung,normal-SdT,SOLLTE,"Mitarbeitende, Standorte",A25 A26,process,Awareness programme of the site,,no
+SENS.8.8,Verwahrung Intern,Sensibilisierung,normal-SdT,SOLLTE,"Nutzende, Räume",A25 A26,process,Awareness programme of the site,,no
+SENS.8.9,Rückgabe nicht mehr benötigter Assets,Sensibilisierung,normal-SdT,SOLLTE,Nutzende,A25 A26 A31,process,Awareness programme of the site,,no
+SENS.8.10,Vermeidung von Brandlasten,Sensibilisierung,normal-SdT,SOLLTE,"Nutzende, Standorte",A25 A26,process,Awareness programme of the site,,no
+SENS.8.11,Verwendung von Brandschutmitteln,Sensibilisierung,normal-SdT,SOLLTE,Mitarbeitende,A25 A26 A31,process,Awareness programme of the site,,no
+SENS.8.12,Verwendung von Wasserschutzmitteln,Sensibilisierung,erhöht,KANN,Mitarbeitende,A25 A26 A31,pool,,,
+SENS.9.1,Verarbeitung in der Öffentlichkeit,Sensibilisierung,normal-SdT,SOLLTE,Nutzende,A25 A26 A31,process,Awareness programme of the site,,no
+SENS.9.2,Vorsicht vor Mithören,Sensibilisierung,normal-SdT,SOLLTE,Nutzende,A25 A26 A31,process,Awareness programme of the site,,no
+SENS.9.3,Verwahrung außer Haus,Sensibilisierung,normal-SdT,SOLLTE,Nutzende,A25 A26 A31,process,Awareness programme of the site,,no
+SENS.9.4,Mobile Arbeit mit Dokumenten,Sensibilisierung,normal-SdT,SOLLTE,Nutzende,A25 A26 A31,process,Awareness programme of the site,,no
+SENS.9.5,Mitnahme zur mobilen Arbeit,Sensibilisierung,normal-SdT,SOLLTE,Nutzende,A25 A26 A31,process,Awareness programme of the site,,no
+SENS.9.6,Mitnahme ins Ausland,Sensibilisierung,erhöht,KANN,Nutzende,A25 A26 A31,pool,,,
+SENS.9.7,Reise- und Sicherheitshinweise,Sensibilisierung,normal-SdT,SOLLTE,Nutzende,A25 A26 A31,process,Awareness programme of the site,,no
+SENS.10.1,Grundprinzipien der Systemadministration,Sensibilisierung,normal-SdT,SOLLTE,Administrierende,A26,process,Awareness programme of the site,,no
+SENS.10.2,Umgang mit privilegierten Berechtigungen,Sensibilisierung,normal-SdT,SOLLTE,Administrierende,A26,process,Awareness programme of the site,,no
+SENS.10.3,Systemadministration - Sicherheitsvorfälle,Sensibilisierung,normal-SdT,SOLLTE,Administrierende,A26,process,Awareness programme of the site,,no
+SENS.10.4,Systemadministration - Strukturierte Verkabelung,Sensibilisierung,normal-SdT,SOLLTE,"Administrierende, Netze",A26,process,Awareness programme of the site,,no
+SENS.10.5,Systemadministration - Internetnutzung,Sensibilisierung,normal-SdT,SOLLTE,Administrierende,A26,process,Awareness programme of the site,,no
+SENS.11.1,Sensibilisierung der Institutionsleitung,Sensibilisierung,normal-SdT,SOLLTE,Institutionsleitung,A31,process,Awareness programme of the site,,no
+SENS.11.2,Führen als Vorbild,Sensibilisierung,normal-SdT,SOLLTE,Führungskräfte,A31,process,Awareness programme of the site,,no
+SENS.11.3,Whaling,Sensibilisierung,normal-SdT,SOLLTE,Führungskräfte,A31,process,Awareness programme of the site,,no
+SENS.12.1,Hohe Risiken,Sensibilisierung,erhöht,KANN,Nutzende,A25 A26 A31,pool,,,
+STM.1.1,Definition und Abgrenzung des Informationsverbunds,Strukturmodellierung,normal-SdT,MUSS,,domain,design,Information domain and its borders,01,no
+STM.1.2,Dokumentation der externen Schnittstellen,Strukturmodellierung,normal-SdT,MUSS,,domain,design,External interfaces E1 to E7,01,no
+STM.2.1,Erstellung eines Anforderungspakets,Strukturmodellierung,normal-SdT,MUSS,,domain,design,Generated by build.py,02,no
+STM.2.1.1,ISMS-Anforderungen,Strukturmodellierung,normal-SdT,MUSS,,domain,design,Generated by build.py,02,no
+STM.2.1.2,Erfassung relevanter Assets,Strukturmodellierung,normal-SdT,MUSS,,domain,design,Generated by build.py,02,no
+STM.2.1.3,Mapping der Assets auf Zielobjektkategorien,Strukturmodellierung,normal-SdT,MUSS,,domain,design,Generated by build.py,02,no
+STM.2.1.4,Modellierung der Anforderungen mit Zielobjektkategorie,Strukturmodellierung,normal-SdT,MUSS,,domain,design,Generated by build.py,02,no
+STM.2.1.4.1,Vererbung von Zielobjektkategorien,Strukturmodellierung,normal-SdT,MUSS,,domain,design,Generated by build.py,02,no
+STM.2.1.4.2,Konsolidierung und Redundanzprüfung,Strukturmodellierung,normal-SdT,MUSS,,domain,design,Generated by build.py,02,no
+STM.2.1.5,Modellierung der Anforderungen ohne Zielobjektkategorie,Strukturmodellierung,normal-SdT,MUSS,,domain,design,Generated by build.py,02,no
+STM.2.1.6,Aufgrund anforderungsloser Assets,Strukturmodellierung,normal-SdT,MUSS,,domain,design,Supplementary requirements K1 to K9 and M1 to M9,02,no
+STM.2.1.7,Aufgrund externer Verpflichtungen,Strukturmodellierung,normal-SdT,MUSS,,domain,design,TR-03185 and data protection added to the package,02,no
+STM.3.1,Überprüfung des gesetzten Sicherheitsniveaus,Strukturmodellierung,normal-SdT,SOLLTE,,domain,design,Elevated controls selected for high protection needs,02,no
+STM.4.1,Durchführung der Risikobetrachtung,Strukturmodellierung,normal-SdT,MUSS,,domain,design,Triggers and risks,08,no
+STM.5.1,Setzen von Parametern,Strukturmodellierung,normal-SdT,MUSS,,domain,process,Architecture values proposed in parameters.csv; remaining values listed in open-parameters.csv,02,no
+TEST.1.1,Verfahren und Regelungen,Änderungen und Tests,normal-SdT,MUSS,,domain,process,Change policy by ISB,,no
+TEST.1.1.1,Dokumentation,Änderungen und Tests,normal-SdT,MUSS,,domain,process,Change policy by ISB,,no
+TEST.1.1.2,Zuweisung der Aufgaben,Änderungen und Tests,normal-SdT,MUSS,,domain,process,Change policy by ISB,,no
+TEST.1.1.3,Bekanntgabe,Änderungen und Tests,normal-SdT,MUSS,,domain,process,Change policy by ISB,,no
+TEST.1.2,Regelmäßige Überprüfung,Änderungen und Tests,normal-SdT,MUSS,,domain,process,Change policy by ISB,,no
+TEST.1.3,Einschränkung von Änderungen,Änderungen und Tests,normal-SdT,SOLLTE,,domain,design,Only GitOps writes to clusters; people change Git,05,no
+TEST.2.1,Versionshistorie,Änderungen und Tests,normal-SdT,SOLLTE,,domain,design,Git history,05,no
+TEST.2.2,Folgenabschätzung,Änderungen und Tests,normal-SdT,SOLLTE,Administrierende,A26,design,Impact section in the merge request template,05,no
+TEST.2.2.1,Kategorisierung von Änderungen,Änderungen und Tests,normal-SdT,SOLLTE,,domain,design,"Label standard, normal or emergency",05,no
+TEST.2.2.2,Anpassung der Dokumentation,Änderungen und Tests,normal-SdT,SOLLTE,,domain,design,Merge request,05,no
+TEST.2.2.3,Dokumentation der Abhängigkeiten,Änderungen und Tests,normal-SdT,SOLLTE,,domain,design,Merge request with linked change record,05,no
+TEST.3.1,Sicherheitstest,Änderungen und Tests,normal-SdT,SOLLTE,,domain,design,Release gate and staging Hub,05,no
+TEST.3.1.1,Dokumentation von Testergebnissen,Änderungen und Tests,normal-SdT,SOLLTE,,domain,design,Test report attached to the release,05,no
+TEST.3.1.2,Verwendung externer Software,Änderungen und Tests,normal-SdT,SOLLTE,,domain,design,Import only through the import zone,05,no
+TEST.3.1.3,Integritätstest,Änderungen und Tests,normal-SdT,SOLLTE,,domain,design,Signature and digest check before use,05,no
+TEST.3.1.4,Testdaten,Änderungen und Tests,normal-SdT,SOLLTE,,domain,design,Software tests use D0 or D1 data only,06,no
+TEST.3.1.5,Testumgebung,Änderungen und Tests,normal-SdT,SOLLTE,,domain,design,Test cluster and staging Hub,03,no
+TEST.3.1.6,Kontinuierliche Tests,Änderungen und Tests,erhöht,KANN,,domain,design,Pipeline tests on every merge,05,no
+TEST.3.1.7,Chaos Engineering,Änderungen und Tests,erhöht,KANN,,domain,pool,,,
+TEST.3.1.8,Analyse der Zusammensetzung,Änderungen und Tests,erhöht,KANN,,domain,design,SBOM and dependency analysis,05,no
+TEST.3.1.9,Fuzzing,Änderungen und Tests,erhöht,KANN,,domain,design,Fuzzing for parsers and external interfaces,05,no
+TEST.3.1.10,Lasttest,Änderungen und Tests,erhöht,KANN,,domain,pool,,,
+TEST.3.1.11,Penetrationstest bei Änderungen,Änderungen und Tests,erhöht,KANN,,domain,design,Penetration test for critical changes,05,no
+TEST.3.2,Testabdeckung,Änderungen und Tests,normal-SdT,SOLLTE,,domain,design,Coverage threshold in the pipeline,05,no
+TEST.4.1,Autorisierung von Änderungen,Änderungen und Tests,normal-SdT,SOLLTE,,domain,design,Approval rules in GitLab,05,no
+TEST.4.1.1,Unabhängigkeit der Autorisierung,Änderungen und Tests,erhöht,KANN,,domain,design,Approver is never the author,05,no
+TEST.4.1.2,Staging,Änderungen und Tests,normal-SdT,SOLLTE,,domain,design,Test cluster for software; staging Hub for the platform,05,no
+TEST.4.1.3,Dokumentation der Freigabe,Änderungen und Tests,normal-SdT,SOLLTE,,domain,design,Release record,05,no
+TEST.4.2,Signatur,Änderungen und Tests,erhöht,KANN,,domain,design,Signed release; entry in the transparency log,05,no
+TEST.4.3,Rückfallösung,Änderungen und Tests,normal-SdT,SOLLTE,,domain,design,Revert in Git; previous digest stays in Quay,05,no
+TEST.4.4,Geregelte Notfalländerungen,Änderungen und Tests,normal-SdT,SOLLTE,,domain,design,Emergency path with later review,05,no
+TEST.5.1,Information betroffener Kreise,Änderungen und Tests,normal-SdT,SOLLTE,,domain,design,Release notes and advisories,05,no
+TEST.5.2,Verschlüsselte Bereitstellung,Änderungen und Tests,normal-SdT,SOLLTE,,domain,design,TLS for every delivery,05,no
+TEST.5.3,Schrittweiser Rollout,Änderungen und Tests,erhöht,KANN,,domain,design,"Rollout order staging, Test, Development, Data Science, Build, Services, Hub",05,no
+TEST.5.4,Persistenz,Änderungen und Tests,normal-SdT,SOLLTE,,domain,design,Smoke tests after rollout,05,no
+TEST.5.5,Rückblick,Änderungen und Tests,normal-SdT,SOLLTE,,domain,process,Review of releases by product owner,,no
+UMS.1.1,Ermittlung des Umsetzungsstatus,Umsetzung,normal-SdT,MUSS,,domain,design,Column Implemented (yes or no) in the package,02,no
+UMS.1.2,Bewertung des Restrisikos,Umsetzung,normal-SdT,SOLLTE,,domain,process,Implementation plan by ISB; package lists what is open,,no
+UMS.2.1,Umsetzungsplanung,Umsetzung,normal-SdT,MUSS,,domain,process,Implementation plan by ISB; package lists what is open,,no
+UMS.2.2,Priorisierung von Maßnahmen,Umsetzung,normal-SdT,MUSS,,domain,process,Implementation plan by ISB; package lists what is open,,no
+UMS.3.1,Benennung von Umsetzungszuständigen,Umsetzung,normal-SdT,MUSS,,domain,process,Implementation plan by ISB; package lists what is open,,no
+UMS.4.1,Festlegung von Umsetzungsfristen,Umsetzung,normal-SdT,MUSS,,domain,process,Implementation plan by ISB; package lists what is open,,no
+UMS.5.1,Autorisierung von Ausnahmen,Umsetzung,normal-SdT,MUSS,,domain,process,Implementation plan by ISB; package lists what is open,,no
+UMS.5.2,Dokumentation von Ausnahmen,Umsetzung,normal-SdT,MUSS,,domain,process,Implementation plan by ISB; package lists what is open,,no
+UMS.6.1,Nachverfolgung des Umsetzungsfortschritts,Umsetzung,normal-SdT,MUSS,,domain,process,Implementation plan by ISB; package lists what is open,,no
+UMS.6.2,Fortschreibung des Umsetzungsplans,Umsetzung,normal-SdT,MUSS,,domain,process,Implementation plan by ISB; package lists what is open,,no
+UMS.7.1,Wahrung von Compliance in der Umsetzung,Umsetzung,normal-SdT,MUSS,,domain,process,Implementation plan by ISB; package lists what is open,,no
+VRB.1.1,Verfahren zur kontinuierlichen Verbesserung,Verbesserung,normal-SdT,MUSS,,domain,process,Site ISMS improvement process,,no
+VRB.2.1,Umgang mit Nicht-Konformitäten,Verbesserung,normal-SdT,MUSS,,domain,process,Site ISMS improvement process,,no
+VRB.2.2,Anpassung des ISMS,Verbesserung,normal-SdT,MUSS,,domain,process,Site ISMS improvement process,,no
+VRB.3.1,Identifikation von Verbesserungspotenzialen,Verbesserung,normal-SdT,MUSS,,domain,process,Site ISMS improvement process,,no
+VRB.4.1,Korrekturmaßnahmen,Verbesserung,normal-SdT,MUSS,,domain,process,Site ISMS improvement process,,no
+VRB.4.2,Verbesserungsmaßnahmen,Verbesserung,normal-SdT,MUSS,,domain,process,Site ISMS improvement process,,no
+VRB.5.1,Priorisierung von Maßnahmen,Verbesserung,normal-SdT,MUSS,,domain,process,Site ISMS improvement process,,no
+VRB.6.1,Überprüfung der erreichten Verbesserung,Verbesserung,normal-SdT,MUSS,,domain,process,Site ISMS improvement process,,no
+VRB.6.2,Bewertung der erreichten Verbesserung,Verbesserung,normal-SdT,SOLLTE,,domain,process,Site ISMS improvement process,,no
+VRB.7.1,Behandlung von Compliance-Verstößen,Verbesserung,normal-SdT,SOLLTE,,domain,process,Site ISMS improvement process,,no

@@ -1,0 +1,40 @@
+Category,Parent
+Administrierende,Mitarbeitende
+Anwendungen,
+Archiv,Räume
+Cloud-Dienste,Outsourcing
+Dateiserver,Anwendungen
+Daten,Informationen
+Dienstleistungen,Einkäufe
+DNS-Server,Anwendungen
+Einkäufe,
+E-Mail,Interpersonelle Kommunikation
+Externe Netzanschlüsse,Netze
+Faxanwendungen,Anwendungen
+Führungskräfte,Mitarbeitende
+Gebäude,Standorte
+Hostsysteme,IT-Systeme
+Informationen,
+Institutionsleitung,Führungskräfte
+Interne Netzsegmente,Netze
+Interpersonelle Kommunikation,Anwendungen
+IT-Produkte,Einkäufe
+IT-Systeme,
+Mitarbeitende,Nutzende
+Mobile Endgeräte,IT-Systeme
+Netze,
+Nutzende,
+Office-Anwendungen,Anwendungen
+Outsourcing,Dienstleistungen
+Räume,Standorte
+Räume für technische Infrastruktur,Räume
+Serverräume,Räume für technische Infrastruktur
+Standorte,
+TK-Anwendungen,Anwendungen
+Verzeichnisdienste,Anwendungen
+Virtualisierungslösungen,Anwendungen
+VK-Anwendungen,TK-Anwendungen
+Webanwendungen,Webserver
+Webbrowser,Anwendungen
+Webserver,Anwendungen
+WLANs,Interne Netzsegmente
